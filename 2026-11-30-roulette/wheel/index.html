@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheel — one roulette engine, and the whole family of rolled curves it draws. Roll a circle without slipping along a base and carry a point rigidly with it; the curve that point writes is a roulette. Roll on a straight line and the point draws a cycloid — the common one when the point sits on the rim, a gentle curtate wave when it sits inside, a looping prolate curve when it sits outside. Roll the circle around the outside of a fixed circle and it draws an epicycloid — a one-cusped cardioid when the two circles match, a two-cusped nephroid when the base is twice as wide. Roll it around the inside and it draws a hypocycloid — a three-cusped deltoid, a four-cusped astroid, and, when the base is exactly twice the wheel, a straight line, the rim of the rolling circle running clean along a diameter. One construction — a point carried by a rolling wheel — and every one of these named curves falls out of it as the base and the carried point are changed. Each curve here is drawn by honest rolling, arc for arc, not from its own formula.</title>
+  <meta name="description" content="A roulette engine: roll a circle without slipping on a line or around a fixed circle, carry a point rigidly with the wheel, and watch it trace the cycloid, epicycloid and hypocycloid families. The common, curtate and prolate cycloids on a line; the cardioid and nephroid rolling outside; the deltoid, astroid and the Cardan straight line rolling inside. Set the base, the ratio of base to wheel, and how far out the carried point sits; every curve is produced by true rolling, matched arc to arc, and named as it closes." />
+  <meta name="theme-color" content="#efeae1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121310'/%3E%3Ccircle cx='16' cy='13' r='7' fill='none' stroke='%235f8a9c' stroke-width='1.3'/%3E%3Cpath d='M4 26 C9 20 13 20 16 26 C19 32 23 32 28 26' fill='none' stroke='%23b5683a' stroke-width='2'/%3E%3Ccircle cx='16' cy='13' r='1.6' fill='%23b0892e'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Wheel — one roulette engine, and the whole family of rolled curves it draws" />
+  <meta property="og:description" content="Roll a circle and carry a point: the cycloid on a line, the cardioid and nephroid outside a circle, the deltoid, astroid and a straight line inside it. One construction, every named curve, drawn by honest rolling." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Roulette</a> · wheel · <a href="../centrode/">centrode</a> · 2026-11-30</p>
+      <p class="pron"><b>roulette</b> · <i>noun</i> · the curve traced by a point carried rigidly on one curve as it rolls without slipping along another — from the French <i>roulette</i>, a little wheel</p>
+      <h1>Wheel</h1>
+      <p class="lede">One rolling wheel, one carried point, and the whole family of rolled curves falls out.</p>
+      <p class="sub">Roll a <b>circle</b> without slipping along a base and carry a <b>point</b> rigidly with it; the curve the point writes is a <b>roulette</b>. Roll on a <b>line</b> and it is a <a href="../../2026-11-22-cycloid/">cycloid</a> — the common one with the point on the rim, a gentle <em>curtate</em> wave with it drawn inside, a looping <em>prolate</em> curve with it thrown outside. Roll around the <b>outside</b> of a fixed circle and it is an <a href="../../2026-11-26-epicycle/">epicycloid</a> — a one-cusped <em>cardioid</em> when the circles match, a two-cusped <em>nephroid</em> when the base is twice as wide. Roll around the <b>inside</b> and it is a <em>hypocycloid</em> — a three-cusped <em>deltoid</em>, a four-cusped <em>astroid</em>, and, when the base is exactly twice the wheel, a clean <b>straight line</b>. Nothing here is plotted from the curve's own formula; each is drawn by true rolling, arc matched to arc.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The bench</p>
+      <h2 id="bench-h">One wheel, rolled, and the point it carries</h2>
+      <p>The gold shape is the <b>base</b> — a line, or a fixed circle — held still. A <b>steel wheel</b> rolls along it without slipping, touching it at one point at a time, and a <b>steel spoke</b> reaches from the wheel's centre out to the <b>carried point</b>. As the wheel rolls, that point lays down the <b>copper roulette</b>. Set the base, the ratio of base to wheel, and how far out the carried point sits — on the rim, inside it, or past it — and watch the curve the wheel draws, named as it closes.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-closed" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">A cycloid</span>
+              <small id="verdict-sub">ready</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A gold base — a line or a fixed circle — with a steel wheel rolling along it. A steel spoke runs from the wheel's centre to a carried point, and as the wheel rolls that point traces a copper roulette curve."></canvas>
+            </div>
+            <p class="hint"><b>Drag</b> on the figure to roll the wheel by hand, or press <kbd>space</kbd> to roll it on its own. <kbd>B</kbd> cycles the base; <kbd>←</kbd> <kbd>→</kbd> step the roll, <kbd>↑</kbd> <kbd>↓</kbd> move the carried point in or out.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-ring"></i> base, held still</span>
+              <span><i class="l-wheel"></i> wheel &amp; spoke</span>
+              <span><i class="l-pen"></i> roulette</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="seg" role="group" aria-label="What the wheel rolls on">
+                <button type="button" id="b-line" aria-pressed="false">Line</button>
+                <button type="button" id="b-out" aria-pressed="false">Outside</button>
+                <button type="button" id="b-in" aria-pressed="true">Inside</button>
+              </div>
+              <div class="ctl" id="ratio-ctl">
+                <label for="ratio">Base <span class="val"><span id="ratio-v">4 × wheel</span></span></label>
+                <input type="range" id="ratio" min="1" max="8" step="1" value="4" />
+                <p class="ctl-note">How many wheel-radii wide the fixed circle is. A whole-number ratio makes the roulette <b>close</b> in one trip round, with that many cusps: <span class="mono">1</span> a cardioid or <span class="mono">4</span> an astroid. <span class="mono">2</span> inside is the special one — the rim runs a straight <b>diameter</b>.</p>
+              </div>
+              <div class="ctl" id="arches-ctl" hidden>
+                <label for="arches">Arches <span class="val"><span id="arches-v">3</span></span></label>
+                <input type="range" id="arches" min="1" max="5" step="1" value="3" />
+                <p class="ctl-note">How many turns of the wheel to roll along the line. Each full turn lays down one <b>arch</b> of the cycloid, from cusp to cusp where the rim point touches down.</p>
+              </div>
+              <div class="ctl">
+                <label for="dist">Carried point <span class="val"><span id="dist-v">on the rim</span></span></label>
+                <input type="range" id="dist" min="0" max="165" step="1" value="100" />
+                <p class="ctl-note">How far the carried point sits from the wheel's centre, as a fraction of the wheel's radius. At <span class="mono">1.00</span> it is <b>on the rim</b> — the pure cycloidal curve, with cusps; <b>inside</b> it rounds the cusps off (<em>curtate</em>); <b>past the rim</b> it throws a loop at each turn (<em>prolate</em>).</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">rolls on</span><span class="v" id="r-base">inside a circle</span></div>
+              <div class="row"><span class="k">ratio</span><span class="v" id="r-ratio">R : r = 4 : 1</span></div>
+              <div class="row"><span class="k">carried at</span><span class="v" id="r-dist">d / r = 1.00</span></div>
+              <div class="row"><span class="k">curve</span><span class="v" id="r-kind">astroid</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="run-btn" type="button" aria-pressed="false">Roll</button>
+              <button class="btn" id="trace-btn" type="button" aria-pressed="true">Trace</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why one engine draws them all</p>
+      <h2 id="law-h">A point carried by a rolling wheel</h2>
+      <ul class="law-list">
+        <li>Rolling <b>without slipping</b> is the whole rule: the arc the wheel turns through equals the arc of base it covers. Match those two lengths at every instant and the wheel's orientation is fixed by its position — so a point painted on the wheel has a path that is fully determined. That path is the <b>roulette</b>, and nothing else about the curve need be assumed.</li>
+        <li>On a <b>straight</b> base the wheel's centre runs level and the carried point rises and falls once per turn: a <b>cycloid</b>. Put the point on the <b>rim</b> and it touches the line once a turn, stopping dead there — a <em>cusp</em>. Draw it <b>inside</b> the rim and it never reaches the line, so the cusp rounds into a smooth <em>curtate</em> wave; throw it <b>past</b> the rim and it overshoots, swinging backward into a <em>prolate</em> loop.</li>
+        <li>Bend the base into a <b>circle</b> and roll the wheel around the <b>outside</b>: the centre now swings round too, and the rim point draws an <b>epicycloid</b>. Its cusps count the turns — a base one wheel wide gives a single cusp, the heart-shaped <a href="../../2026-11-27-caustic/">cardioid</a>; two wheels wide gives the two-cusped <em>nephroid</em>; <em>R</em> wheels wide gives <em>R</em> cusps.</li>
+        <li>Roll it around the <b>inside</b> instead and the rim point draws a <b>hypocycloid</b>: three wheels wide the three-cusped <em>deltoid</em>, four wheels wide the four-cusped <em>astroid</em> — the same astroid the <a href="../../2026-11-28-evolute/">evolute</a> of an ellipse rode, and the <a href="../../2026-11-26-epicycle/">epicycle</a> rolled, turning up here a fourth way.</li>
+        <li>The quiet surprise is the <b>two-to-one</b> case. Roll a wheel inside a circle exactly twice its width and every point of the rim runs dead <b>straight</b>, back and forth along a diameter — a curve of pure rotation, folded flat into a line. The <a href="../../2026-11-16-cardan/">Cardan</a> circles: curved rolling that cancels to straight travel, and the hinge the next page turns on.</li>
+      </ul>
+      <p class="pull">One rule — a point carried by a wheel that rolls and does not slip — and the cycloid, the cardioid, the astroid and the straight line are not four curves but four readings of it.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The two</p>
+      <h2 id="sib-h">The curves a wheel draws, and the motion every machine already is</h2>
+      <div class="siblings">
+        <a href="../wheel/" aria-current="page"><span class="w">Wheel</span><span class="d">the roulette engine — roll a circle on a line or a circle, carry a point, and draw the cycloid, cardioid, deltoid, astroid and the straight line</span></a>
+        <a href="../centrode/"><span class="w">Centrode</span><span class="d">the theorem beneath it — every planar motion is a roulette, two curves rolling on each other, shown on a sliding rod and Cardan's two circles</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Roulette · a point carried by a rolling wheel · 2026-11-30 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
