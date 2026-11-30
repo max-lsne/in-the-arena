@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centrode — every planar motion is a roulette, two curves rolling on each other. A rigid thing moving in a plane is, at each instant, turning about a single point — the instantaneous centre of rotation, the one point not moving just then. Mark that point as the thing moves and you get two curves: its track in the fixed plane, the fixed centrode, and its track in the moving plane carried along, the moving centrode. The theorem is that the whole motion is exactly the moving centrode rolling without slipping on the fixed one — so every mechanism, however it is built, is secretly a wheel rolling on a wheel. A rod sliding with its ends on two rails shows it plainly: its instantaneous centre stays a rod's length from the corner, so the fixed centrode is a circle of that radius; the moving centrode is a circle of half it; and the motion is that smaller circle rolling inside the larger — Cardan's two circles. A point of the rod then traces an ellipse, its midpoint a circle, its ends run straight along the rails, and the rod as a whole wraps an astroid.</title>
+  <meta name="description" content="Every planar rigid motion is a roulette. At each instant a moving body rotates about one point, its instantaneous centre of rotation; the locus of that point in the fixed plane is the fixed centrode and in the moving plane the moving centrode, and the motion is the moving centrode rolling without slipping on the fixed one. A rod sliding with both ends on two rails — the Trammel of Archimedes — makes it concrete: the fixed centrode is a circle of the rod's length, the moving centrode a circle of half that, and the motion is Cardan's small circle rolling inside the big one. A point on the rod traces an ellipse, the midpoint a circle, the ends run straight, and the rod envelopes an astroid." />
+  <meta name="theme-color" content="#efeae1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121310'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23b0892e' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='10' r='6' fill='none' stroke='%235f8a9c' stroke-width='1.2'/%3E%3Cline x1='16' y1='4' x2='16' y2='16' stroke='%235f8a9c' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='4' r='1.6' fill='%23b5683a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Centrode — every planar motion is a roulette, two curves rolling on each other" />
+  <meta property="og:description" content="A moving body turns, each instant, about one point. The locus of that point — fixed and moving — gives two curves, and the motion is one rolling on the other. A sliding rod shows it: Cardan's two circles, an ellipse, an astroid." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Roulette</a> · <a href="../wheel/">wheel</a> · centrode · 2026-11-30</p>
+      <p class="pron"><b>centrode</b> · <i>noun</i> · the locus of a moving body's instantaneous centre of rotation — one curve drawn in the fixed plane, one in the moving plane; the motion is the two rolling on each other</p>
+      <h1>Centrode</h1>
+      <p class="lede">Every motion in the plane is already a roulette — two curves, one rolling on the other.</p>
+      <p class="sub">A rigid thing moving in a plane is, at each instant, turning about a <b>single point</b> — the <b>instantaneous centre</b>, the one point standing still just then. Mark it as the thing moves and you get two curves: its track in the <b>fixed plane</b>, the <em>fixed centrode</em>, and its track in the <b>moving plane</b>, carried along — the <em>moving centrode</em>. The theorem is that the whole motion <em>is</em> the moving centrode <b>rolling without slipping</b> on the fixed one. So a <a href="../../2026-11-24-linkage/">linkage</a>, a hinge, any planar mechanism, however built, is secretly a wheel on a wheel. A <b>rod</b> sliding with its ends on two <b>rails</b> shows it bare: its centre stays a rod's length from the corner, so the fixed centrode is a <b>circle</b> of that length; the moving centrode is a circle of <b>half</b> it; and the motion is the smaller rolling inside the larger — the <a href="../../2026-11-16-cardan/">Cardan</a> circles. A point of the rod then draws an <b>ellipse</b>, its ends run <b>straight</b>, and the rod wraps an <a href="../../2026-11-28-evolute/">astroid</a>.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The bench</p>
+      <h2 id="bench-h">A sliding rod, and the two circles its motion is</h2>
+      <p>The <b>gold rails</b> are the two lines the rod's ends slide on; the <b>steel rod</b> slides between them. At every instant the rod is turning about one point, its <b>instantaneous centre</b> — found where the perpendiculars to the two ends' motions cross. That point's track in the fixed plane is the <b>big gold circle</b>, the fixed centrode; carried in the rod it is the <b>steel circle</b>, the moving centrode, half as wide, and the rod is a diameter of it. The two circles touch exactly at the centre of rotation, and the motion is the small one rolling inside the big one. A <b>copper point</b> carried on the rod traces its roulette — an ellipse — and the rod as a whole wraps the astroid.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">An ellipse</span>
+              <small id="verdict-sub">ready</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="Two gold rails crossing at a corner, with a steel rod sliding so its ends ride the rails. A big gold circle is the fixed centrode and a steel circle half its size, carrying the rod as a diameter, is the moving centrode; they touch at the rod's instantaneous centre of rotation. A copper point on the rod traces an ellipse."></canvas>
+            </div>
+            <p class="hint"><b>Drag</b> on the figure to slide the rod, or press <kbd>space</kbd> to let it slide on its own. <kbd>C</kbd> shows or hides the two centrodes, <kbd>A</kbd> the astroid the rod wraps; <kbd>←</kbd> <kbd>→</kbd> step the slide, <kbd>↑</kbd> <kbd>↓</kbd> move the carried point along the rod.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-ring"></i> rails &amp; fixed centrode</span>
+              <span><i class="l-wheel"></i> rod &amp; moving centrode</span>
+              <span><i class="l-pen"></i> the point's ellipse</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="ang">Slide <span class="val"><span id="ang-v">35°</span></span></label>
+                <input type="range" id="ang" min="0" max="359" step="1" value="35" />
+                <p class="ctl-note">Where the rod sits, as the angle it makes with the horizontal rail. This is the motion's <b>clock</b>: run it and the ends slide along the rails while the instantaneous centre travels round the fixed centrode.</p>
+              </div>
+              <div class="ctl">
+                <label for="carry">Carried point <span class="val"><span id="carry-v">0.30 along</span></span></label>
+                <input type="range" id="carry" min="0" max="100" step="1" value="30" />
+                <p class="ctl-note">Where the drawn point sits along the rod — <span class="mono">0</span> at the end on the horizontal rail, <span class="mono">1</span> at the end on the vertical one. Its path is an <b>ellipse</b>; at <span class="mono">0.50</span>, the rod's midpoint, the ellipse is a <b>circle</b>; at either end it collapses to the <b>straight</b> rail.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">fixed centrode</span><span class="v" id="r-fixed">circle, r = 1.00</span></div>
+              <div class="row"><span class="k">moving centrode</span><span class="v" id="r-moving">circle, r = 0.50</span></div>
+              <div class="row"><span class="k">they roll</span><span class="v" id="r-roll">2 : 1, inside</span></div>
+              <div class="row"><span class="k">point traces</span><span class="v" id="r-trace">an ellipse</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="run-btn" type="button" aria-pressed="false">Slide</button>
+              <button class="btn" id="cent-btn" type="button" aria-pressed="true">Centrodes</button>
+              <button class="btn" id="ast-btn" type="button" aria-pressed="false">Astroid</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why every motion is a wheel on a wheel</p>
+      <h2 id="law-h">The instantaneous centre, and the two tracks it rides</h2>
+      <ul class="law-list">
+        <li>At any instant a rigid body moving in the plane is turning about <b>one point</b> — its <b>instantaneous centre of rotation</b>, the point whose velocity is zero just then. It is found where the <em>perpendiculars</em> to any two points' velocities cross: each point must be swinging square to the line joining it to the centre, so the centre lies on both perpendiculars at once.</li>
+        <li>That centre is not fixed — it moves as the body moves. Draw its track in the <b>fixed plane</b> and you get the <b>fixed centrode</b>; draw its track in the <b>moving plane</b>, carried along with the body, and you get the <b>moving centrode</b>. Two curves, one standing still, one riding with the body.</li>
+        <li>At each instant the two centrodes pass through the <em>same</em> point — the centre of rotation — and the body is, just then, turning about it, so the moving curve is <b>pivoting on the fixed one with no slip</b>. Over the whole motion the moving centrode therefore <b>rolls without slipping</b> on the fixed centrode. Any planar motion whatsoever is a <a href="../wheel/">roulette</a>; the only question is which two curves.</li>
+        <li>The <b>sliding rod</b> answers it in circles. Its end on the vertical rail moves straight up, so the centre is level with it; its end on the horizontal rail moves straight across, so the centre is directly above it — the centre is the fourth corner of the rectangle, always a <b>rod's length</b> from the corner of the rails. The fixed centrode is a <b>circle of that length</b>; the moving centrode, carried in the rod, is a circle of <b>half</b> it, with the rod as its diameter.</li>
+        <li>So the whole slide is the <a href="../../2026-11-16-cardan/">Cardan</a> pair — a circle rolling inside one twice as wide. The ends of the rod are points of the rolling circle, so they run <b>dead straight</b> along the rails; a point off the rim draws an <b>ellipse</b>, the midpoint a <b>circle</b>; and the family of rod positions wraps the four-cusped <a href="../../2026-11-28-evolute/">astroid</a> — the same star the <a href="../wheel/">wheel</a> rolled next door, here the shadow of a rod sliding down a wall.</li>
+      </ul>
+      <p class="pull">A machine does not move <em>like</em> a rolling wheel by accident of its shape. Every planar motion is a wheel rolling on a wheel exactly — the centrodes are only waiting to be drawn.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The two</p>
+      <h2 id="sib-h">The curves a wheel draws, and the motion every machine already is</h2>
+      <div class="siblings">
+        <a href="../wheel/"><span class="w">Wheel</span><span class="d">the roulette engine — roll a circle on a line or a circle, carry a point, and draw the cycloid, cardioid, deltoid, astroid and the straight line</span></a>
+        <a href="../centrode/" aria-current="page"><span class="w">Centrode</span><span class="d">the theorem beneath it — every planar motion is a roulette, two curves rolling on each other, shown on a sliding rod and Cardan's two circles</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Roulette · the motion every machine already is · 2026-11-30 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
