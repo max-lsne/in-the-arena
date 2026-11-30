@@ -196,6 +196,25 @@
     ctx.stroke();
   }
 
+  function drawCusps(ctx, F) {
+    // where the carried point touches down — the cusps the verdict counts. Only the pure cycloidal
+    // curves (point on the rim) have them; placed analytically at the contact points, not hunted on
+    // the drawn curve, so a dot sits on a cusp exactly. A curtate or prolate curve has none.
+    if (!S.trace || Math.abs(S.dist - 100) > 2) return;
+    const marks = [];
+    if (S.base === 'line') {
+      for (let k = 0; k <= S.arches; k++) marks.push({ x: TAU * k * R_WHEEL, y: 0 });
+    } else {
+      const R = S.ratio * R_WHEEL;
+      if (S.base === 'inside' && S.ratio === 2) return;        // the straight line: no cusp, a fold
+      for (let j = 0; j < S.ratio; j++) { const a = TAU * j / S.ratio; marks.push({ x: R * Math.cos(a), y: R * Math.sin(a) }); }
+    }
+    for (const m of marks) {
+      ctx.fillStyle = C.base; ctx.beginPath(); ctx.arc(F.X(m.x), F.Y(m.y), 3, 0, TAU); ctx.fill();
+      ctx.strokeStyle = C.field; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(F.X(m.x), F.Y(m.y), 3, 0, TAU); ctx.stroke();
+    }
+  }
+
   function drawWheel(ctx, F) {
     const s = at(S.phase), r = R_WHEEL;
     // the rolling wheel
@@ -219,6 +238,7 @@
     const F = frame(w, h);
     drawBase(ctx, F);
     drawCurve(ctx, F);
+    drawCusps(ctx, F);
     drawWheel(ctx, F);
     setVerdict();
   }
