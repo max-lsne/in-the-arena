@@ -173,6 +173,17 @@
     ctx.moveTo(F.X(g.B.x), F.Y(g.B.y)); ctx.lineTo(F.X(g.pole.x), F.Y(g.pole.y));   // vertical, through B
     ctx.stroke(); ctx.setLineDash([]);
   }
+  function drawAstKiss(ctx, F, t) {
+    // where the rod touches the astroid it wraps. The rod line x/(L cosθ) + y/(L sinθ) = 1 is tangent to
+    // the astroid at (L cos³θ, L sin³θ): a point that lies on the line (cos³/cos + sin³/sin = 1) and on the
+    // envelope. A gold dot sits there, so the wrapping is shown — the rod kissing the star, not crossing it.
+    if (!S.showAst) return;
+    const c = Math.cos(t), s = Math.sin(t);
+    const k = { x: L * c * c * c, y: L * s * s * s };
+    ctx.fillStyle = C.base; ctx.beginPath(); ctx.arc(F.X(k.x), F.Y(k.y), 3, 0, TAU); ctx.fill();
+    ctx.strokeStyle = C.field; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(F.X(k.x), F.Y(k.y), 3, 0, TAU); ctx.stroke();
+  }
+
   function drawRod(ctx, F, g) {
     // the rod
     ctx.strokeStyle = C.rod2; ctx.lineWidth = 3; ctx.lineCap = 'round';
@@ -198,6 +209,7 @@
     drawFixedCentrode(ctx, F);
     drawEllipse(ctx, F);
     drawMoving(ctx, F, g);
+    drawAstKiss(ctx, F, th());
     drawRod(ctx, F, g);
     setVerdict();
   }
