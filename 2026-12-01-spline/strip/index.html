@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strip — the thin lath a draughtsman bends through points, and the curve it settles to. Pin a flexible strip of wood or steel at a handful of points with weights — the ducks — and let it go. With nowhere else to put its length, the lath takes the one shape that spends the least bending energy: of all the curves through those points, the smoothest, the one whose curvature is as small and as evenly spread as it can be. This page relaxes exactly that strip. The lath is a chain of many little nodes; the ones under a duck are held, the rest are free, and the strip is nudged downhill in bending energy — the squared bend summed along its whole length — until it can fall no further. What it settles into is the natural cubic spline: between each pair of ducks a gentle cubic, meeting its neighbours in value, slope and curvature, running dead straight in curvature past the outermost ducks where the strip is free. The curve is not drawn from a formula; it is relaxed into, node by node, the way the real strip finds it. Drag a duck and watch the whole lath settle again.</title>
+  <meta name="description" content="A draughtsman's spline: a thin elastic lath pinned at points by weights (ducks) relaxes to the shape of least bending energy — the natural cubic spline. The strip is modelled as a chain of nodes and nudged downhill in squared bending summed along its length until it settles; drag a duck, add or remove ducks, disturb the strip and watch it find its rest again. The smooth curve as a physical minimum, relaxed into node by node, never plotted from a formula." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M3 20 C9 9 14 9 16 15 C18 21 23 24 29 13' fill='none' stroke='%232f7d6b' stroke-width='2.2'/%3E%3Ccircle cx='8' cy='12.6' r='2' fill='%23b0623a'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%23b0623a'/%3E%3Ccircle cx='24' cy='18.4' r='2' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Strip — the thin lath a draughtsman bends through points, and the curve it settles to" />
+  <meta property="og:description" content="Pin a flexible lath at points with weights and let it relax: of all the curves through them it takes the one of least bending energy — the natural cubic spline, relaxed into node by node, not plotted from a formula." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Spline</a> · strip · <a href="../cubic/">cubic</a> · <a href="../basis/">basis</a> · 2026-12-01</p>
+      <p class="pron"><b>spline</b> · <i>noun</i> · a thin flexible strip of wood or metal, held down at points by weights, that a draughtsman bends through them to draw a fair curve — later, the piecewise polynomial that curve is</p>
+      <h1>Strip</h1>
+      <p class="lede">Pin a thin lath at a few points, let go, and it finds the smoothest curve through them on its own.</p>
+      <p class="sub">A <b>lath</b> — a flexible strip of wood or steel — is held down at a handful of points by weights, the <b>ducks</b>. With its length fixed and nowhere else to go, it settles into the one shape that spends the least <b>bending energy</b>: of all curves through those points, the <em>smoothest</em>. That shape is the <a href="../cubic/">natural cubic spline</a>. Here the lath is a chain of little nodes — the ones under a duck held, the rest free — and it is nudged <b>downhill in bending energy</b> until it can fall no further. The curve is not drawn from a formula; it is <em>relaxed into</em>, node by node, the way the real strip finds it. Drag a duck and watch the whole lath settle again.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The bench</p>
+      <h2 id="bench-h">A lath, pinned by ducks, let go</h2>
+      <p>The <b>terracotta ducks</b> pin the lath to fixed points. The <b>slate lath</b> runs through them — held at each duck, free everywhere between — and the <b>teal curve</b> is the strip once it has settled, the shape of least bending. Drag a duck to move where the strip is pinned and watch it relax to a new rest; add or drop ducks; or <b>disturb</b> the free strip and see it fall back to the same smooth curve. The meter reads the bending energy still left to shed.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-rest" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">The lath, at rest</span>
+              <small id="verdict-sub">ready</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A horizontal band in which a slate lath is pinned at terracotta ducks and relaxes to a smooth teal curve of least bending energy."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="e-bar"></div></div>
+              <div class="cap"><span>bending energy</span><span id="e-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a duck to move a pinned point; <b>drag the strip</b> between ducks to pluck it. <kbd>space</kbd> disturbs the lath and lets it resettle; <kbd>+</kbd> <kbd>−</kbd> add or drop a duck; <kbd>R</kbd> re-scatters the ducks.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-knot"></i> ducks, pinning the strip</span>
+              <span><i class="l-lath"></i> lath, free between</span>
+              <span><i class="l-curve"></i> the settled spline</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="ducks">Ducks <span class="val"><span id="ducks-v">5</span></span></label>
+                <input type="range" id="ducks" min="2" max="8" step="1" value="5" />
+                <p class="ctl-note">How many weights pin the lath. Two ducks and the least-bending strip is a dead <b>straight line</b> — no bend is the least bend. Add ducks and the strip must curve to reach them all, each new duck a new place it is forced through.</p>
+              </div>
+              <div class="ctl">
+                <label for="stiff">Relaxation <span class="val"><span id="stiff-v">normal</span></span></label>
+                <input type="range" id="stiff" min="2" max="60" step="1" value="24" />
+                <p class="ctl-note">How hard the strip is nudged downhill each frame — how many relaxation sweeps it takes per tick. Slow it right down to watch the bend travel out of the lath; speed it up and it snaps to rest almost at once. It settles to the same curve either way.</p>
+              </div>
+              <div class="ctl">
+                <label for="nodes">Lath nodes <span class="val"><span id="nodes-v">71</span></span></label>
+                <input type="range" id="nodes" min="40" max="100" step="10" value="70" />
+                <p class="ctl-note">How finely the strip is chopped into little nodes. More nodes is a truer strip and a smoother settled curve; the energy it minimises is the squared bend summed over every node. The rest shape barely changes once the nodes are fine enough — the <a href="../cubic/">cubic</a> it lands on is the fine-node limit.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">ducks</span><span class="v" id="r-ducks">5 pinned</span></div>
+              <div class="row"><span class="k">free nodes</span><span class="v" id="r-free">— relaxing</span></div>
+              <div class="row"><span class="k">bending energy</span><span class="v" id="r-energy">—</span></div>
+              <div class="row"><span class="k">rest shape</span><span class="v" id="r-shape">natural cubic</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="disturb-btn" type="button">Disturb</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+              <button class="btn" id="cubic-btn" type="button" aria-pressed="false">Show cubic</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the strip is a spline</p>
+      <h2 id="law-h">Least bending, between fixed points</h2>
+      <ul class="law-list">
+        <li>A thin elastic strip stores energy wherever it bends — the more sharply it curves, the more it holds. Left to itself with its ends pinned, it does what every settling thing does: it finds the shape that holds the <b>least</b> energy. For a gentle strip that is the <em>curvature squared, summed along its length</em>, pushed as low as the pins allow.</li>
+        <li>The pins are the ducks: the strip must pass through each one. So the question is not "the flattest curve" — that would ignore the points — but "the flattest curve <b>through these points</b>". Of the infinitely many curves that thread the ducks, exactly one spends the least bending, and that is the one the strip settles into.</li>
+        <li>Work out which curve that is and it is a <b>cubic between each pair of ducks</b> — third-degree, the lowest that can bend both ways — joined so that value, <em>slope</em> and <em>curvature</em> all match across every duck. A strip cannot kink or snap its bend; those matchings are the no-kink conditions written in arithmetic. That is the <a href="../cubic/">cubic spline</a>, reached here from the physics rather than the algebra.</li>
+        <li>Past the <b>outermost</b> ducks the strip is free — nothing bends it — so it relaxes to <em>zero curvature</em> there and runs out straight. That free-end condition is what makes it the <b>natural</b> cubic spline; weigh the ends down to a chosen slope instead and you get the <em>clamped</em> one.</li>
+        <li>Give it only <b>two</b> ducks and the least-bending curve through two points is the one with no bend at all — a <b>straight line</b>. Every spline hides a straight line in it: the moment there is nothing to curve around, the smoothest curve is no curve, and the strip lies flat.</li>
+      </ul>
+      <p class="pull">The strip does not compute the smooth curve. It <em>is</em> the smooth curve — bending energy, falling to its floor, is the whole of the arithmetic.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One smooth curve, met three ways</h2>
+      <div class="siblings">
+        <a href="../strip/" aria-current="page"><span class="w">Strip</span><span class="d">the physical lath — pinned by ducks and relaxed downhill in bending energy to the natural cubic spline</span></a>
+        <a href="../cubic/"><span class="w">Cubic</span><span class="d">the same curve as arithmetic — piecewise cubics solved by a tridiagonal system, matched in value, slope and curvature</span></a>
+        <a href="../basis/"><span class="w">Basis</span><span class="d">the other route — a curve built from a control polygon by local basis bumps and de Boor's algorithm</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Spline · the smooth curve through points · 2026-12-01 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
