@@ -222,12 +222,19 @@
     // knot ticks
     ctx.fillStyle = withA(C.inkFaint, 0.6);
     for (let i = 0; i < S.U.length; i++) { const x = F.BX(S.U[i]); ctx.fillRect(x - 0.5, B.bot, 1, 4); }
+    // the dragged point's influence interval [U_i, U_{i+p+1}] — the only u where its bump lives
+    if (S.drag >= 0) {
+      const inf = influence(S.drag);
+      ctx.fillStyle = withA(C.pin, 0.1);
+      ctx.fillRect(F.BX(inf[0]), B.top - 6, F.BX(inf[1]) - F.BX(inf[0]), B.bot - (B.top - 6));
+    }
     // each basis bump
     const [a0, a1] = activeRange(S.u);
     for (let i = 0; i <= n; i++) {
       const on = i >= a0 && i <= a1;
-      ctx.strokeStyle = on ? C.lath2 : withA(C.lath, 0.5);
-      ctx.lineWidth = on ? 2 : 1.3; ctx.lineJoin = 'round';
+      if (i === S.drag) { ctx.strokeStyle = C.pin; ctx.lineWidth = 2.4; }
+      else { ctx.strokeStyle = on ? C.lath2 : withA(C.lath, 0.5); ctx.lineWidth = on ? 2 : 1.3; }
+      ctx.lineJoin = 'round';
       ctx.beginPath(); let started = false;
       for (let j = 0; j <= M; j++) {
         const u = Math.min(0.99999, j / M), v = cox(i, p, u);
