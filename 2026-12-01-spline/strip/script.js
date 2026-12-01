@@ -193,7 +193,7 @@
   // ---- naming / verdict ----
   function kind() {
     if (S.ducks <= 2) return { name: 'A straight line', note: 'two ducks — no bend is the least bend', cls: 'line' };
-    if (S.settled) return { name: 'Settled — the natural cubic', note: 'bending at its floor, curvature matched across every duck', cls: 'smooth' };
+    if (S.settled) return { name: 'Settled — the natural cubic', note: 'curvature matched across every duck, straight past the outer two', cls: 'smooth' };
     return { name: 'Relaxing', note: 'the bend travelling out of the strip', cls: 'open' };
   }
 
@@ -233,6 +233,9 @@
       ctx.stroke();
     }
 
+    // the natural free ends: past the outermost ducks the lath is unbent, running out straight
+    drawFreeEnds(ctx, F);
+
     // the ducks
     for (let di = 0; di < S.duck.length; di++) {
       const d = S.duck[di], X = F.X(d.t), Y = F.Y(d.y);
@@ -244,6 +247,24 @@
       ctx.beginPath(); ctx.moveTo(X - 5, Y); ctx.lineTo(X + 5, Y); ctx.lineTo(X, Y + 11); ctx.closePath(); ctx.fill();
     }
     setVerdict();
+  }
+
+  // past the first and last ducks the strip is free — it relaxes to zero curvature and runs out dead
+  // straight. Mark that: a green guide along each run-out (it lies on the already-straight lath) and an
+  // open ring on the two ducks that bound it, so the "natural" end condition can be seen, not just stated.
+  function drawFreeEnds(ctx, F) {
+    if (!(S.ducks > 2 && S.settled)) return;
+    const N = S.nodes, y = S.y;
+    const sorted = [...S.duck].sort((a, b) => a.t - b.t);
+    const lo = nodeOf(sorted[0].t), hi = nodeOf(sorted[sorted.length - 1].t);
+    ctx.strokeStyle = withA(C.keep, 0.85); ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+    for (const [i0, i1] of [[0, lo], [hi, N]]) {
+      if (i1 - i0 < 1) continue;
+      ctx.beginPath(); ctx.moveTo(F.X(i0 / N), F.Y(y[i0])); ctx.lineTo(F.X(i1 / N), F.Y(y[i1])); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.strokeStyle = C.keep; ctx.lineWidth = 1.8;
+    for (const d of [sorted[0], sorted[sorted.length - 1]]) { ctx.beginPath(); ctx.arc(F.X(d.t), F.Y(d.y), 9, 0, TAU); ctx.stroke(); }
   }
 
   // ---- relaxation loop ----
