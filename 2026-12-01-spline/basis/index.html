@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basis — the other smoothness: a curve built from a control polygon by local basis bumps, the B-spline. Give up threading the points and do something gentler instead. Scatter a handful of control points, string them into an open polygon, and hang off each one a basis function — a little bump that rises and falls over only a few spans of the parameter and is flat zero everywhere else. The curve is the control points weighted by their bumps and summed; because every bump is local, each control point pulls only the stretch of curve near it and leaves the rest untouched, which is the whole reason this curve, the B-spline, won computer-aided design and type and animation, where you want to tug one handle and disturb only what is nearby. The bumps are the Cox-de Boor basis functions, built by a recursion that climbs from flat boxes to smooth humps one degree at a time, and the point on the curve is found by de Boor's algorithm, the same recursion run geometrically — repeated weighted averages of the control points folding down to the single point. Raise the degree from a raw polygon through a taut quadratic to a smooth cubic; move a control point and watch only its neighbourhood of the curve stir; sweep the construction and see the averages collapse to the moving point.</title>
+  <meta name="description" content="The B-spline: a smooth curve built from a control polygon by local basis functions. Each control point carries a Cox–de Boor basis bump nonzero over only a few spans, so moving one point changes only the nearby curve — local control, the property that made B-splines the workhorse of CAD, type and animation. Points on the curve come from de Boor's algorithm, nested weighted averages of the control points. Raise the degree from polyline to quadratic to cubic, drag a control point and see only its neighbourhood stir, sweep the de Boor construction and watch the averages fold down to the point. The smooth curve, built without passing through the points." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M4 24 L10 9 L22 9 L28 24' fill='none' stroke='%23637883' stroke-width='1.4' stroke-dasharray='3 2'/%3E%3Cpath d='M4 24 C10 12 22 12 28 24' fill='none' stroke='%232f7d6b' stroke-width='2.2'/%3E%3Ccircle cx='10' cy='9' r='2' fill='%23b0623a'/%3E%3Ccircle cx='22' cy='9' r='2' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Basis — the other smoothness: the B-spline, built from a control polygon by local bumps" />
+  <meta property="og:description" content="Hang a local basis bump off each control point and sum: the B-spline, where moving one handle stirs only the nearby curve. Cox–de Boor basis functions, de Boor's algorithm, degree from polyline to cubic." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Spline</a> · <a href="../strip/">strip</a> · <a href="../cubic/">cubic</a> · basis · 2026-12-01</p>
+      <p class="pron"><b>B-spline</b> · <i>noun</i> · <i>basis spline</i> — a curve got by weighting a control polygon with basis functions, each nonzero over only a few spans, so that every control point governs only its own neighbourhood of the curve</p>
+      <h1>Basis</h1>
+      <p class="lede">Stop threading the points. Hang a local bump off each one and add them up — the curve goes near, not through, and every handle is local.</p>
+      <p class="sub">Scatter <b>control points</b>, string them into an open polygon, and give each a <b>basis function</b> — a bump that rises over only a few spans and is flat zero elsewhere. The curve is the points <em>weighted by their bumps and summed</em>. Because each bump is <b>local</b>, a control point pulls only the nearby curve — the property that won the B-spline its place in type, <abbr title="computer-aided design">CAD</abbr> and animation. The bumps are the <b>Cox–de Boor</b> basis functions; the point on the curve is found by <b>de Boor's</b> algorithm, the same recursion run as repeated averages. Raise the degree, move a point, sweep the construction.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The bench</p>
+      <h2 id="bench-h">A control polygon, and the curve its bumps blend</h2>
+      <p>The <b>terracotta control points</b>, joined by the faint <b>slate polygon</b>, steer the curve without being on it (bar the clamped ends). The <b>teal curve</b> is their weighted blend. Turn on the <b>basis functions</b> to see the bumps under the curve — each owning a few spans, together summing to one at every parameter. <b>Drag a control point</b> and watch only its stretch of curve move; raise the <b>degree</b> from a raw polygon to a cubic; <b>sweep</b> the de Boor construction and see the averages fold down to the travelling point.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Cubic B-spline</span>
+              <small id="verdict-sub">ready</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A slate control polygon of terracotta control points, the teal B-spline curve they blend, and an optional strip of basis-function bumps beneath."></canvas>
+            </div>
+            <p class="hint"><b>Drag</b> a control point to reshape the curve near it. <kbd>space</kbd> sweeps the de Boor construction; <kbd>←</kbd> <kbd>→</kbd> step it; <kbd>D</kbd> cycles the degree; <kbd>B</kbd> shows the basis bumps; <kbd>+</kbd> <kbd>−</kbd> add or drop a point.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-knot"></i> control points</span>
+              <span><i class="l-lath"></i> control polygon &amp; basis</span>
+              <span><i class="l-curve"></i> the B-spline</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="seg" role="group" aria-label="Degree of the B-spline">
+                <button type="button" id="d-1" aria-pressed="false">Degree 1</button>
+                <button type="button" id="d-2" aria-pressed="false">Degree 2</button>
+                <button type="button" id="d-3" aria-pressed="true">Degree 3</button>
+              </div>
+              <div class="ctl">
+                <label for="pts">Control points <span class="val"><span id="pts-v">7</span></span></label>
+                <input type="range" id="pts" min="4" max="9" step="1" value="7" />
+                <p class="ctl-note">How many handles steer the curve. The curve runs <b>near</b> them, not through — only the two clamped <b>ends</b> are touched. Each point owns a bump over <span class="mono">degree + 1</span> spans; add points for finer control, each reaching only its own stretch.</p>
+              </div>
+              <div class="ctl">
+                <label for="uparam">Parameter <span class="val"><span id="uparam-v">u = 0.50</span></span></label>
+                <input type="range" id="uparam" min="0" max="1000" step="1" value="500" />
+                <p class="ctl-note">Where along the curve the <b>de Boor</b> construction is drawn. At this <span class="mono">u</span> only a few basis bumps are nonzero — the <span class="mono">degree + 1</span> control points whose averages, folded down, give the point. Sweep it with <kbd>space</kbd> to watch the scaffold trace the curve.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">degree</span><span class="v" id="r-deg">3 (cubic)</span></div>
+              <div class="row"><span class="k">control points</span><span class="v" id="r-pts">7</span></div>
+              <div class="row"><span class="k">knot vector</span><span class="v" id="r-knots">clamped uniform</span></div>
+              <div class="row"><span class="k">curve spans</span><span class="v" id="r-spans">4</span></div>
+              <div class="row"><span class="k">continuity</span><span class="v" id="r-cont">C² between spans</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="basis-btn" type="button" aria-pressed="false">Basis functions</button>
+              <button class="btn" id="deboor-btn" type="button" aria-pressed="false">de Boor sweep</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the bumps give local control</p>
+      <h2 id="law-h">Near, not through — and only nearby</h2>
+      <ul class="law-list">
+        <li>A basis function <span class="mono">N<sub>i,p</sub></span> is a <b>bump</b>: it climbs from zero, humps over a few spans of the parameter, and falls back to zero, staying flat zero everywhere outside. The <a href="../cubic/">interpolating spline</a> had no such thing — its influence spread, faintly, along the whole curve. These bumps are deliberately <em>penned in</em>.</li>
+        <li>They are built by the <b>Cox–de Boor</b> recursion: at degree zero a basis function is a flat <em>box</em> on one span; each higher degree blends two neighbouring lower-degree pieces with linear weights, so a box becomes a tent becomes a smooth hump, widening by one span each time. Degree <span class="mono">p</span> means each bump lives over <span class="mono">p + 1</span> spans — no more.</li>
+        <li>The curve is just <span class="mono">C(u) = Σ Pᵢ Nᵢ,ₚ(u)</span> — every control point scaled by its bump and added. Where a bump is zero its point has <b>no say</b>. At any <span class="mono">u</span> only <span class="mono">p + 1</span> bumps are nonzero, so only <span class="mono">p + 1</span> points matter there; move any other and that part of the curve <em>does not stir</em>. That is <b>local control</b>, and it is why a type designer or animator reaches for this curve.</li>
+        <li>To find the point without summing bumps, run <b>de Boor's algorithm</b>: take the <span class="mono">p + 1</span> active control points and replace them, level by level, with weighted averages of neighbours, until a single point is left — the point on the curve. It is <a href="../../2026-11-30-roulette/">rolling</a>'s cousin <a href="https://en.wikipedia.org/wiki/De_Casteljau%27s_algorithm">de Casteljau</a> done on a knot vector, pure repeated <em>lerps</em>, stable and exact.</li>
+        <li>The <b>degree</b> is the dial between faithfulness and smoothness. Degree <span class="mono">1</span> and the bumps are tents that sum to the <b>control polygon itself</b> — the curve is the raw dog-leg through every point. Raise it and the curve pulls away from the corners into the polygon, smoother and slacker: degree <span class="mono">2</span> is <b>C¹</b>, degree <span class="mono">3</span> is <b>C²</b>, each degree bought with one more span of reach and one corner more rounded.</li>
+      </ul>
+      <p class="pull">Interpolation sits the curve on the data and pays in reach; the B-spline lets the data go and keeps every handle local. One question — through, or near? — and it splits the whole subject.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One smooth curve, met three ways</h2>
+      <div class="siblings">
+        <a href="../strip/"><span class="w">Strip</span><span class="d">the physical lath — pinned by ducks and relaxed downhill in bending energy to the natural cubic spline</span></a>
+        <a href="../cubic/"><span class="w">Cubic</span><span class="d">the same curve as arithmetic — piecewise cubics solved by a tridiagonal system, matched in value, slope and curvature</span></a>
+        <a href="../basis/" aria-current="page"><span class="w">Basis</span><span class="d">the other route — a curve built from a control polygon by local basis bumps and de Boor's algorithm</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Spline · the smooth curve through points · 2026-12-01 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

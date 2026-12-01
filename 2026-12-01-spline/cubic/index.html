@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cubic — the draughtsman's strip written as arithmetic: a cubic between each pair of knots, matched in value, slope and curvature. Instead of bending a lath, demand the answer directly. Put a cubic polynomial on each interval between knots — third-degree, the lowest that can bend both ways — and ask that where two meet they agree not only in height but in slope and in curvature, so no join shows and no kink forms. Writing those curvature-matching conditions down turns the whole curve into a single band of equations in the unknown second derivatives at the knots, and because each knot only talks to its two neighbours the band is tridiagonal — a system the Thomas algorithm sweeps through in one pass forward and one back. Solve it, read the cubics off, and you have the exact shape the pinned strip would have taken, got from algebra rather than from wood. Choose natural free ends, where the curvature runs out to zero past the last knots, or clamp the ends to slopes you set; drag the knots and watch the tridiagonal system re-solve and the second-derivative graph stay unbroken across every join.</title>
+  <meta name="description" content="The cubic spline as arithmetic: a cubic on each interval between knots, joined so value, slope and curvature all match, which makes the unknown knot curvatures a tridiagonal system solved by the Thomas algorithm. Drag knots and watch it re-solve; switch natural free ends for clamped ends with chosen slopes; show the piecewise-linear second-derivative graph that runs unbroken across every knot — the C² continuity the bent strip obeys without arithmetic. The same curve the lath settles into, got directly." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M3 22 C8 8 13 8 16 15 C19 22 24 24 29 11' fill='none' stroke='%232f7d6b' stroke-width='2.2'/%3E%3Ccircle cx='3' cy='22' r='2' fill='%23b0623a'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%23b0623a'/%3E%3Ccircle cx='29' cy='11' r='2' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Cubic — the draughtsman's strip written as arithmetic" />
+  <meta property="og:description" content="A cubic between each pair of knots, matched in value, slope and curvature: the unknown curvatures fall out of one tridiagonal system. Natural or clamped ends, the C² second-derivative graph unbroken across every knot." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Spline</a> · <a href="../strip/">strip</a> · cubic · <a href="../basis/">basis</a> · 2026-12-01</p>
+      <p class="pron"><b>cubic spline</b> · <i>noun</i> · a curve made of a separate cubic polynomial on each interval between knots, joined so that value, slope and curvature run on unbroken — the strip's shape, got by solving rather than bending</p>
+      <h1>Cubic</h1>
+      <p class="lede">Don't bend the strip — demand its shape. A cubic per gap, matched in curvature, falls out of one banded system.</p>
+      <p class="sub">Put a <b>cubic</b> on each interval between <b>knots</b> — third-degree, the lowest that bends both ways — and ask that where two meet they agree in <em>height</em>, <em>slope</em> and <em>curvature</em>, so no join shows. Those matchings turn the whole curve into one band of equations in the unknown <b>second derivatives</b> at the knots, and because each knot speaks only to its neighbours the band is <b>tridiagonal</b> — swept in a single pass by the <a href="https://en.wikipedia.org/wiki/Tridiagonal_matrix_algorithm">Thomas algorithm</a>. Solve it, read the cubics off, and you have the exact shape the <a href="../strip/">pinned strip</a> would take — from algebra, not wood. Drag the knots; watch it re-solve.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The bench</p>
+      <h2 id="bench-h">Knots, and the cubics between them</h2>
+      <p>The <b>terracotta knots</b> are the points the curve must pass through. On each gap between them sits one <b>cubic</b>; the <b>teal curve</b> is all of them strung together, and at every knot they are made to match in value, slope and curvature. Drag a knot — in height or along — and the whole <b>tridiagonal system</b> re-solves at once. Turn on the <b>S″ graph</b> to see the curvature: piecewise-straight, and <em>unbroken</em> across every knot — the signature of a real spline, the thing the bent strip can't help doing.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-smooth" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">C² — smooth to the curvature</span>
+              <small id="verdict-sub">natural</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="Terracotta knots joined by a smooth teal cubic spline, with an optional second-derivative graph below showing curvature unbroken across every knot."></canvas>
+            </div>
+            <p class="hint"><b>Drag</b> a knot to move it; the end knots carry <b>slope handles</b> when clamped. <kbd>E</kbd> switches natural and clamped ends; <kbd>S</kbd> shows the second-derivative graph; <kbd>+</kbd> <kbd>−</kbd> add or drop a knot; <kbd>R</kbd> re-scatters.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-knot"></i> knots, hit exactly</span>
+              <span><i class="l-curve"></i> the cubic spline</span>
+              <span><i class="l-lath"></i> S″, the curvature</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="seg" role="group" aria-label="End condition">
+                <button type="button" id="b-nat" aria-pressed="true">Natural ends</button>
+                <button type="button" id="b-clamp" aria-pressed="false">Clamped ends</button>
+              </div>
+              <div class="ctl">
+                <label for="knots">Knots <span class="val"><span id="knots-v">6</span></span></label>
+                <input type="range" id="knots" min="3" max="9" step="1" value="6" />
+                <p class="ctl-note">How many points the curve is pinned through. Each new knot adds one row to the <b>tridiagonal</b> system and one more cubic piece. Three is the fewest that makes a genuinely curved spline; two would leave a single <a href="../strip/">straight line</a>.</p>
+              </div>
+              <div class="ctl" id="slope-ctl" hidden>
+                <label for="slope0">Left end slope <span class="val"><span id="slope0-v">0.0</span></span></label>
+                <input type="range" id="slope0" min="-30" max="30" step="1" value="0" />
+                <p class="ctl-note">With <b>clamped</b> ends you set the curve's slope where it starts and finishes, instead of letting the curvature die to zero. Drag the end knots' handles directly, or use these. Natural ends are the free strip; clamped ends are the strip pinned to a chosen tilt.</p>
+              </div>
+              <div class="ctl" id="slopeN-ctl" hidden>
+                <label for="slopeN">Right end slope <span class="val"><span id="slopeN-v">0.0</span></span></label>
+                <input type="range" id="slopeN" min="-30" max="30" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">knots</span><span class="v" id="r-knots">6</span></div>
+              <div class="row"><span class="k">cubic pieces</span><span class="v" id="r-pieces">5</span></div>
+              <div class="row"><span class="k">end condition</span><span class="v" id="r-cond">natural</span></div>
+              <div class="row"><span class="k">system</span><span class="v" id="r-sys">tridiagonal 4×4</span></div>
+              <div class="row"><span class="k">continuity</span><span class="v" id="r-cont">C² — value, slope, curvature</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="sdd-btn" type="button" aria-pressed="false">S″ graph</button>
+              <button class="btn" id="strip-btn" type="button" aria-pressed="false">Lay strip over</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the curvatures solve a band</p>
+      <h2 id="law-h">Match the joins, and a tridiagonal system appears</h2>
+      <ul class="law-list">
+        <li>On each gap, a <b>cubic</b> is fixed once you know its two end heights and its two end <em>curvatures</em>. The heights are given — they are the knots. So the only unknowns in the whole curve are the <b>second derivatives at the knots</b>, one number per knot: call them <span class="mono">M₀ … Mₙ</span>.</li>
+        <li>The cubics already share heights at each knot by construction, and sharing a known second derivative there makes them share <em>curvature</em> too. What is <b>not</b> yet guaranteed is the <b>slope</b>: the piece on the left and the piece on the right must leave the knot at the same angle. Writing "slopes match" at an interior knot gives <em>one equation</em>, and it involves only that knot's <span class="mono">M</span> and its two neighbours'.</li>
+        <li>Three terms per row, one row per interior knot: the system is <b>tridiagonal</b>. It is also diagonally dominant, so it never needs pivoting — the <b>Thomas algorithm</b> solves it in one forward sweep and one back, in time flat in the number of knots. No big matrix, no inversion; a band and two passes.</li>
+        <li>The two <b>end</b> knots need a rule of their own, and there are two famous choices. <b>Natural</b>: set <span class="mono">M₀ = Mₙ = 0</span> — zero curvature at the ends, the <a href="../strip/">free strip</a> running out straight. <b>Clamped</b>: fix the end <em>slopes</em> instead, which gives the end rows their own equations. Natural is the lath left alone; clamped is the lath held to a tilt.</li>
+        <li>Read the solved <span class="mono">M</span>'s back into each cubic and the curve is <b>C²</b> — continuous in value, slope and curvature everywhere. Turn on the second-derivative graph and you see it directly: a <em>piecewise-straight</em> line (a cubic's curvature is linear) that is nonetheless <b>unbroken</b> at every knot. That unbroken curvature is the whole definition of a cubic spline, and it is exactly what the strip, bending, provides for free.</li>
+      </ul>
+      <p class="pull">The strip finds the curve by relaxing; the arithmetic finds it by matching joins. One band of equations, and they are the same curve.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One smooth curve, met three ways</h2>
+      <div class="siblings">
+        <a href="../strip/"><span class="w">Strip</span><span class="d">the physical lath — pinned by ducks and relaxed downhill in bending energy to the natural cubic spline</span></a>
+        <a href="../cubic/" aria-current="page"><span class="w">Cubic</span><span class="d">the same curve as arithmetic — piecewise cubics solved by a tridiagonal system, matched in value, slope and curvature</span></a>
+        <a href="../basis/"><span class="w">Basis</span><span class="d">the other route — a curve built from a control polygon by local basis bumps and de Boor's algorithm</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Spline · the smooth curve through points · 2026-12-01 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
