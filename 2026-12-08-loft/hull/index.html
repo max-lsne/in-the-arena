@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hull — the box a Bézier curve can never leave, and the splitting that renders it by flattening. Every point of a Bézier is a weighted average of its control points, and an average always lands somewhere between the things averaged — so the whole curve is trapped inside the convex hull of its control points, the smallest box with no dents that holds them all. It never bulges past the polygon, never swings wide of it; the hull is a promise the curve keeps. That one fact is why a drawing program can throw a curve away without looking at it — if its hull is off-screen, the curve is, and if two curves' hulls do not overlap they cannot cross. And the same corner-cutting that drew the curve also splits it: stop the de Casteljau construction partway and the points it built are the control points of the two halves, each a Bézier in its own right with its own, tighter hull. Split, and split the halves, and split again, and the chain of little polygons presses down onto the curve from both sides until the difference is less than a pixel — which is exactly how a Bézier is drawn on a screen, not by a formula but by flattening. Drag the control points to reshape the cage; deepen the subdivision and watch the gap to the curve fall toward nothing.</title>
+  <meta name="description" content="The convex hull of a Bézier's control points, drawn as the box the curve can never leave — because every point of the curve is an average of the control points, and an average stays between them. Subdivision by de Casteljau splits the curve into halves, each with a tighter hull; recursing flattens a chain of little polygons onto the curve, the measured gap falling toward zero — how curves are rendered. Drag the control points, deepen the subdivision, nest the piece hulls." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M4 27 L9 6 L27 5 L28 20 Z' fill='%23637883' fill-opacity='0.28' stroke='%23637883' stroke-width='1.2'/%3E%3Cpath d='M4 27 C4 13 20 11 28 20' fill='none' stroke='%232f7d6b' stroke-width='2.4'/%3E%3Ccircle cx='4' cy='27' r='2' fill='%23b0623a'/%3E%3Ccircle cx='9' cy='6' r='2' fill='%23b0623a'/%3E%3Ccircle cx='27' cy='5' r='2' fill='%23b0623a'/%3E%3Ccircle cx='28' cy='20' r='2' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Hull — the box a Bézier curve can never leave, and the split that renders it" />
+  <meta property="og:description" content="Every point of a Bézier is an average of its control points, so the curve stays inside their convex hull. Subdivision splits it into tighter-hulled halves; recursing flattens little polygons onto the curve — how curves are drawn." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Loft</a> · <a href="../corner/">corner</a> · hull · <a href="../join/">join</a> · 2026-12-08</p>
+      <p class="pron"><b>hull</b> · <i>noun</i> · the body of a ship, the fair-curved shell the mould loft exists to draw; here, the <i>convex hull</i> — the smallest dent-free box around the control points, the shell the curve is sprung inside</p>
+      <h1>Hull</h1>
+      <p class="lede">The curve is an average of its points, and an average cannot leave the box they make.</p>
+      <p class="sub">Every point of a <a href="../corner/">Bézier</a> is a weighted average of the control points, and an average lands <em>between</em> the things averaged — so the whole curve is caged inside their <b>convex hull</b>, the smallest box with no dents that holds them all. It never bulges past the polygon. That promise is why a renderer can <b>cull</b> a curve unseen, or know two curves miss. The same corner-cutting that drew the curve also <b>splits</b> it: stop partway and you have the control points of two halves, each with a tighter hull. Split, split again, and the little polygons press onto the curve until the gap is under a pixel — how a curve is drawn, by <b>flattening</b>. Drag a point; deepen the subdivision and watch the gap fall.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The mould loft</p>
+      <h2 id="bench-h">A curve, caged and flattened</h2>
+      <p>The <b>slate box</b> is the convex hull of the <b>terracotta points</b> — the curve's cage. The <b>teal curve</b> is the Bézier, always inside it. Raise the <b>subdivision</b> and the curve is cut into halves, quarters, eighths by the same corner-cutting; the <b>terracotta polygon</b> is those pieces' control points strung together, pressing onto the curve as the pieces multiply. Turn on <b>nest hulls</b> to draw each piece's own box and watch the cage collapse around the curve. Drag a control point to reshape the hull and the curve inside it; the meter reads the widest gap still left between the flattened polygon and the true curve.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Inside the hull</span>
+              <small id="verdict-sub">4 points</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A translucent slate convex hull around terracotta control points, the teal Bézier curve inside it, and a terracotta subdivided polygon pressing onto the curve."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="g-bar"></div></div>
+              <div class="cap"><span>gap · flattened polygon to curve</span><span id="g-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a control point to reshape the hull. <kbd>↑</kbd> <kbd>↓</kbd> deepen or lift the subdivision; <kbd>H</kbd> toggles the hull; <kbd>N</kbd> nests the piece hulls; <kbd>+</kbd> <kbd>−</kbd> add or drop a point; <kbd>R</kbd> re-scatters.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-hull"></i> convex hull</span>
+              <span><i class="l-knot"></i> control points</span>
+              <span><i class="l-curve"></i> the Bézier</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="pts">Control points <span class="val"><span id="pts-v">4</span></span></label>
+                <input type="range" id="pts" min="2" max="6" step="1" value="4" />
+                <p class="ctl-note">How many points the hull is thrown around. With the points in <b>convex position</b> all of them are corners of the hull; drag one <em>inside</em> the others and it drops out of the hull entirely — the curve still feels it, but the cage does not need it.</p>
+              </div>
+              <div class="ctl">
+                <label for="depth">Subdivision <span class="val"><span id="depth-v">3 — 8 pieces</span></span></label>
+                <input type="range" id="depth" min="0" max="6" step="1" value="3" />
+                <p class="ctl-note">How many times the curve is halved by corner-cutting. Each level <b>doubles</b> the pieces and roughly <b>quarters</b> the gap — the flattened polygon closes on the curve fast. At <b>0</b> the polygon is the original control polygon; a few levels in, it is the curve to the eye.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">degree</span><span class="v" id="r-deg">3 · cubic</span></div>
+              <div class="row"><span class="k">hull corners</span><span class="v" id="r-hull">4 of 4</span></div>
+              <div class="row"><span class="k">pieces</span><span class="v" id="r-seg">8</span></div>
+              <div class="row"><span class="k">gap to curve</span><span class="v" id="r-gap">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="hull-btn" type="button" aria-pressed="true">Hide hull</button>
+              <button class="btn" id="nest-btn" type="button" aria-pressed="false">Nest hulls</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the cage holds, and why it shrinks</p>
+      <h2 id="law-h">Average stays between; splitting makes the between smaller</h2>
+      <ul class="law-list">
+        <li>A point of the curve is <span class="mono">B(t) = Σ b<sub>i</sub>(t) P<sub>i</sub></span> with weights <span class="mono">b<sub>i</sub>(t)</span> that are never negative and always sum to one. That is the definition of a point <b>inside</b> the convex hull of the P<sub>i</sub> — a <em>convex combination</em>. So every point of the curve, for every <em>t</em>, lies in the hull. The curve cannot escape its own polygon.</li>
+        <li>The weights being non-negative also means the curve is <b>variation-diminishing</b>: a straight line cannot cut the curve more often than it cuts the control polygon. The curve wiggles no more than its handles tell it to — no surprise loops, no overshoot the polygon did not ask for.</li>
+        <li>To <b>split</b> the curve at <em>t</em>, run de Casteljau and keep the <em>scaffold</em>: the points down one edge of the pyramid are the control points of the left half, the points down the other edge are the right half's. Each half is a Bézier of the same degree, drawn on a <b>smaller</b> hull that hugs its piece of the curve.</li>
+        <li>Halve, and halve the halves. Each split roughly <b>quarters</b> the distance from a piece's control polygon to its arc — second-order convergence — so a handful of levels drives the gap below a pixel. The curve is then drawn as the flattened polygon: no evaluation of the formula, only corner-cutting down to flatness.</li>
+        <li>This is the Bézier's working advantage. The hull gives cheap <b>bounds</b> — cull, clip, test for crossing — without touching the curve; subdivision turns the same construction into a <b>renderer</b> and into robust intersection, each piece's hull vetoed or recursed. One polygon does the bounding and the drawing both.</li>
+      </ul>
+      <p class="pull">The curve is sprung inside a shell it can never pierce — and to draw it you simply tighten the shell until curve and shell are the same line.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One fair curve, met three ways</h2>
+      <div class="siblings">
+        <a href="../corner/"><span class="w">Corner</span><span class="d">the curve built — de Casteljau's repeated averaging, a polygon's corners cut down to the moving point</span></a>
+        <a href="../hull/" aria-current="page"><span class="w">Hull</span><span class="d">the curve caged — the convex hull it cannot leave, and the split that renders it by flattening</span></a>
+        <a href="../join/"><span class="w">Join</span><span class="d">the curve welded — two Bézier pieces made one run, and the continuity the join can hold</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Loft · the fair curve, caged · 2026-12-08 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
