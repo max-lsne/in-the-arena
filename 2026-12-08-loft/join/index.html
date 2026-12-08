@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join — two Bézier curves welded into one run, and how smooth the weld can be made to hold. A single Bézier of high degree is stiff and unruly to steer, so a real curve — the outline of a letter, the path of a camera, the sheer line of a hull — is never one curve but a chain of short ones, each a cubic, laid end to end. Everything then rides on the welds. Two pieces share an end point, so they always at least meet: that is position continuity, C⁰, a join with a possible corner. Line their end handles up so the curve leaves one piece in the very direction it entered — the two handles collinear through the shared point — and the corner vanishes into a tangent join, G¹. Make those handles not just aligned but equal in length, so the curve crosses the weld at the same speed as well as the same heading, and you have C¹, the join the hand calls smooth. Match one thing more, the rate the direction is turning — the curvature — and the weld becomes C², the join the eye simply stops finding, the one a fair hull or a clean typeface is built from. Drag the handles and watch the verdict climb the ladder: corner, tangent, smooth, fair, each a condition on where the handles across the weld are allowed to sit.</title>
+  <meta name="description" content="Welding two cubic Bézier pieces into one curve, and the ladder of continuity at the join: C⁰ position (a possible corner), G¹ tangent (handles collinear through the shared point), C¹ smooth (handles equal, matched in length too), C² fair (curvature matched as well). Drag the control handles and the verdict climbs the ladder; lock the join to keep a chosen continuity, show the osculating circles to see curvature meet. The knot a font path, a motion curve and a B-spline are built from." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M3 24 C7 12 13 11 16 16' fill='none' stroke='%232f7d6b' stroke-width='2.4'/%3E%3Cpath d='M16 16 C19 21 25 20 29 8' fill='none' stroke='%234faa92' stroke-width='2.4'/%3E%3Cline x1='10' y1='11.5' x2='22' y2='20.5' stroke='%23637883' stroke-width='1' stroke-dasharray='2 2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234f8a4a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Join — two Bézier curves welded into one run, and how smooth the weld can hold" />
+  <meta property="og:description" content="Chain two cubic Bézier pieces and the join climbs a ladder: corner, tangent (G¹), smooth (C¹), fair (C²) — each a condition on where the handles across the weld sit. Drag them and watch the verdict climb." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Loft</a> · <a href="../corner/">corner</a> · <a href="../hull/">hull</a> · join · 2026-12-08</p>
+      <p class="pron"><b>join</b> · <i>noun</i> · the place two faired pieces are made one — in the loft, where one batten's run is picked up by the next so the eye reads a single line down the whole length of the hull</p>
+      <h1>Join</h1>
+      <p class="lede">Real curves are chains of short ones, and everything rides on how the welds are made.</p>
+      <p class="sub">A tall <a href="../corner/">Bézier</a> is stiff to steer, so a letterform, a camera path, a hull's sheer line is a <b>chain</b> of cubics laid end to end — and the smoothness lives in the <b>welds</b>. Two pieces share an end, so they always meet: <b>C⁰</b>, a possible corner. Line up the end handles through that point and the corner becomes a <b>tangent</b> join, <b>G¹</b>. Make the handles equal in length too and the curve crosses at one speed as well as one heading — <b>C¹</b>, what the hand calls smooth. Match the <b>curvature</b> as well and it is <b>C²</b>, the weld the eye stops finding. Drag the handles and watch the verdict climb.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The weld</p>
+      <h2 id="bench-h">Two pieces, and the ladder of smoothness between them</h2>
+      <p>Two cubic pieces — the <b>near piece</b> and the <b>far piece</b>, both teal — share the <b>weld point</b>, drawn green when the join is fair and dropping through teal, amber and oxblood as the smoothness falls. The <b>terracotta handles</b> are the control points; the two that sit <em>across</em> the weld are the ones that matter — their direction decides <b>G¹</b>, their length decides <b>C¹</b>, and the pair just beyond decides <b>C²</b>. Lock the join to hold a chosen continuity as you drag the rest; turn on the <b>osculating circles</b> to watch the two pieces' curvatures meet when the weld goes fair. Drag any handle.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-smooth" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Fair — curvature matched</span>
+              <small id="verdict-sub">C²</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="Two teal cubic Bézier pieces meeting at a weld point, their terracotta control handles joined by slate legs, the handles across the weld deciding how smoothly the pieces meet."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="c-bar"></div></div>
+              <div class="cap"><span>smoothness held at the weld</span><span id="c-val">C²</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a handle; the two across the weld set the join. <kbd>L</kbd> locks the join while you drag; <kbd>O</kbd> shows the osculating circles; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> set a corner, a smooth join, a fair join; <kbd>R</kbd> resets.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-curve"></i> the two pieces</span>
+              <span><i class="l-knot"></i> control handles</span>
+              <span><i class="l-lath"></i> handle legs</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="mode">Set the join <span class="val"><span id="mode-v">fair</span></span></label>
+                <div class="seg" id="mode" role="group" aria-label="Set the join">
+                  <button type="button" data-m="corner" aria-pressed="false">Corner</button>
+                  <button type="button" data-m="smooth" aria-pressed="false">Smooth</button>
+                  <button type="button" data-m="fair" aria-pressed="true">Fair</button>
+                </div>
+                <p class="ctl-note">Arrange the handles across the weld for a chosen continuity. <b>Corner</b> breaks the directions apart; <b>Smooth</b> lines them up and matches their length (<b>C¹</b>); <b>Fair</b> matches the curvature too (<b>C²</b>). After, drag anything — the verdict follows the handles, wherever you put them.</p>
+              </div>
+              <div class="ctl">
+                <label for="pull">Outgoing pull <span class="val"><span id="pull-v">1.00</span></span></label>
+                <input type="range" id="pull" min="0.3" max="1.8" step="0.01" value="1" />
+                <p class="ctl-note">With the join <b>locked</b>, how long the far handle is next to the near one — the <b>ratio of speeds</b> across the weld. At <b>1.00</b> the handles are equal and the join is <b>C¹</b>; pull it off 1 and the directions still line up but the speeds do not, dropping the weld to a <b>tangent</b> (<b>G¹</b>) join.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">continuity</span><span class="v" id="r-cont">C² · fair</span></div>
+              <div class="row"><span class="k">turn at weld</span><span class="v" id="r-turn">0.0°</span></div>
+              <div class="row"><span class="k">speed ratio</span><span class="v" id="r-ratio">1.00</span></div>
+              <div class="row"><span class="k">curvature</span><span class="v" id="r-curv">matched</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="lock-btn" type="button" aria-pressed="true">Unlock join</button>
+              <button class="btn" id="circ-btn" type="button" aria-pressed="false">Osculating circles</button>
+              <button class="btn" id="reset-btn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">The ladder, rung by rung</p>
+      <h2 id="law-h">Each step up is one more handle pinned</h2>
+      <ul class="law-list">
+        <li><b>C⁰ — it meets.</b> The two pieces share an end point, so the curve is unbroken: you can draw it without lifting the pen. Nothing more is promised; the pieces may still leave the weld in different directions, and the eye reads a <b>corner</b>. This is all a shared point buys.</li>
+        <li><b>G¹ — it aims true.</b> The end handle coming <em>into</em> the weld and the one going <em>out</em> lie on the <b>same line through the point</b> — the tangent is continuous. The curve leaves in the direction it arrived, so the corner is gone. <em>Geometric</em> continuity: the heading matches, never mind the pace.</li>
+        <li><b>C¹ — it keeps pace.</b> Those two handles are not only aligned but <b>equal in length</b>: the velocity vector, not just its direction, is continuous. For a cubic that is exactly <span class="mono">B₁ = 2J − A₂</span> — the far handle is the near one <em>reflected</em> through the weld. This is the join the hand calls smooth.</li>
+        <li><b>C² — it keeps turning the same.</b> One more condition: the <b>curvature</b> matches, the rate the direction turns is the same on both sides. The pair of handles beyond the first is pinned too — <span class="mono">B₂ = A₁ − 4A₂ + 4J</span> — and the two pieces share an <b>osculating circle</b> at the weld. This is the join the eye cannot find; a fair hull, a clean letterform, holds C² throughout.</li>
+        <li>Chain cubic pieces each held to C² and you have rebuilt the <a href="../../2026-12-01-spline/">spline</a> — a <b>B-spline is a string of Béziers</b>, welded exactly this way, and de Boor's averaging is de Casteljau's run across the welds. The two autumn roads, <em>through</em> the points and <em>toward</em> them, meet here at the join.</li>
+      </ul>
+      <p class="pull">Smoothness is not a property of a curve but of its welds — and a weld is just a rule about where two handles are allowed to sit.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One fair curve, met three ways</h2>
+      <div class="siblings">
+        <a href="../corner/"><span class="w">Corner</span><span class="d">the curve built — de Casteljau's repeated averaging, a polygon's corners cut down to the moving point</span></a>
+        <a href="../hull/"><span class="w">Hull</span><span class="d">the curve caged — the convex hull it cannot leave, and the split that renders it by flattening</span></a>
+        <a href="../join/" aria-current="page"><span class="w">Join</span><span class="d">the curve welded — two Bézier pieces made one run, and the continuity the join can hold</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Loft · the fair curve, welded · 2026-12-08 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
