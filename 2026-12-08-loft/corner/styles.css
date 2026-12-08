@@ -311,6 +311,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px co
 footer { padding: 30px 0 70px; border-top: 1px solid var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 12.5px; }
 footer a { color: var(--ink-soft); }
 
+/* themed selection, and a keyboard focus ring on the navigation links */
+::selection { background: color-mix(in srgb, var(--pin) 26%, transparent); }
+.eyebrow a:focus-visible, .siblings a:focus-visible, footer a:focus-visible,
+.sub a:focus-visible, section > p a:focus-visible, .law-list a:focus-visible {
+  outline: 2px solid var(--pin); outline-offset: 2px; border-radius: 3px;
+}
+
 /* subscripts in the running text — P_i, B(t) — and the odd spelled-out abbreviation */
 sub, sup { font-size: .72em; line-height: 0; }
 .mono sub, .mono sup { font-size: .8em; }
