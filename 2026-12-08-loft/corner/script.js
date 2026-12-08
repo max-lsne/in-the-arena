@@ -160,6 +160,21 @@
 
     // the moving point B(t)
     const b = L[L.length - 1][0], BX = F.X(b.u), BY = F.Y(b.v);
+
+    // the tangent handed over for free: extend the final leg a little past B(t) as a small arrow, so the
+    // direction the curve leaves in — the derivative, never computed — can be seen, not just stated.
+    if (S.steps && n >= 1) {
+      const q = L[L.length - 2], Q0 = { x: F.X(q[0].u), y: F.Y(q[0].v) }, Q1 = { x: F.X(q[1].u), y: F.Y(q[1].v) };
+      let dx = Q1.x - Q0.x, dy = Q1.y - Q0.y; const dl = Math.hypot(dx, dy);
+      if (dl > 1e-3) {
+        dx /= dl; dy /= dl; const len = 30, ex = BX + dx * len, ey = BY + dy * len, a = 5;
+        ctx.strokeStyle = withA(C.curve2, 0.85); ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(BX, BY); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - dx * a - dy * a, ey - dy * a + dx * a);
+        ctx.moveTo(ex, ey); ctx.lineTo(ex - dx * a + dy * a, ey - dy * a - dx * a); ctx.stroke();
+      }
+    }
+
     ctx.fillStyle = C.curve; ctx.beginPath(); ctx.arc(BX, BY, 6, 0, TAU); ctx.fill();
     ctx.strokeStyle = C.field; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(BX, BY, 6, 0, TAU); ctx.stroke();
 
