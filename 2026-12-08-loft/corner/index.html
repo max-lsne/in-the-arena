@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corner — the fair curve a shipwright lofts by cutting corners off a polygon, and de Casteljau's averaging that does it. Mark a handful of control points and join them with straight legs — a crooked polygon of corners. Now slide a fraction t from 0 to 1 and, on every leg at once, mark the point that stands t of the way along it. Those new marks make a shorter polygon with one fewer corner; mark t of the way along its legs and you get a shorter one still, and so on down until a single point is left. That last point rides on the Bézier curve, and as t sweeps the whole way the point draws the curve out. That is de Casteljau's algorithm: not a formula evaluated but a corner repeatedly cut, averaging and averaging the control points until nothing but the curve remains. The first and last control points are touched — the curve starts and ends on them — and the ones between are only leaned toward, pulling the fair curve their way without ever being reached. The last leg left standing is the curve's tangent, so the corner-cutting hands you the direction for free. Drag a control point and the whole curve answers; add points for a higher-degree curve; slide t to watch the pyramid of averages collapse to the moving point.</title>
+  <meta name="description" content="De Casteljau's algorithm for the Bézier curve, drawn as corner-cutting: control points joined by legs, each leg cut at fraction t, the shorter polygon cut again, down to a single point that rides the curve. The point draws the Bézier as t sweeps 0 to 1; the first and last control points are interpolated, the inner ones only approached; the final leg is the tangent. Drag the control points, change the degree, slide or play t to watch the de Casteljau pyramid collapse." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M4 26 C4 12 20 12 28 6' fill='none' stroke='%232f7d6b' stroke-width='2.4'/%3E%3Cpath d='M4 26 L10 9 L28 6' fill='none' stroke='%23637883' stroke-width='1.4' stroke-dasharray='2 2'/%3E%3Ccircle cx='4' cy='26' r='2.2' fill='%23b0623a'/%3E%3Ccircle cx='10' cy='9' r='2.2' fill='%23b0623a'/%3E%3Ccircle cx='28' cy='6' r='2.2' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Corner — the fair curve a shipwright lofts by cutting corners off a polygon" />
+  <meta property="og:description" content="De Casteljau's algorithm as corner-cutting: cut every leg at fraction t, cut the shorter polygon again, down to one point that rides the Bézier. The point draws the curve as t sweeps; the last leg is the tangent." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Loft</a> · corner · <a href="../hull/">hull</a> · <a href="../join/">join</a> · 2026-12-08</p>
+      <p class="pron"><b>loft</b> · <i>verb</i> · to draw a ship's curves out full-size on the floor of the mould loft, fairing each line with a bent batten before any timber is cut — the trade from which the drawing-board spline and its weights descend</p>
+      <h1>Corner</h1>
+      <p class="lede">Cut the corners off a polygon, again and again, and what is left is a fair curve.</p>
+      <p class="sub">Drop a few <b>control points</b> and join them leg to leg into a crooked polygon. Slide a fraction <b>t</b> and mark the point <em>t</em> of the way along every leg; those marks make a shorter polygon, so cut <em>its</em> corners the same way, and keep going until one point is left. That point sits on the <a href="../hull/">Bézier curve</a>, and as <em>t</em> runs 0 to 1 it draws the curve out — <b>de Casteljau's algorithm</b>, a formula replaced by a corner cut over and over. The curve touches the first and last points and only <em>leans</em> toward the rest; the last leg standing is its <b>tangent</b>. Drag a point and the whole curve answers.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The loft floor</p>
+      <h2 id="bench-h">A polygon, its corners cut to a curve</h2>
+      <p>The <b>terracotta points</b> are the control points you set; the <b>slate polygon</b> joins them. At the chosen <em>t</em> the <b>pale legs</b> show each round of corner-cutting — every level a shorter polygon drawn from the one above — collapsing to the <b>teal point</b> on the curve. Drag any control point to reshape the run; slide <em>t</em> to move the point, or <b>play</b> to let it sweep and trail the whole <b>Bézier</b> behind it. The last leg left is drawn bright: it is the curve's tangent there.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Cubic Bézier</span>
+              <small id="verdict-sub">4 points</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A control polygon of terracotta points joined by slate legs, with pale construction legs cutting its corners down to a single teal point that rides the teal Bézier curve."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="t-bar"></div></div>
+              <div class="cap"><span>t — distance along the construction</span><span id="t-val">0.50</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a control point to reshape the curve. <kbd>←</kbd> <kbd>→</kbd> nudge <em>t</em>; <kbd>space</kbd> plays or pauses the sweep; <kbd>+</kbd> <kbd>−</kbd> add or drop a point; <kbd>R</kbd> re-scatters.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-knot"></i> control points</span>
+              <span><i class="l-lath"></i> control polygon</span>
+              <span><i class="l-curve"></i> the Bézier, and B(t)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="pts">Control points <span class="val"><span id="pts-v">4</span></span></label>
+                <input type="range" id="pts" min="2" max="6" step="1" value="4" />
+                <p class="ctl-note">How many points the polygon has — one more than the curve's <b>degree</b>. Two points and there is one leg and no corner to cut: the Bézier is the <b>straight line</b> between them. Each point added is another corner, another round of averaging, another degree of freedom for the curve to bend.</p>
+              </div>
+              <div class="ctl">
+                <label for="t">Parameter t <span class="val"><span id="t-v">0.50</span></span></label>
+                <input type="range" id="t" min="0" max="1" step="0.001" value="0.5" />
+                <p class="ctl-note">Where along the construction the cut is made — the same fraction on every leg, every level. At <b>t = 0</b> the point sits on the first control point, at <b>t = 1</b> on the last; in between it rides the curve. Sweeping <em>t</em> is sweeping the point along the whole Bézier.</p>
+              </div>
+              <div class="ctl">
+                <label for="speed">Play speed <span class="val"><span id="speed-v">normal</span></span></label>
+                <input type="range" id="speed" min="1" max="10" step="1" value="4" />
+                <p class="ctl-note">How fast the point sweeps when <b>play</b> is on. The pyramid of averages is redrawn every frame, so slowing it down shows the corner-cutting collapse step by step as the point travels.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">degree</span><span class="v" id="r-deg">3 · cubic</span></div>
+              <div class="row"><span class="k">rounds of cutting</span><span class="v" id="r-rounds">3</span></div>
+              <div class="row"><span class="k">point B(t)</span><span class="v" id="r-pt">—</span></div>
+              <div class="row"><span class="k">ends</span><span class="v" id="r-ends">on P₀ and Pₙ</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button" aria-pressed="false">Play</button>
+              <button class="btn" id="steps-btn" type="button" aria-pressed="true">Hide steps</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the cutting lands on the curve</p>
+      <h2 id="law-h">Corner-cutting is the curve, not a trick to draw it</h2>
+      <ul class="law-list">
+        <li>Each cut is a <b>weighted average</b>: the point <em>t</em> of the way along a leg is <span class="mono">(1−t)·P + t·Q</span>, the two ends pulled together in the ratio <em>t</em>. One round turns <em>n</em>+1 points into <em>n</em>; <em>n</em> rounds turn them into <b>one</b>. Nothing is squared or rooted — only this same average, taken over and over.</li>
+        <li>Collapse the whole pyramid algebraically and the one surviving point is <span class="mono">B(t) = Σ P<sub>i</sub> · C(n,i) t<sup>i</sup>(1−t)<sup>n−i</sup></span> — the <b>Bernstein</b> form of the Bézier. De Casteljau <em>is</em> that polynomial, evaluated without ever multiplying it out; the corner-cutting and the formula are one object seen two ways.</li>
+        <li>Because every step is an average, the point can never leave the <b>convex hull</b> of the control points — an average lands between the things averaged. So the curve stays <em>caged</em> by its polygon, the fact the <a href="../hull/">hull</a> page is about.</li>
+        <li>At <b>t = 0</b> every average collapses to the first point and at <b>t = 1</b> to the last, so the curve <em>interpolates</em> its end points. The inner points are only <em>leaned toward</em> — they set the pull, not a place the curve must reach — which is exactly what makes a Bézier easy to steer by hand.</li>
+        <li>The final round leaves a single leg, and the curve runs along it: that last leg is the <b>tangent</b>. Its ends are the next-to-last pair of averaged points, so the direction of the curve falls out of the same construction that found the point — no derivative taken.</li>
+      </ul>
+      <p class="pull">The shipwright did not compute the fair line. He bent a batten and let it lie — and corner-cutting is that fairing, written as arithmetic.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One fair curve, met three ways</h2>
+      <div class="siblings">
+        <a href="../corner/" aria-current="page"><span class="w">Corner</span><span class="d">the curve built — de Casteljau's repeated averaging, a polygon's corners cut down to the moving point</span></a>
+        <a href="../hull/"><span class="w">Hull</span><span class="d">the curve caged — the convex hull it cannot leave, and the split that renders it by flattening</span></a>
+        <a href="../join/"><span class="w">Join</span><span class="d">the curve welded — two Bézier pieces made one run, and the continuity the join can hold</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Loft · the fair curve, corner-cut · 2026-12-08 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
