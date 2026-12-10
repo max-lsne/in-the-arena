@@ -340,3 +340,15 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
   * { scroll-behavior: auto; }
   .verdict, .btn, .seg button, .siblings a, input[type=range]::-webkit-slider-thumb, .meter .fillbar { transition: none; }
 }
+
+/* firmer rules and marginalia when the reader asks for more contrast */
+@media (prefers-contrast: more) {
+  :root { --rule: #c4b9a4; --ink-faint: #6f6752; }
+  .bench, .reading, .stage, .siblings a, .seg, .meter .track { border-color: var(--ink-faint); }
+  .reading .row { border-bottom-color: var(--ink-faint); }
+  .legend, .hint, .ctl-note, footer { color: var(--ink-soft); }
+  .verdict { border-width: 1.5px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --rule: #3a3f33; --ink-faint: #9a9887; }
+}
