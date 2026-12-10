@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>March — the territories and their triangulation laid one over the other, and the right angle where every border crosses its tie. The Voronoi wards and the Delaunay weave are not two figures but one, seen twice: lay them together and they lock. Each corner where three wards meet sits exactly on the circumcentre of a Delaunay triangle — the one point equally far from its three sites. Each border between two wards is the perpendicular bisector of the tie between their two sites, so border and tie cross at a right angle, through the midpoint of the tie, every time. A site on the convex hull has a ward that runs off to the horizon, and its borders become rays with no far end — the only places the lock opens. Pick any tie and its dual border lights up, square across it; read the Voronoi vertices off the triangles and the Voronoi edges off the ties. And hidden inside the weave, needing no new lines, is the march itself in its oldest sense — the shortest set of ties that reaches every site, the Euclidean minimum spanning tree, a sub-graph of the Delaunay mesh you can lift straight out. The border, the tie, and the one tree that binds the country with the least road.</title>
+  <meta name="description" content="The Voronoi diagram and its dual Delaunay triangulation overlaid, and the duality read off directly: each Voronoi vertex is a Delaunay triangle's circumcentre, each Voronoi edge is the perpendicular bisector of the Delaunay edge it crosses, so border and tie meet at a right angle through the tie's midpoint. Hull sites give unbounded wards and rays. Pick a tie to see its dual border and the right angle; lift out the Euclidean minimum spanning tree, a subgraph of the weave." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M8 10 L24 10' stroke='%23637883' stroke-width='1.6'/%3E%3Cpath d='M16 2 L16 30' stroke='%232f7d6b' stroke-width='1.6'/%3E%3Cpath d='M13 13 L13 10 L16 10' fill='none' stroke='%238c8270' stroke-width='1'/%3E%3Ccircle cx='8' cy='10' r='2.2' fill='%23b0623a'/%3E%3Ccircle cx='24' cy='10' r='2.2' fill='%23b0623a'/%3E%3Ccircle cx='16' cy='10' r='1.8' fill='%232f7d6b'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="March — the territories and their triangulation laid together, and the right angle between them" />
+  <meta property="og:description" content="Voronoi and Delaunay overlaid: each Voronoi vertex a circumcentre, each border the perpendicular bisector of its tie, crossing at a right angle. Pick a tie for its dual border; lift out the minimum spanning tree hidden in the weave." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Ambit</a> · <a href="../ward/">ward</a> · <a href="../weave/">weave</a> · march · 2026-12-10</p>
+      <p class="pron"><b>ambit</b> · <i>noun</i> · the bounds within which a thing has force or sway — from Latin <i>ambire</i>, to go round, the circuit once walked to mark out what a place or a power commanded</p>
+      <h1>March</h1>
+      <p class="lede">Lay the borders over the ties and the two grids lock at right angles.</p>
+      <p class="sub">The <a href="../ward/">wards</a> and the <a href="../weave/">weave</a> are one figure seen twice. Overlay them and they interlock: every corner where three wards meet sits on a Delaunay triangle's <b>circumcentre</b>, the point equally far from three sites; every <b>border</b> is the perpendicular bisector of the <b>tie</b> it crosses, so the two meet at a <b>right angle</b> through the tie's midpoint, every time. Only the <b>hull</b> sites break the lock — their wards run off to the horizon as rays. Pick a tie and its dual border lights up, square across it. And the old sense of a <em>march</em> — a border, and the least road that holds a country — hides whole inside the weave: the <a href="#law-h">minimum spanning tree</a>, a subgraph of the mesh.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The overlay</p>
+      <h2 id="bench-h">Two grids, locked square to each other</h2>
+      <p>The <b>slate ties</b> are the Delaunay mesh; the <b>teal borders</b> are the Voronoi wards' edges, their vertices the small <b>teal dots</b> sitting on the triangles' circumcentres. Hover a tie to <b>pick</b> it: it brightens, its dual border brightens with it, and a small square marks the <b>right angle</b> where they cross — at the tie's midpoint, always. Toggle the <b>tree</b> to lift out the shortest network that joins every site, drawn in green over the ties it borrows. Drag any site and borders, ties, circumcentres and tree all answer at once.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Borders ⟂ ties</span>
+              <small id="verdict-sub">dual grids</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="The Delaunay ties in slate and the Voronoi borders in teal overlaid, each border crossing its tie at a right angle, the Voronoi vertices on the triangles' circumcentres."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="tree-bar"></div></div>
+              <div class="cap"><span id="tree-cap">spanning tree — length as a share of all ties</span><span id="tree-val">—</span></div>
+            </div>
+            <p class="hint"><b>Hover</b> a tie to see its dual border and the right angle. <b>Drag</b> a site to move it. <kbd>T</kbd> lifts the tree; <kbd>+</kbd> <kbd>−</kbd> add or drop a site; <kbd>R</kbd> re-scatters.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-site"></i> sites</span>
+              <span><i class="l-tie"></i> ties — Delaunay</span>
+              <span><i class="l-border"></i> borders — Voronoi</span>
+              <span><i class="l-tree"></i> spanning tree</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="sites">Sites <span class="val"><span id="sites-v">10</span></span></label>
+                <input type="range" id="sites" min="3" max="24" step="1" value="10" />
+                <p class="ctl-note">How many sites the two grids are drawn from. Both figures are computed from the one Delaunay mesh: the <b>borders</b> join the circumcentres of triangles that share a tie, and run off as <b>rays</b> where a tie is on the hull with only one triangle behind it.</p>
+              </div>
+              <div class="ctl">
+                <label for="layers">Show</label>
+                <div class="seg" id="layers" role="group" aria-label="Which layers to show">
+                  <button type="button" data-v="both" aria-pressed="true">Both</button>
+                  <button type="button" data-v="borders" aria-pressed="false">Borders</button>
+                  <button type="button" data-v="ties" aria-pressed="false">Ties</button>
+                </div>
+                <p class="ctl-note">Show both grids locked together, or either alone. Alone, each is just the <a href="../ward/">ward</a> page or the <a href="../weave/">weave</a> page; together, the right angle between them is the proof they are duals — the same scatter's one answer to <em>whose ground</em> and <em>which neighbours</em>.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">sites</span><span class="v" id="r-sites">10</span></div>
+              <div class="row"><span class="k">Voronoi vertices</span><span class="v" id="r-verts">—</span></div>
+              <div class="row"><span class="k">borders · bounded</span><span class="v" id="r-edges">—</span></div>
+              <div class="row"><span class="k">picked crossing</span><span class="v" id="r-cross">— </span></div>
+              <div class="row"><span class="k">spanning tree</span><span class="v" id="r-tree">— </span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="tree-btn" type="button" aria-pressed="false">Lift the tree</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the two lock</p>
+      <h2 id="law-h">Dual means every crossing is a right angle</h2>
+      <ul class="law-list">
+        <li>A <b>Voronoi vertex</b> is a spot equally near three sites — the <b>circumcentre</b> of the Delaunay triangle on those three, the centre of the empty circle through them. So the wards' corners are the weave's circumcentres, one for one: the two figures share their vertices and their triangles.</li>
+        <li>A <b>Voronoi edge</b> separates two wards, so it is the <b>perpendicular bisector</b> of the two sites' <b>tie</b>. Bisector and tie are perpendicular by definition, and the bisector passes through the tie's midpoint — so <em>every</em> border crosses <em>its</em> tie at a right angle, through the middle. Pick a tie here and the square is drawn on the spot.</li>
+        <li>The border runs between the circumcentres of the <b>two</b> triangles that share the tie. On the <b>convex hull</b> a tie has only one triangle behind it, so its border is a <b>ray</b> with no far end — the ward is unbounded, and the lock opens only out there, at the horizon.</li>
+        <li>Count them and the duality is exact: Voronoi vertices = Delaunay triangles, Voronoi edges = Delaunay edges, Voronoi cells = sites. One figure, counted two ways; nothing is computed twice.</li>
+        <li>Hidden in the weave is the <b>Euclidean minimum spanning tree</b> — the shortest set of ties that joins every site into one network. It is always a <em>subgraph</em> of the Delaunay mesh, so the cheapest road map is already drawn: run <abbr title="sort the ties by length and add each one that joins two not-yet-connected pieces">Kruskal</abbr> on the ties alone and the tree falls out, no other edges ever needed.</li>
+      </ul>
+      <p class="pull">The border and the road are the same picture. One asks where a place's sway ends; the other, who its neighbours are — and the plane answers both at a right angle.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One country, met three ways</h2>
+      <div class="siblings">
+        <a href="../ward/"><span class="w">Ward</span><span class="d">the territory itself — nearest-point wards, each the intersection of the half-planes that beat every rival</span></a>
+        <a href="../weave/"><span class="w">Weave</span><span class="d">the dual mesh — the Delaunay triangulation, whose every circumcircle is empty of the other sites</span></a>
+        <a href="../march/" aria-current="page"><span class="w">March</span><span class="d">the two laid together — each border crossing its tie at a right angle, and the shortest network hidden inside</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ambit · the nearest-point country · 2026-12-10 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

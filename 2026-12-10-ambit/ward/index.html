@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ward — the nearest-point territory a scatter of sites divides a field into, and the perpendicular bisectors that draw it. Drop a handful of sites on the plane and ask, of every spot, which site it is nearest to; the answer cuts the field into one region per site — a Voronoi diagram — and each region is the ward that site holds. The boundary between two wards is exactly the perpendicular bisector of the segment joining their sites: the line of spots torn equally between the two. So a ward is not drawn by sweeping — it is the piece of the plane left after you take, for one site against every other, the half that is nearer, and keep only what all those halves have in common: a convex polygon, the intersection of half-planes. Drag a site and its ward and all its neighbours' answer at once; add sites to divide the country finer; relax the sites toward their wards' centres and watch the territories even out into a honeycomb. Every border is a tie, and every tie is a bisector.</title>
+  <meta name="description" content="The Voronoi diagram, built honestly from perpendicular bisectors: each site's ward is the set of points nearer it than any other, a convex polygon got by intersecting half-planes. Drag the sites, add or drop them, shade the wards by area, and run Lloyd relaxation to settle the scatter into a centroidal honeycomb. The boundary between two wards is always the perpendicular bisector of their sites." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M16 2 L16 13 M2 20 L13 15 M30 18 L19 15 M13 15 L16 26 M19 15 L16 26 M16 13 L13 15 M16 13 L19 15' fill='none' stroke='%23637883' stroke-width='1.2'/%3E%3Ccircle cx='9' cy='9' r='2.1' fill='%23b0623a'/%3E%3Ccircle cx='23' cy='9' r='2.1' fill='%23b0623a'/%3E%3Ccircle cx='7' cy='24' r='2.1' fill='%23b0623a'/%3E%3Ccircle cx='25' cy='24' r='2.1' fill='%23b0623a'/%3E%3Ccircle cx='16' cy='20' r='2.4' fill='%232f7d6b'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Ward — the nearest-point territory a scatter of sites divides a field into" />
+  <meta property="og:description" content="The Voronoi diagram built from perpendicular bisectors: each ward is the intersection of the half-planes nearer its site than any rival. Drag the sites, shade by area, and relax them into a honeycomb." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Ambit</a> · ward · <a href="../weave/">weave</a> · <a href="../march/">march</a> · 2026-12-10</p>
+      <p class="pron"><b>ambit</b> · <i>noun</i> · the bounds within which a thing has force or sway — from Latin <i>ambire</i>, to go round, the circuit once walked to mark out what a place or a power commanded</p>
+      <h1>Ward</h1>
+      <p class="lede">Ask of every spot which site is nearest, and the field falls into territories.</p>
+      <p class="sub">Scatter a few <b>sites</b> on the plane. Colour each spot by the site it lies closest to and the field divides into one <b>ward</b> per site — the <b>Voronoi diagram</b>. A ward is not swept or sampled: it is built. For one site against one rival, the spots nearer the site are a <b>half-plane</b>, cut off by the <b>perpendicular bisector</b> of the two; keep only the half nearer <em>every</em> rival at once and what is left is a convex polygon. Every border you see is a bisector — the line of places torn equally between two sites, the <a href="../weave/">tie</a> that the <a href="../march/">dual</a> page turns back into a triangle. Drag a site and the whole country answers.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The field</p>
+      <h2 id="bench-h">A scatter of sites, the field cut into wards</h2>
+      <p>The <b>terracotta dots</b> are the sites; the <b>teal borders</b> are the bisectors where two wards meet, and each ward is tinted the same teal, deeper where it is small. Click a site to <b>hold</b> it: its ward lifts, and the faint <b>spokes</b> reach to the sites across each shared border — its Voronoi neighbours, the ties the <a href="../weave/">weave</a> is made of. Drag any site to redraw the country; <b>relax</b> to slide every site to the centre of its own ward and settle the scatter toward an even honeycomb.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">12 wards</span>
+              <small id="verdict-sub">12 sites</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A field of terracotta sites, each holding a teal-tinted ward bounded by the perpendicular bisectors between it and its neighbours."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="share-bar"></div></div>
+              <div class="cap"><span id="share-cap">evenness — smallest ward ÷ largest</span><span id="share-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a site to move it; <b>click</b> one to hold its ward. <kbd>+</kbd> <kbd>−</kbd> add or drop a site; <kbd>L</kbd> relaxes; <kbd>B</kbd> shows the held ward's bisectors; <kbd>R</kbd> re-scatters; <kbd>Tab</kbd> then <kbd>←</kbd> <kbd>→</kbd> step the held site.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-site"></i> sites</span>
+              <span><i class="l-cell"></i> wards</span>
+              <span><i class="l-border"></i> borders — bisectors</span>
+              <span><i class="l-tie"></i> spokes to neighbours</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="sites">Sites <span class="val"><span id="sites-v">12</span></span></label>
+                <input type="range" id="sites" min="2" max="24" step="1" value="12" />
+                <p class="ctl-note">How many sites share the field — and so how many <b>wards</b> it divides into. Two sites make one straight border, their <b>bisector</b>, and two half-planes. Each site added is another centre competing for ground, another convex ward pressed out of the half-planes that beat every rival.</p>
+              </div>
+              <div class="ctl">
+                <label for="shade">Shade wards by area</label>
+                <div class="seg" id="shade" role="group" aria-label="Ward shading">
+                  <button type="button" data-v="flat" aria-pressed="true">Flat</button>
+                  <button type="button" data-v="area" aria-pressed="false">By area</button>
+                </div>
+                <p class="ctl-note">Tint every ward the same, or let the <b>small</b> wards go darker and the <b>large</b> ones paler. Tight clusters of sites carve each other into slivers; a lone site on the edge keeps a wide, pale ward — area reads the crowding straight off the field.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">sites · wards</span><span class="v" id="r-sites">12 · 12</span></div>
+              <div class="row"><span class="k">held ward</span><span class="v" id="r-held">none</span></div>
+              <div class="row"><span class="k">its neighbours</span><span class="v" id="r-nbr">—</span></div>
+              <div class="row"><span class="k">its share of the field</span><span class="v" id="r-area">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="relax-btn" type="button">Relax</button>
+              <button class="btn" id="bisect-btn" type="button" aria-pressed="false">Show bisectors</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why a ward is a polygon</p>
+      <h2 id="law-h">Nearest means an intersection of half-planes</h2>
+      <ul class="law-list">
+        <li>Fix two sites <span class="mono">s</span> and <span class="mono">r</span>. The spots nearer <span class="mono">s</span> than <span class="mono">r</span> are exactly one side of the <b>perpendicular bisector</b> of the segment <span class="mono">sr</span> — a <b>half-plane</b>. Equidistance is a straight line because distance-squared differences cancel their quadratic part: <span class="mono">|x−s|² − |x−r|²</span> is <em>linear</em> in <span class="mono">x</span>.</li>
+        <li>The ward of <span class="mono">s</span> is the set of spots nearer <span class="mono">s</span> than <em>every</em> other site at once — the <b>intersection</b> of all those half-planes. An intersection of half-planes is a <b>convex polygon</b>, so a ward is always convex, always with straight edges, and never has a hole.</li>
+        <li>So the honest way to draw one ward is to start with the whole field and <b>clip</b> it, rival by rival, against each bisector, throwing away the far half each time. That is exactly what runs here — <abbr title="the standard polygon-clipping routine, run once per rival site">Sutherland–Hodgman</abbr> clipping, one cut per other site. No pixels are tested for nearness.</li>
+        <li>An edge of a ward is shared with one neighbour; its <b>vertices</b> are spots equally near <em>three</em> sites at once — the centres of empty circles touching three sites, which are the circumcentres the <a href="../march/">march</a> page reads off the triangulation. Count a ward's edges and you have counted that site's neighbours in the <a href="../weave/">weave</a>.</li>
+        <li>Slide each site to the <b>centroid</b> of its own ward and repeat — <b>Lloyd's relaxation</b> — and the scatter drifts toward a <em>centroidal</em> diagram, wards of near-equal area meeting at near-120° junctions: the honeycomb is what nearest-point country settles into when the sites are free to move.</li>
+      </ul>
+      <p class="pull">A border is not where one site's reach ends. It is where two reaches are exactly equal — the plane's own answer to a tie.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One country, met three ways</h2>
+      <div class="siblings">
+        <a href="../ward/" aria-current="page"><span class="w">Ward</span><span class="d">the territory itself — nearest-point wards, each the intersection of the half-planes that beat every rival</span></a>
+        <a href="../weave/"><span class="w">Weave</span><span class="d">the dual mesh — the Delaunay triangulation, whose every circumcircle is empty of the other sites</span></a>
+        <a href="../march/"><span class="w">March</span><span class="d">the two laid together — each border crossing its tie at a right angle, and the shortest network hidden inside</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ambit · the nearest-point country · 2026-12-10 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
