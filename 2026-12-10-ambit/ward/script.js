@@ -154,6 +154,20 @@
       ctx.closePath(); ctx.stroke();
     }
 
+    // the three-ward junctions — spots equally near three sites, where borders meet. These are the
+    // Voronoi vertices the march page reads off the weave as triangle circumcentres; drawn faint here so
+    // the dual is foreshadowed. A vertex strictly inside the field (not on its edge) is a real junction.
+    const seen = new Set();
+    for (const p of wards) {
+      for (const q of p) {
+        if (q.u <= 0.003 || q.u >= 0.997 || q.v <= 0.003 || q.v >= 0.997) continue;
+        const key = Math.round(q.u * 500) + ',' + Math.round(q.v * 500);
+        if (seen.has(key)) continue; seen.add(key);
+        ctx.fillStyle = withA(C.curve2, 0.5);
+        ctx.beginPath(); ctx.arc(F.X(q.u), F.Y(q.v), 2.1, 0, TAU); ctx.fill();
+      }
+    }
+
     // held ward: spokes to neighbours, and optional bisector lines
     if (S.held >= 0 && S.held < S.sites.length) {
       const i = S.held, s = S.sites[i], nb = neighbours(i, wards[i]);
