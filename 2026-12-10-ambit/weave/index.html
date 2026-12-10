@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weave — the Delaunay triangulation, the mesh dual to the territories, and the empty-circle law that tells it from every other way of joining the dots. Take the same scatter of sites and stitch them into triangles — but not any triangles. Join three sites into a triangle only when the circle through all three holds no other site inside it; do that wherever you can and the whole scatter knits into one mesh, the Delaunay triangulation. It is the exact dual of the Voronoi diagram: two sites get a tie precisely when their territories share a border, so the mesh is the road map laid over the country of wards. The empty-circle law is not an accident of drawing — it is the definition, and it is what makes Delaunay triangles as fat and well-shaped as a scatter allows: among all the ways to triangulate the points, this is the one that makes the smallest angle as large as it can be, which is why every mesh generator reaches for it. Grow it site by site, each new point clearing out the triangles whose circumcircle it falls inside and the hole restitched; hover a triangle to see its circle come up empty; drag a site and watch the ties flip to keep every circle clear.</title>
+  <meta name="description" content="The Delaunay triangulation grown incrementally by Bowyer–Watson: each site deletes the triangles whose circumcircle contains it and the cavity is re-stitched, so the mesh is always Delaunay. Its defining property, the empty circumcircle, is tested here against every site; it maximises the smallest angle, making the fattest triangles a scatter allows. Hover a triangle for its empty circle, drag a site to watch the ties flip, read the triangle, edge and hull counts and the smallest angle." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%232f7d6b' stroke-width='1.3'/%3E%3Cpath d='M9 9 L25 13 L7 22 Z' fill='none' stroke='%23637883' stroke-width='1.3' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9' r='2.1' fill='%23b0623a'/%3E%3Ccircle cx='25' cy='13' r='2.1' fill='%23b0623a'/%3E%3Ccircle cx='7' cy='22' r='2.1' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Weave — the Delaunay triangulation, and the empty-circle law that defines it" />
+  <meta property="og:description" content="The mesh dual to the Voronoi territories, grown point by point: every triangle's circumcircle is empty of the other sites, which makes the smallest angle as large as any triangulation can. Hover for the circle, drag to watch the ties flip." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Ambit</a> · <a href="../ward/">ward</a> · weave · <a href="../march/">march</a> · 2026-12-10</p>
+      <p class="pron"><b>ambit</b> · <i>noun</i> · the bounds within which a thing has force or sway — from Latin <i>ambire</i>, to go round, the circuit once walked to mark out what a place or a power commanded</p>
+      <h1>Weave</h1>
+      <p class="lede">Join three sites into a triangle only when their circle holds no other.</p>
+      <p class="sub">Stitch the same scatter of <a href="../ward/">sites</a> into triangles — but keep a triangle only when the <b>circle through its three corners</b> is empty of every other site. Do that everywhere and the scatter knits into one mesh, the <b>Delaunay triangulation</b>: the exact dual of the territories, a <b>tie</b> between two sites precisely when their <a href="../ward/">wards</a> share a border. The empty-circle law is the whole definition, and it earns its keep — of all the ways to triangulate the points, Delaunay makes the <b>smallest angle as large as possible</b>, the fattest triangles a scatter allows, which is why a mesh is built this way and not another. Drag a site and watch the ties <em>flip</em> to keep every circle clear.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The mesh</p>
+      <h2 id="bench-h">A scatter stitched so every circle is empty</h2>
+      <p>The <b>slate ties</b> join the <b>terracotta sites</b> into triangles. Hover or hold a triangle and its <b>circumcircle</b> is drawn: it passes through the triangle's three corners and — if the mesh is Delaunay — holds no fourth site inside. Toggle <b>all circles</b> to see the whole empty-circle field at once. Drag a site and the mesh re-stitches live: a tie that would trap a point inside a circle <em>flips</em> to its other diagonal. The reading keeps the triangle, edge and hull counts, and the <b>smallest angle</b> the mesh contains.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-smooth" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Empty-circle: holds</span>
+              <small id="verdict-sub">Delaunay</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="460" aria-label="A scatter of terracotta sites stitched by slate ties into triangles, each triangle's circumcircle empty of the other sites."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="ang-bar"></div></div>
+              <div class="cap"><span>smallest angle — Delaunay makes it as large as it can</span><span id="ang-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a site to re-stitch the mesh. <b>Hover</b> a triangle for its circle. <kbd>+</kbd> <kbd>−</kbd> add or drop a site; <kbd>C</kbd> shows every circle; <kbd>R</kbd> re-scatters.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-site"></i> sites</span>
+              <span><i class="l-tie"></i> Delaunay ties</span>
+              <span><i class="l-circle"></i> circumcircle</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="sites">Sites <span class="val"><span id="sites-v">11</span></span></label>
+                <input type="range" id="sites" min="3" max="24" step="1" value="11" />
+                <p class="ctl-note">How many sites the mesh stitches. Three make one triangle and one circle. Each site added is inserted into the mesh — it deletes every triangle whose circumcircle it falls inside, and the <b>cavity</b> it opens is re-stitched to the new point: <b>Bowyer–Watson</b>, one point at a time.</p>
+              </div>
+              <div class="ctl">
+                <label for="circles">Circumcircles</label>
+                <div class="seg" id="circles" role="group" aria-label="Which circumcircles to show">
+                  <button type="button" data-v="hover" aria-pressed="true">On hover</button>
+                  <button type="button" data-v="all" aria-pressed="false">All</button>
+                  <button type="button" data-v="none" aria-pressed="false">None</button>
+                </div>
+                <p class="ctl-note">Show the circle for the triangle under the pointer, for <em>every</em> triangle at once, or none. The empty-circle law says each one is clear of all other sites — the test run here against every site, so a circle that ever caught a point would mean the mesh was <b>not</b> Delaunay.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">sites</span><span class="v" id="r-sites">11</span></div>
+              <div class="row"><span class="k">triangles · edges</span><span class="v" id="r-tris">—</span></div>
+              <div class="row"><span class="k">on the hull</span><span class="v" id="r-hull">—</span></div>
+              <div class="row"><span class="k">smallest angle</span><span class="v" id="r-ang">—</span></div>
+              <div class="row"><span class="k">empty-circle law</span><span class="v ok" id="r-empty">holds</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="circ-btn" type="button" aria-pressed="false">Show all circles</button>
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the empty circle rules</p>
+      <h2 id="law-h">The circle that catches no one makes the fattest triangle</h2>
+      <ul class="law-list">
+        <li>A triangle's <b>circumcircle</b> is the one circle through all three corners; its centre, the <b>circumcentre</b>, is equidistant from them — the meeting of their perpendicular bisectors, the same bisectors the <a href="../ward/">wards</a> are fenced with. That centre is a <a href="../march/">Voronoi vertex</a>, which is why the two figures are one.</li>
+        <li>A triangulation is <b>Delaunay</b> when every triangle's circumcircle is <b>empty</b> of all other sites. Equivalently, for any two triangles sharing an edge, neither apex lies inside the other's circle — and if one does, <b>flipping</b> the shared edge to the other diagonal fixes it. Flip until nothing is wrong and the mesh is Delaunay.</li>
+        <li>Each flip <em>raises</em> the smaller of the two triangles' angles, so Delaunay is the triangulation that <b>maximises the minimum angle</b> — it refuses thin slivers wherever a fatter pair is possible. That is the property a mesh for interpolation or simulation wants, and the reason this and not some other triangulation is the default.</li>
+        <li>Grown by <b>Bowyer–Watson</b>, a new site deletes every triangle whose circumcircle it violates — a connected <b>cavity</b> — and the cavity's boundary is re-joined to the new point. Insert all the sites and the mesh is Delaunay by construction; no global sort, no sweep, just one empty-circle test per triangle per insertion.</li>
+        <li>For <em>n</em> sites with <em>h</em> on the convex hull the mesh has <b>2n − 2 − h</b> triangles and <b>3n − 3 − h</b> edges — fixed by Euler's formula, whatever the scatter. The sites on the hull are exactly the ones whose <a href="../ward/">wards</a> are unbounded; the hull is the mesh's edge and the country's horizon at once.</li>
+      </ul>
+      <p class="pull">Delaunay does not pick the shortest roads. It picks the roundest triangles — and roundness, not length, is what a good mesh is made of.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One country, met three ways</h2>
+      <div class="siblings">
+        <a href="../ward/"><span class="w">Ward</span><span class="d">the territory itself — nearest-point wards, each the intersection of the half-planes that beat every rival</span></a>
+        <a href="../weave/" aria-current="page"><span class="w">Weave</span><span class="d">the dual mesh — the Delaunay triangulation, whose every circumcircle is empty of the other sites</span></a>
+        <a href="../march/"><span class="w">March</span><span class="d">the two laid together — each border crossing its tie at a right angle, and the shortest network hidden inside</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ambit · the nearest-point country · 2026-12-10 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
