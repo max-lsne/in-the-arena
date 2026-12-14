@@ -21,7 +21,7 @@ position `d` along the thread a closed-form map reads off the cell it visits, tw
 whole curve of order `k` is `4^k` cells handed back already in order. And the order it imposes is almost
 absurdly useful — a stretch of the thread lands as a *compact patch* of the square (not a scattered set of
 rows), which is why it indexes space (R-trees, the quad-key of a map tile, Google's S2, the geohash's
-cousin); points sorted along it make a short, non-crossing **tour** in near-linear time; and the same
+cousin); points sorted along it make a short **tour** in near-linear time; and the same
 locality is what lets an image be traversed, a mesh be ordered, or a disk be laid out so that things used
 together sit together. The [fold](./fold/) page builds the thread order by order and shows the recursion
 that folds it; the [near](./near/) page drags a window along the thread and watches the patch it covers
@@ -44,9 +44,9 @@ see.
   Z-order (Morton) curve, something between, with long jumps at every power-of-two boundary. This is the
   **locality**, measured, not asserted. ([near](./near/))
 - **Spend the order.** Scatter points on the field, sort them by their position along the thread, and join
-  them in that order. The result is a short, non-crossing **tour** — the classic space-filling-curve
-  heuristic — got in the time it takes to sort. Measure its length against a row-order tour and the points'
-  own scatter. ([tour](./tour/))
+  them in that order. The result is a short **tour** — the classic space-filling-curve heuristic — got in
+  the time it takes to sort. Measure its length against a row-order tour and the points' own scatter.
+  ([tour](./tour/))
 
 Read left to right it is one object turned over: the thread, the property that makes it worth having, and
 the use that property is cashed in for — the fold, the nearness it keeps, and the line it draws through a
@@ -66,9 +66,10 @@ crowd of points.
   the row scan tears it into stripes.
 
 - **[Tour](./tour/)** — *the use it earns.* Scatter a crowd of points, sort them by Hilbert index, and
-  join them in that order into a **tour**. It never crosses itself and it is short — within a small
-  constant of optimal — and it costs only a sort. Compare its real Euclidean length against the same points
-  joined in row order and in their given scatter, and watch the ratio hold as you add points.
+  join them in that order into a **tour**. It is short — the same √n growth as the true optimum, and in
+  practice a small constant factor off it — and it costs only a sort. Compare its real Euclidean length
+  against the same points joined in row order and in their given scatter, and watch the ratio hold as you
+  add points.
 
 ## Why they rhyme
 
@@ -93,8 +94,10 @@ though they are cousins: the Z-order is cheaper to compute (just interleave the 
 at every power-of-two boundary, and the [near](./near/) page shows that jump directly. Hilbert's own
 locality is **not** perfect either — no mapping of the square onto a line can keep *all* nearness, and the
 page measures the gap rather than hiding it. The [tour](./tour/) is **not** claimed optimal: the
-space-filling heuristic gives a tour provably within a constant factor of the shortest, computed here as a
-real Euclidean length and shown beside the alternatives, not against an exact solver. And this is the
+space-filling heuristic gives a tour of the right growth rate and, in practice, a small constant factor off
+the shortest, computed here as a real Euclidean length and shown beside the alternatives, not against an
+exact solver — and it is **not** even guaranteed crossing-free: a few local crossings remain where the
+thread doubles back, which a 2-opt pass would remove. And this is the
 *discrete* curve at finite order; the continuous, truly plane-filling limit is the fractal it approaches,
 another morning's page.
 
