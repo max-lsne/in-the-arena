@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fold — the Hilbert curve, a single thread folded by the same right-angle rule at every scale until it has passed once through every cell of a square. A space-filling curve of order k threads a 2^k by 2^k grid, entering each cell once and leaving once, never crossing itself; and the Hilbert curve does it self-similarly — the order-k curve is four copies of the order-(k−1) curve, one per quadrant, two of them rotated and reflected so the four join end to end by three short links. Here it is built not by hand but by the closed-form index map: for each position d along the thread, read off the cell it visits, two bits at a time, rotating the frame as you go; walk d from zero and the cells come out already in order. Step the order up and watch the thread fold finer; tint the four quadrants to see the recursion; scrub along the thread to read any cell's place in line.</title>
+  <meta name="description" content="The Hilbert space-filling curve, built honestly from the standard index-to-point map (d2xy): a single self-similar thread through every cell of a 2^k by 2^k grid, the order-k curve made of four rotated copies of the order-(k−1) curve joined by three links. Step the order 1 to 6, tint the quadrants, and scrub the thread to read any cell's position along it." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M8 24 L8 16 L16 16 L16 24 L24 24 L24 16 L24 8 L16 8 L8 8 L8 16' fill='none' stroke='%232f7d6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='24' r='2.3' fill='%234f8a4a'/%3E%3Ccircle cx='24' cy='8' r='2.3' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Fold — the Hilbert curve, folded by one rule at every scale" />
+  <meta property="og:description" content="A single thread through every cell of a 2^k by 2^k grid, built from the standard index-to-point map: four rotated copies of the order below, joined by three links. Step the order, tint the quadrants, scrub the thread." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Meander</a> · fold · <a href="../near/">near</a> · <a href="../tour/">tour</a> · 2026-12-14</p>
+      <p class="pron"><b>meander</b> · <i>noun</i> · a winding course, a turn folded back on itself — from the river <i>Maiandros</i> of Phrygia, whose loops gave Greek the word, and the name of the fret, the key pattern, a single line turned at right angles to fill a band</p>
+      <h1>Fold</h1>
+      <p class="lede">One thread, folded by the same turn at every scale, until no cell is left out.</p>
+      <p class="sub">A <b>space-filling curve</b> of order <span class="mono">k</span> lays a single thread through every cell of a <span class="mono">2<sup>k</sup> × 2<sup>k</sup></span> grid — into each cell once, out once, never crossing. The <b>Hilbert curve</b> does it <em>self-similarly</em>: the order-<span class="mono">k</span> thread is four copies of the order-<span class="mono">k−1</span> thread, one per quadrant, two of them turned and mirrored so the four can be joined end to end by <b>three short links</b>. No thread is drawn by hand here. For each place <span class="mono">d</span> along it, a closed-form map reads off the cell it visits — two bits at a time, rotating the frame — so walking <span class="mono">d</span> from zero hands the cells back already in order. The <a href="../near/">near</a> page asks what that order is <em>good</em> for; the <a href="../tour/">tour</a> page spends it.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The thread</p>
+      <h2 id="bench-h">Step the order, and watch the fold go finer</h2>
+      <p>The <b>teal thread</b> is the curve; the faint <b>slate grid</b> is the cells it fills. Raise the <b>order</b> and each cell splits into four, the thread folding into each quarter by the same rule. Turn on <b>quadrants</b> and the four order-below copies wash in — teal, slate, terracotta, amber — with the <b>three links</b> that stitch them drawn heavy in ink: that is the whole recursion, shown on the figure. Drag left-to-right across the field to <b>scrub</b> the thread and read off where any cell falls in line.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Order 3 — 64 cells, visited once</span>
+              <small id="verdict-sub">8 × 8</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A square field filled by a single folded teal thread that visits every cell of the grid once, its four quadrants tinted and joined by three heavier links."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>thread drawn — cells reached</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> across the field to scrub the thread; <kbd>←</kbd> <kbd>→</kbd> step one cell. <kbd>+</kbd> <kbd>−</kbd> raise or lower the order; <kbd>Q</kbd> quadrants; <kbd>G</kbd> grid; <kbd>Space</kbd> draws it from the start.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-thread"></i> the thread</span>
+              <span><i class="l-grid"></i> cells</span>
+              <span><i class="l-quad"></i> quadrant copies</span>
+              <span><i class="l-point" style="background:var(--keep)"></i> start</span>
+              <span><i class="l-point"></i> head / end</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="order">Order <span class="val"><span id="order-v">3</span></span></label>
+                <input type="range" id="order" min="1" max="6" step="1" value="3" />
+                <p class="ctl-note">How many times the field is halved each way. Order <b>k</b> makes a <b>2<sup>k</sup> × 2<sup>k</sup></b> grid — <b>4<sup>k</sup></b> cells — and the thread visits every one. Each step up quadruples the cells and folds a fresh copy of the whole curve into each quarter.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">order</span><span class="v" id="r-order">3</span></div>
+              <div class="row"><span class="k">grid</span><span class="v" id="r-side">8 × 8</span></div>
+              <div class="row"><span class="k">cells visited</span><span class="v" id="r-cells">64</span></div>
+              <div class="row"><span class="k">thread length</span><span class="v" id="r-len">7.88×</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Draw from start</button>
+              <button class="btn" id="quads-btn" type="button" aria-pressed="true">Hide quadrants</button>
+              <button class="btn" id="grid-btn" type="button" aria-pressed="true">Hide grid</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why it fills, and stays folded</p>
+      <h2 id="law-h">Four copies, three links, one rule</h2>
+      <ul class="law-list">
+        <li>The order-1 curve is the simplest fold: a <b>U</b> through the four cells of a 2×2 grid — up, across, down. Every higher order is built from it. Put a copy of the order-<span class="mono">k−1</span> curve in each of the four quadrants, and you have <em>almost</em> a single curve — four separate threads.</li>
+        <li>To make them one, the two <b>bottom</b> quadrants are turned a quarter-turn and <b>reflected</b> — the bottom-left so its thread rises to meet the top-left's start, the bottom-right so its thread ends pointing at the exit corner. Then <b>three links</b> join the four ends in series. That reflection is the whole trick: it keeps the join short and the thread from ever crossing itself.</li>
+        <li>Because the rule is the same at every scale, the curve is <b>self-similar</b> — a fractal in the limit, of Hausdorff dimension <span class="mono">2</span>: it genuinely fills the plane. At any finite order it is an honest, closed path through finitely many cells, which is what is drawn.</li>
+        <li>We never rewrite a string of turns. We use the standard map <span class="mono">d → (x, y)</span> (<abbr title="the Wikipedia routine: read the index two bits at a time, rotating and flipping the coordinate frame at each level">d2xy</abbr>): read the index <span class="mono">d</span> two bits at a time, and at each level rotate the frame by what those bits say. Walk <span class="mono">d = 0 … 4<sup>k</sup>−1</span> and the cells arrive <em>in thread order</em>. The quadrant tint is just <span class="mono">⌊d / 4<sup>k−1</sup>⌋</span>; a link is a step whose two ends fall in different quarters.</li>
+        <li>The thread's <b>length</b> grows like the side: <span class="mono">(4<sup>k</sup>−1)/2<sup>k</sup> ≈ 2<sup>k</sup></span> field-widths. Double the grid and you roughly double the thread — the price of reaching twice as fine while keeping every step the width of one cell.</li>
+      </ul>
+      <p class="pull">A space-filling curve is not a trick of drawing. It is a promise: hand me one number between zero and one, and I will hand you back a point of the square — and neighbours in the number stay neighbours in the square.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One thread, met three ways</h2>
+      <div class="siblings">
+        <a href="../fold/" aria-current="page"><span class="w">Fold</span><span class="d">the thread itself — the Hilbert curve built order by order from four copies and three links, by the honest index map</span></a>
+        <a href="../near/"><span class="w">Near</span><span class="d">the locality it keeps — a stretch of the one-dimensional thread lands as a compact patch of the square, where a row-scan scatters</span></a>
+        <a href="../tour/"><span class="w">Tour</span><span class="d">the use it earns — a scatter of points put in thread order and joined into a short, non-crossing tour</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Meander · the space-filling curve · 2026-12-14 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
