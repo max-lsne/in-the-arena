@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Near — the locality a space-filling curve keeps, measured rather than claimed. Take a contiguous stretch of the one-dimensional thread and look at where those cells land in the two-dimensional field: for the Hilbert curve the window covers a single compact patch; for a plain row-by-row snake it covers one piece too, but a wide thin stripe spanning the whole field; for the Z-order (Morton) curve it shatters into several scattered pieces, because that ordering jumps across the field at every power-of-two boundary. Drag the window along the thread, widen or narrow it, and switch between the three orderings while the page computes, honestly, how many connected pieces the covered patch breaks into and how wide its bounding box runs against an ideal square patch of the same size. Near along the line should mean near in the square — and this reads off, for each ordering, how well that promise is kept.</title>
+  <meta name="description" content="How well a space-filling curve keeps near things near, measured on the covered set: drag a window along the thread and read its connected pieces and bounding-box span under three orderings — the Hilbert curve (a compact patch), the Z-order / Morton curve (scattered pieces), and a row-by-row snake (a full-width stripe). The locality shown, not asserted." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Crect x='6' y='6' width='14' height='14' rx='2' fill='%234f8a4a' opacity='0.35'/%3E%3Cpath d='M8 24 L8 16 L16 16 L16 24 L24 24 L24 16 L24 8 L16 8 L8 8 L8 16' fill='none' stroke='%232f7d6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 16 L16 16 L16 8' fill='none' stroke='%23bd8a1c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Near — the locality a space-filling curve keeps, measured" />
+  <meta property="og:description" content="Drag a window along the thread and read how compact the patch it covers stays — Hilbert keeps one blob, the Z-order shatters, the row snake stretches into a stripe." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Meander</a> · <a href="../fold/">fold</a> · near · <a href="../tour/">tour</a> · 2026-12-14</p>
+      <p class="pron"><b>meander</b> · <i>noun</i> · a winding course, a turn folded back on itself — from the river <i>Maiandros</i>, and the name of the fret that fills a band with one bent line</p>
+      <h1>Near</h1>
+      <p class="lede">Near along the thread should mean near in the field. Here is how well each keeps it.</p>
+      <p class="sub">A space-filling curve is worth having because it keeps <b>locality</b>: a short run along the one-dimensional thread ought to land as a small patch of the two-dimensional field. Take a contiguous <b>window</b> of the thread and watch where its cells fall. Under the <a href="../fold/">Hilbert</a> fold the window is a <b>compact patch</b>. Under a plain <b>row snake</b> it is still one piece, but a <em>stripe</em> dragged across the whole width. Under the <b>Z-order</b> — the cheaper, bit-interleaved cousin — it <em>shatters</em>, because that ordering leaps across the field at every power-of-two step. The page does not assert this; it computes the covered set and reads its <b>pieces</b> and its <b>span</b> straight off.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The window</p>
+      <h2 id="bench-h">Drag a stretch of the thread; watch the patch it covers</h2>
+      <p>The faint <b>teal</b> is the whole thread in the chosen ordering; the <b>amber</b> is the window you hold; the tinted cells and the dashed box are the <b>patch</b> it covers — <b>green</b> when it is one compact piece, <b>oxblood</b> when it breaks apart. The strip beneath the field is the thread laid out straight, with the window marked on it: one unbroken segment of the line, every time. Drag left-or-right to slide the window; switch the ordering and watch the same segment land differently.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">One compact patch</span>
+              <small id="verdict-sub">Hilbert</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A grid filled by a faint thread, with a window's worth of it drawn heavy and the cells it covers tinted and boxed; a strip beneath shows the window as one segment of the straightened thread."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="comp-bar"></div></div>
+              <div class="cap"><span>compactness — ideal square ÷ widest side</span><span id="comp-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> across the field to slide the window; <kbd>←</kbd> <kbd>→</kbd> nudge (<kbd>Shift</kbd> faster). <kbd>H</kbd> Hilbert, <kbd>Z</kbd> Z-order, <kbd>X</kbd> row snake; <kbd>+</kbd> <kbd>−</kbd> widen the window.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-thread"></i> the thread</span>
+              <span><i class="l-window"></i> window held</span>
+              <span><i class="l-patch"></i> patch — one piece</span>
+              <span><i class="l-port" style="border-color:var(--dead)"></i> bounding box</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="kind">Ordering</label>
+                <div class="seg" id="kind" role="group" aria-label="Which space-filling ordering">
+                  <button type="button" data-v="hilbert" aria-pressed="true">Hilbert</button>
+                  <button type="button" data-v="morton" aria-pressed="false">Z-order</button>
+                  <button type="button" data-v="row" aria-pressed="false">Row snake</button>
+                </div>
+                <p class="ctl-note"><b>Hilbert</b> folds so neighbours in line stay neighbours in the field. <b>Z-order</b> just interleaves the bits of <span class="mono">x</span> and <span class="mono">y</span> — quick, but it jumps the width of the field at every power-of-two boundary. <b>Row snake</b> walks back and forth along the rows — one unbroken path, but it must cross the whole field to change row.</p>
+              </div>
+              <div class="ctl">
+                <label for="order">Grid order <span class="val"><span id="order-v">5</span></span></label>
+                <input type="range" id="order" min="4" max="6" step="1" value="5" />
+                <p class="ctl-note">The field is <b>2<sup>order</sup></b> cells on a side. Finer grids make the patch's shape easier to read, and the window's cell count larger for the same fraction of the thread.</p>
+              </div>
+              <div class="ctl">
+                <label for="width">Window <span class="val"><span id="width-v">6%</span></span></label>
+                <input type="range" id="width" min="1" max="25" step="1" value="6" />
+                <p class="ctl-note">How long a stretch of the thread to hold, as a share of its whole length. A good ordering keeps even a long window compact; a bad one spreads it the moment it must change row or cross a boundary.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">ordering</span><span class="v" id="r-kind">Hilbert</span></div>
+              <div class="row"><span class="k">window</span><span class="v" id="r-window">—</span></div>
+              <div class="row"><span class="k">patch pieces</span><span class="v ok" id="r-pieces">1 (whole)</span></div>
+              <div class="row"><span class="k">bounding box</span><span class="v" id="r-box">—</span></div>
+              <div class="row"><span class="k">span vs ideal</span><span class="v ok" id="r-spread">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why Hilbert, and not the cheaper cousins</p>
+      <h2 id="law-h">One piece is not enough; it must be a <em>small</em> piece</h2>
+      <ul class="law-list">
+        <li>Both the Hilbert curve and the row snake are <b>continuous</b> paths — consecutive cells touch — so any window of either is a single connected piece. That alone is not locality. The row snake keeps one piece by dragging it the <em>full width</em> of the field every time it changes row: its window is a stripe, its bounding box as wide as the grid.</li>
+        <li>The <b>Z-order</b> (Morton) curve is cheaper than Hilbert — the index is just the bits of <span class="mono">x</span> and <span class="mono">y</span> interleaved — but it is <em>not</em> continuous: at every power-of-two boundary it leaps clear across the field. So a contiguous window <b>shatters</b> into several scattered pieces. This is the price of its simplicity, and the page shows it as the patch breaking apart.</li>
+        <li>The Hilbert curve pays the extra cost of the reflecting fold and gets, in return, a window that stays a <b>compact patch</b> — its bounding box close to the <span class="mono">√L × √L</span> square an ideal patch of <span class="mono">L</span> cells would be. That is why it, not Z-order, is the one chosen when locality must be <em>good</em>, not merely cheap.</li>
+        <li>This is exactly what makes space-filling curves useful for <b>indexing space</b>: store two-dimensional data in thread order on a disk or in a tree and a range query — a box in the plane — becomes a few short runs along the line. The tighter the locality, the fewer the runs. R-trees, the quad-keys of map tiles, and geo-hashing all live on this one property.</li>
+        <li>No ordering can keep <em>all</em> nearness: you cannot flatten a square onto a line without tearing some neighbours apart. The honest claim is a <b>bound</b> — Hilbert's window never spreads more than a small constant beyond ideal — and the page measures the gap rather than pretending it away.</li>
+      </ul>
+      <p class="pull">Continuity buys you one piece. Only the fold buys you a <em>small</em> one — and that is the whole difference between a curve that fills space and a curve that organises it.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One thread, met three ways</h2>
+      <div class="siblings">
+        <a href="../fold/"><span class="w">Fold</span><span class="d">the thread itself — the Hilbert curve built order by order from four copies and three links, by the honest index map</span></a>
+        <a href="../near/" aria-current="page"><span class="w">Near</span><span class="d">the locality it keeps — a stretch of the one-dimensional thread lands as a compact patch of the square, where a row-scan scatters</span></a>
+        <a href="../tour/"><span class="w">Tour</span><span class="d">the use it earns — a scatter of points put in thread order and joined into a short, non-crossing tour</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Meander · the space-filling curve · 2026-12-14 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
