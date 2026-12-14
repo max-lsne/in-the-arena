@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour — a short tour through a crowd of points, got by nothing but the order the Hilbert thread already imposes. Scatter n points on the field, give each the position it would have along the space-filling curve — map it to a fine grid cell and run the inverse of the construction map, xy2d — then sort the points on that one number and join them in order into a closed loop. Because the thread keeps near points near, consecutive points in the sort are close in the field, so the tour comes out short: this is the classic space-filling-curve heuristic for the travelling-salesman problem, and it costs only a sort. The page does not claim the tour is optimal; it computes the real Euclidean length of three tours — the Hilbert sort, a row-by-row snake sort, and the points left in the order they were scattered — and shows them side by side so the saving can be read, and watched to hold near a constant times the square root of the point count as the crowd grows.</title>
+  <meta name="description" content="The space-filling-curve heuristic for the travelling salesman: sort a scatter of points by their Hilbert index and join them into a short closed tour, in the time it takes to sort. The page computes the real Euclidean length of the Hilbert tour, a row-snake tour and the raw scatter, and shows the saving holding near a constant times root-n as points are added." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M6 22 L11 9 L18 20 L24 7 L27 24 L14 26 Z' fill='none' stroke='%232f7d6b' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='22' r='2.3' fill='%234f8a4a'/%3E%3Ccircle cx='11' cy='9' r='1.9' fill='%23b0623a'/%3E%3Ccircle cx='18' cy='20' r='1.9' fill='%23b0623a'/%3E%3Ccircle cx='24' cy='7' r='1.9' fill='%23b0623a'/%3E%3Ccircle cx='27' cy='24' r='1.9' fill='%23b0623a'/%3E%3Ccircle cx='14' cy='26' r='1.9' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Tour — a short tour, got from the thread's order alone" />
+  <meta property="og:description" content="Sort a scatter of points by Hilbert index and join them into a short tour — the space-filling-curve TSP heuristic. Its real length, measured against a row-snake tour and the raw scatter." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Meander</a> · <a href="../fold/">fold</a> · <a href="../near/">near</a> · tour · 2026-12-14</p>
+      <p class="pron"><b>meander</b> · <i>noun</i> · a winding course, a turn folded back on itself — from the river <i>Maiandros</i>, and the fret that fills a band with one bent line</p>
+      <h1>Tour</h1>
+      <p class="lede">Put a crowd of points in the thread's order, and a short tour falls out for free.</p>
+      <p class="sub">Here is what the <a href="../near/">locality</a> is <em>for</em>. Scatter points on the field and give each its place along the <a href="../fold/">Hilbert thread</a> — the inverse of the fold's map, <span class="mono">(x, y) → d</span>, run on a fine grid. <b>Sort</b> the points on that one number and join them in order: because near on the thread is near in the field, each point sits beside its neighbours and the <b>tour is short</b>. This is the space-filling-curve heuristic for the <b>travelling salesman</b>, and it costs only a <b>sort</b>. No optimum is claimed; the page measures the real length of three tours and lets you watch the Hilbert one stay close to <span class="mono">√n</span> as the crowd grows.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The crowd</p>
+      <h2 id="bench-h">Sort the points on the thread; read the tour's length</h2>
+      <p>The <b>terracotta dots</b> are the points; the <b>green ring</b> marks where the tour starts. The line is the <b>tour</b> you have chosen — <b>teal</b> for the Hilbert sort, <b>slate</b> for the row-snake sort, <b>oxblood</b> for the points left in the order they fell. Switch between them and read the three lengths at the right: the Hilbert tour is the short one, and the gap only widens as you add points. Drag a point to move it; turn on the <b>thread</b> to see the curve the order is read from.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-named" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Hilbert tour</span>
+              <small id="verdict-sub">48 points</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A scatter of terracotta points joined into a closed tour, the tour starting at a green-ringed point; the Hilbert-sorted tour is short, its edges kept mostly local."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="save-bar"></div></div>
+              <div class="cap"><span>Hilbert tour ÷ a random-order tour</span><span id="save-val">—</span></div>
+            </div>
+            <p class="hint"><b>Drag</b> a point to move it. <kbd>+</kbd> <kbd>−</kbd> add or drop a point (<kbd>Shift</kbd> by ten); <kbd>R</kbd> re-scatter; <kbd>T</kbd> thread; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> show the Hilbert, row or scatter tour.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-point"></i> points</span>
+              <span><i class="l-point" style="background:transparent;border:2px solid var(--keep)"></i> tour start</span>
+              <span><i class="l-tour" style="background:var(--curve)"></i> Hilbert tour</span>
+              <span><i class="l-tie"></i> row tour</span>
+              <span><i class="l-tour" style="background:var(--dead)"></i> scatter</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="show">Tour shown</label>
+                <div class="seg" id="show" role="group" aria-label="Which tour to draw">
+                  <button type="button" data-v="hilbert" aria-pressed="true">Hilbert</button>
+                  <button type="button" data-v="row" aria-pressed="false">Row</button>
+                  <button type="button" data-v="scatter" aria-pressed="false">Scatter</button>
+                </div>
+                <p class="ctl-note"><b>Hilbert</b> joins the points in thread order. <b>Row</b> sorts them by a snake scan — better than nothing, but its full-width sweeps add up. <b>Scatter</b> joins them in the order they fell, the way a tour looks with no ordering at all.</p>
+              </div>
+              <div class="ctl">
+                <label for="n">Points <span class="val"><span id="n-v">48</span></span></label>
+                <input type="range" id="n" min="4" max="200" step="1" value="48" />
+                <p class="ctl-note">How many points to route. The Hilbert tour's length grows like <b>√n</b> — double the crowd and the tour lengthens by only about <b>40%</b> — while a random tour grows with <b>n</b> itself. So the saving <em>widens</em> as the crowd thickens.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">points</span><span class="v" id="r-pts">48</span></div>
+              <div class="row"><span class="k">Hilbert tour <span class="tag">best</span></span><span class="v ok" id="r-hil">—</span></div>
+              <div class="row"><span class="k">row-snake tour</span><span class="v" id="r-row">—</span></div>
+              <div class="row"><span class="k">as scattered</span><span class="v" id="r-sca">—</span></div>
+              <div class="row"><span class="k">shown vs Hilbert</span><span class="v ok" id="r-ratio">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="scatter-btn" type="button">Re-scatter</button>
+              <button class="btn" id="thread-btn" type="button" aria-pressed="false">Show thread</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why a sort is almost enough</p>
+      <h2 id="law-h">A tour in the time it takes to sort</h2>
+      <ul class="law-list">
+        <li>The travelling-salesman problem — the shortest closed tour through a set of points — is <b>NP-hard</b>; no fast method is known for the exact answer. But a <em>good</em> answer is often all you need, and the Hilbert thread hands one over almost for nothing.</li>
+        <li>Give each point its position along the thread (run <span class="mono">(x, y) → d</span>, the inverse of the <a href="../fold/">fold</a>'s map, on a fine grid) and <b>sort</b> on it. That is the whole algorithm: <span class="mono">O(n log n)</span>, the cost of the sort. Joining the points in that order gives the tour.</li>
+        <li>It is short because of <a href="../near/">locality</a>: points adjacent in the sort are adjacent on the thread, so they are close in the field. For points spread over a region of area <span class="mono">A</span>, the tour's length is close to a constant times <span class="mono">√(n·A)</span> — the <em>same growth rate</em> as the true optimum, and within a small constant factor of it. Watch <span class="mono">Hilbert ÷ √n</span> hold near <span class="mono">1.05</span> as you add points.</li>
+        <li>It is <b>not</b> guaranteed crossing-free, though. The <em>thread</em> never crosses itself, but the straight chords between points a few steps apart on it can — where the thread doubles back near itself, and above all the edge that closes the loop. The crossings are <b>few and local</b> (a handful, even for a big crowd), and a quick uncrossing pass — <abbr title="repeatedly replace two crossing edges with the two that uncross them; it can only shorten the tour">2-opt</abbr> — would only shorten the tour further; the growth-rate bound holds either way. Turn on the <b>thread</b> to see the order the chords are read from.</li>
+        <li>The row-snake sort is a fair comparison because it, too, orders by a scan; but its sweeps run the full width of the field, so its tour grows faster, and the gap over Hilbert <em>widens</em> with <span class="mono">n</span> — double the crowd and the Hilbert tour lengthens by about 40%, the random one by 100%.</li>
+        <li>This is why the heuristic is used where speed beats the last few percent: routing, clustering, laying out points on a disk so near ones sit together, dithering an image by visiting pixels in thread order. The same <a href="../2026-12-10-ambit/">wish for a short network</a> that ambit found hiding in its weave, granted here by a sort.</li>
+      </ul>
+      <p class="pull">The hard problem is the exact shortest tour. The thread does not solve it — it sidesteps it, and hands you a tour that is short for the price of putting the points in order.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One thread, met three ways</h2>
+      <div class="siblings">
+        <a href="../fold/"><span class="w">Fold</span><span class="d">the thread itself — the Hilbert curve built order by order from four copies and three links, by the honest index map</span></a>
+        <a href="../near/"><span class="w">Near</span><span class="d">the locality it keeps — a stretch of the one-dimensional thread lands as a compact patch of the square, where a row-scan scatters</span></a>
+        <a href="../tour/" aria-current="page"><span class="w">Tour</span><span class="d">the use it earns — a scatter of points put in thread order and joined into a short tour, for the price of a sort</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Meander · the space-filling curve · 2026-12-14 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
