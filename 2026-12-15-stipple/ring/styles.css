@@ -361,6 +361,11 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
   :root { --rule: #3a3f33; --ink-faint: #9a9887; }
 }
 
-/* ---- plot (ring: the g(r) chart caption under the stage) ---- */
+/* ---- plot (ring: the g(r) chart caption; tone: the error caption) — the caption row under the stage ---- */
 .plot-cap { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin: 6px 2px 0; }
 .plot-cap b { color: var(--ink-soft); font-weight: 500; }
+
+/* ---- swatch (tone: the target-tone preview strip) ---- */
+.swatch-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.swatch { flex: 1; height: 30px; border-radius: 7px; border: 1px solid var(--rule); }
+.swatch-lab { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); white-space: nowrap; }

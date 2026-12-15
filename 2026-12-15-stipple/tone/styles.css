@@ -361,7 +361,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
   :root { --rule: #3a3f33; --ink-faint: #9a9887; }
 }
 
-/* ---- plot (tone: the error caption under the stage) ---- */
+/* ---- plot (ring: the g(r) chart caption; tone: the error caption) — the caption row under the stage ---- */
 .plot-cap { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin: 6px 2px 0; }
 .plot-cap b { color: var(--ink-soft); font-weight: 500; }
 
