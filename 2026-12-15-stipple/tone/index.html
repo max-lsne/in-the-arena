@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tone — adaptive stippling, a continuous tone reproduced with nothing but single dots, dark where they pack and light where they thin. The density of dots is the tone, so the task is to place a cloud whose local density tracks a target field T(x,y) — and that is exactly what blue noise is for. Let the exclusion radius vary across the field, r = r_min over the square root of the target, so dark means a small radius and tight packing and light means a large radius and open spacing; Bridson's dart-throw run with this varying radius, keeping a candidate only when it clears every neighbour by the larger of their two radii, lays down a cloud whose density is the target with no clumps and no holes, because every point is still placed against all the others. Set against the obvious alternative: throw uniform darts and keep each with probability equal to the target — rejection sampling — which gets the density right on average but clumps, the same tone blotched into darker and lighter patches the target never asked for. The tone error is measured by binning the field and comparing the dots that landed against the dots the target wanted.</title>
+  <meta name="description" content="Adaptive stippling with blue noise: vary the exclusion radius as r_min / sqrt(target) so dot density tracks a tone, laid down by variable-radius Bridson. Set against rejection-sampled white noise at the same count — the same density on average, but clumped. The tone error is binned and measured, not asserted." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Ccircle cx='7' cy='8' r='1.5' fill='%23e6e3d6'/%3E%3Ccircle cx='24' cy='7' r='1.5' fill='%23e6e3d6'/%3E%3Ccircle cx='26' cy='15' r='1.5' fill='%23e6e3d6'/%3E%3Ccircle cx='25' cy='23' r='1.9' fill='%23e6e3d6'/%3E%3Ccircle cx='21' cy='19' r='1.9' fill='%23e6e3d6'/%3E%3Ccircle cx='24' cy='27' r='1.9' fill='%23e6e3d6'/%3E%3Ccircle cx='19' cy='26' r='1.9' fill='%23e6e3d6'/%3E%3Ccircle cx='16' cy='21' r='2.1' fill='%23e6e3d6'/%3E%3Ccircle cx='28' cy='20' r='2.1' fill='%23e6e3d6'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Tone — a tone built from single dots" />
+  <meta property="og:description" content="Adaptive stippling: vary the spacing so dot density tracks a target tone. Blue noise reproduces it smoothly; white noise, at the same count, blotches. The tone error is measured." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Stipple</a> · <a href="../cast/">cast</a> · <a href="../ring/">ring</a> · tone · 2026-12-15</p>
+      <p class="pron"><b>stipple</b> · <i>verb</i> · to build a tone out of single dots, close for dark and open for light, with no line and no grain to catch the eye — the engraver's way of laying ink, and the renderer's way of laying samples</p>
+      <h1>Tone</h1>
+      <p class="lede">Make the density of the dots do the drawing.</p>
+      <p class="sub">A stipple has no lines and no greys — only dots, and the <em>number</em> of them per patch of paper <b>is</b> the tone. So reproducing a picture means placing a cloud whose local <b>density tracks a target</b>: tight where it is dark, open where it is light. Blue noise does it by letting the spacing vary — <span class="mono">r = r<sub>min</sub>/√T</span> — and throwing darts under that varying rule, so the density is the tone and the cloud is still even everywhere. The lazy way, <b>rejection sampling</b>, gets the average density right but clumps — the same tone, <b>blotched</b>. The <a href="../cast/">cast</a> and <a href="../ring/">ring</a> pages said why that happens; this one spends the difference, and measures it.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The stipple</p>
+      <h2 id="bench-h">The same tone, even or blotched</h2>
+      <p>Pick a <b>target</b> tone and a <b>method</b>. The faint grey behind the dots is the target itself; the ink dots are the stipple. <b>Blue</b> varies its spacing with the tone and lays the dots down evenly within it — the grey all but disappears under a clean reproduction. <b>White</b> keeps each uniform dart with probability equal to the tone: the right count, the right average, but clumps and bald patches the target never asked for. The <b>tone error</b> is the measured gap between the dots that landed and the dots the target wanted, bin by bin.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-even" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Even tone — error 18%, no blotches</span>
+              <small id="verdict-sub">Bulb</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A square field stippled with ink dots whose density follows a target tone — tight where the target is dark, open where it is light — over a faint grey preview of that target."></canvas>
+            </div>
+            <div class="swatch-row" aria-hidden="true">
+              <span class="swatch-lab">light</span>
+              <div class="swatch" id="swatch"></div>
+              <span class="swatch-lab">dark</span>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>stipple laid — dots down</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><b>1</b>/<b>2</b> blue / white; <kbd>+</kbd> <kbd>−</kbd> change the base spacing <kbd>r</kbd>; <kbd>T</kbd> target; <kbd>R</kbd> reseed; <kbd>Space</kbd> re-stipples from empty.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-dot"></i> a dot</span>
+              <span><i class="l-cand"></i> the dart landing</span>
+              <span><i class="l-target"></i> target tone</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label>Target tone</label>
+                <div class="seg" id="target-seg" role="group" aria-label="Target tone">
+                  <button type="button" data-t="ramp" aria-pressed="false">Ramp</button>
+                  <button type="button" data-t="bulb" aria-pressed="true">Bulb</button>
+                  <button type="button" data-t="band" aria-pressed="false">Band</button>
+                </div>
+              </div>
+              <div class="ctl">
+                <label for="rmin">Base spacing <span class="mono">r<sub>min</sub></span> <span class="val"><span id="rmin-v">0.019</span></span></label>
+                <div class="seg" id="method-seg" role="group" aria-label="Stipple method">
+                  <button type="button" data-m="blue" aria-pressed="true">Blue (adaptive)</button>
+                  <button type="button" data-m="white" aria-pressed="false">White (rejection)</button>
+                </div>
+                <input type="range" id="rmin" min="0.013" max="0.028" step="0.001" value="0.019" />
+                <p class="ctl-note">The spacing in the <b>darkest</b> regions; elsewhere it opens as <span class="mono">r<sub>min</sub>/√T</span>. Smaller means more dots and a finer tone. White noise is drawn to the same count, so only the <em>arrangement</em> differs.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">method</span><span class="v" id="r-method">Blue (adaptive)</span></div>
+              <div class="row"><span class="k">target</span><span class="v" id="r-target">Bulb</span></div>
+              <div class="row"><span class="k">dots</span><span class="v" id="r-count">—</span></div>
+              <div class="row"><span class="k">tone error</span><span class="v ok" id="r-err">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Re-stipple</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+              <button class="btn" id="target-btn" type="button" aria-pressed="true">Hide target</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why the spacing carries the tone</p>
+      <h2 id="law-h">Density is one over spacing squared</h2>
+      <ul class="law-list">
+        <li>Pack points at spacing <span class="mono">r</span> and you get about <span class="mono">1/r²</span> of them per unit area. So to make the local density proportional to a tone <span class="mono">T</span>, set the spacing to <span class="mono">r = r<sub>min</sub>/√T</span>: halve the brightness and the dots draw <span class="mono">√2</span> closer, which is twice as many.</li>
+        <li>Bridson's rule still runs, but now with a <em>varying</em> radius. A candidate dart at a point is thrown into that point's own annulus, and accepted only if it clears every neighbour by the <b>larger</b> of their two radii — so a sparse light region and a dense dark one meet along a clean seam instead of fighting over the border.</li>
+        <li>The background grid is sized to the <b>smallest</b> radius, so it still holds at most one point per cell everywhere; the neighbour search just reaches a few more cells out, far enough to cover the <b>largest</b> radius a light patch can call for. The cloud still comes out in time linear in its size.</li>
+        <li>Rejection sampling gets the <em>average</em> density right — keep each uniform dart with probability <span class="mono">T</span> and the expected count per patch is exactly the tone. But the darts are independent, so the actual count per patch is Poisson: its scatter is <span class="mono">√(count)</span>, and that scatter is the blotching. Blue noise's cloud is <b>sub-Poisson</b> — steadier than chance — so the same average lands far more evenly.</li>
+        <li>The <b>tone error</b> is that scatter, measured: bin the field, and take the root-mean-square of (dots that landed − dots the target wanted) against the mean. It is not a verdict pronounced over the picture; it is the picture's own miss, counted.</li>
+      </ul>
+      <p class="pull">A halftone screen hides its dots on a grid and hopes the grid stays invisible. A stipple has no grid to hide — which is why it can only be done with a cloud that was even to begin with.</p>
+    </section>
+
+    <section aria-labelledby="why-h">
+      <p class="section-tag">Why they rhyme</p>
+      <h2 id="why-h">The cloud ambit divided and meander threaded</h2>
+      <p><a href="../../2026-12-10-ambit/">Ambit</a> cut the plane into one territory per point; <a href="../../2026-12-14-meander/">meander</a> threaded a scatter into an order. Both took the points <em>as given</em>. Stipple is where the points come from — and choosing them well is choosing them <b>even</b>, which is exactly what keeps ambit's wards from swelling around a clump and meander's tour from doubling back through a void. Push a blue-noise cloud one step further — let every point slide to the centre of its Voronoi ward and repeat — and you have <b>Lloyd's relaxation</b>, which is nothing but ambit's diagram run again and again. The even cloud and the nearest-point country turn out to be two readings of one wish: a plane with no clumps and no holes.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One cloud, met three ways</h2>
+      <div class="siblings">
+        <a href="../cast/"><span class="w">Cast</span><span class="d">the cloud itself — points thrown down by Bridson's dart-throw so no two fall too close, set against white noise and a jittered grid</span></a>
+        <a href="../ring/"><span class="w">Ring</span><span class="d">the forbidden distance made visible — the pair-correlation g(r), blue noise's hard zero and bump against white noise's flat line and the lattice's spikes</span></a>
+        <a href="../tone/" aria-current="page"><span class="w">Tone</span><span class="d">the evenness spent — a tone matched by the density of dots, smooth under blue noise where white noise clumps and voids</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Stipple · blue-noise sampling · 2026-12-15 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
