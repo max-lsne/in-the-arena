@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ring — the pair-correlation function g(r), the forbidden distance of a blue-noise cloud made visible. Pick any point and ask how the number of other points a distance r away compares with pure chance: divide the real count in a thin annulus of radius r by the count a uniform-random field of the same density would put there, and you have g(r) — one everywhere if the points are independent, and anything else is structure. White noise reads a flat one at every distance, because independent draws have no memory and a second point is as likely to sit one radius away as right on top of the first. Blue noise reads zero out to the exclusion radius — no pair closer than the gap — then rises to a bump at the preferred neighbour distance and settles to one: a hole at short range and no spikes, the real-space signature of a low-frequency, blue spectrum. A jittered grid reads a picket fence of spikes at the lattice distances. Computed exactly from every pairwise distance, normalised annulus by annulus, with interior reference points only so the field's edge cannot tilt the curve.</title>
+  <meta name="description" content="The pair-correlation g(r) of a point cloud, computed exactly from every pairwise distance and normalised by the chance expectation, with an interior-reference estimator. Blue noise's hard zero and bump against white noise's flat line and a jittered grid's lattice spikes. The real-space twin of the blue-noise power spectrum, no FFT." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M4 24 L10 24 L13 10 L16 19 L20 17 L28 17' fill='none' stroke='%234f8a4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='13' y1='6' x2='13' y2='27' stroke='%232f7d6b' stroke-width='1.2' stroke-dasharray='2 2'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Ring — the forbidden distance made visible" />
+  <meta property="og:description" content="The pair-correlation g(r): blue noise's hard zero and bump, white noise's flat line, the lattice's spikes — computed exactly from the pairwise distances, no FFT." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Stipple</a> · <a href="../cast/">cast</a> · ring · <a href="../tone/">tone</a> · 2026-12-15</p>
+      <p class="pron"><b>stipple</b> · <i>verb</i> · to build a tone out of single dots, close for dark and open for light, with no line and no grain to catch the eye — the engraver's way of laying ink, and the renderer's way of laying samples</p>
+      <h1>Ring</h1>
+      <p class="lede">Ask how far the nearest points sit, and the cloud tells you what kind it is.</p>
+      <p class="sub">The evenness of blue noise has an exact name: the <b>pair-correlation</b> <span class="mono">g(r)</span>. Stand on any point and count how many others lie a distance <span class="mono">r</span> away; divide by the number <em>pure chance</em> would put there at that density. One everywhere means no structure. <b>Blue noise</b> draws a <b>hole</b> out to the gap — no pair closer than <span class="mono">r</span> — then a <b>bump</b> at the distance neighbours prefer, then one. <b>White noise</b> is flat at one: pairs at any distance, including almost zero. A <b>lattice</b> spikes. It is the real-space twin of the blue-noise spectrum, and it needs nothing but the distances, counted.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The correlation</p>
+      <h2 id="bench-h">One hole, one bump, or a picket fence</h2>
+      <p>The curve is <span class="mono">g(r)</span> for the cloud, the horizontal distance measured in units of the spacing <span class="mono">r</span>, so the exclusion radius sits at <b>1</b> (the teal mark). Choose which cloud is drawn in front; the others stay faint behind it. <b>Blue</b> (green) holds at zero until the gap, then bumps above one and relaxes to the <b>chance line</b>. <b>White</b> (oxblood) rides the chance line the whole way — and does not stop at short range, which is the clumping. <b>Grid</b> (amber) spikes at the lattice distances.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-even" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">A hole to 0.90r, then a bump of 1.80</span>
+              <small id="verdict-sub">Blue noise</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="374" style="aspect-ratio: 100 / 72;" aria-label="A chart of the pair-correlation g(r). The blue-noise curve is zero out to one times r, rises to a bump above the chance line, and settles to one; white noise is flat at one; a jittered grid spikes at the lattice distances."></canvas>
+            </div>
+            <div class="plot-cap" aria-hidden="true">
+              <span><b id="cap-n">—</b> points · <b id="cap-ref">—</b> interior centres</span>
+              <span>chance expectation at g = 1</span>
+            </div>
+            <p class="hint"><b>1</b>/<b>2</b>/<b>3</b> bring blue / grid / white to the front; <kbd>+</kbd> <kbd>−</kbd> change the spacing <kbd>r</kbd> (and the cloud size); <kbd>R</kbd> reseed; <kbd>Space</kbd> redraws the curves.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-blue"></i> blue noise</span>
+              <span><i class="l-lattice"></i> jittered grid</span>
+              <span><i class="l-white"></i> white noise</span>
+              <span><i class="l-disk"></i> r (the gap)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="radius">Spacing <span class="mono">r</span> <span class="val"><span id="radius-v">0.030</span></span></label>
+                <div class="seg" id="method-seg" role="group" aria-label="Which cloud is drawn in front">
+                  <button type="button" data-m="blue" aria-pressed="true">Blue</button>
+                  <button type="button" data-m="grid" aria-pressed="false">Grid</button>
+                  <button type="button" data-m="white" aria-pressed="false">White</button>
+                </div>
+                <input type="range" id="radius" min="0.022" max="0.046" step="0.002" value="0.030" />
+                <p class="ctl-note">Smaller <b>r</b> packs more points in, and more points make <span class="mono">g(r)</span> smoother. All three clouds carry the same count, so the curves are read on equal terms.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">front curve</span><span class="v" id="r-method">Blue noise</span></div>
+              <div class="row"><span class="k">points</span><span class="v" id="r-points">—</span></div>
+              <div class="row"><span class="k">rises through ½ at</span><span class="v ok" id="r-rise">—</span></div>
+              <div class="row"><span class="k">peak</span><span class="v" id="r-peak">—</span></div>
+              <div class="row"><span class="k">far field</span><span class="v" id="r-far">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Redraw</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">How the curve is counted, and read</p>
+      <h2 id="law-h">Distances, against the chance that put them there</h2>
+      <ul class="law-list">
+        <li>Take every pair of points, measure the distance between them, and drop it into a <b>bin</b> — a thin annulus of radius <span class="mono">r</span> and width <span class="mono">dr</span>. That histogram is the raw count of neighbours at each range.</li>
+        <li>A raw count is not yet a correlation: even with no structure, there are more pairs at large <span class="mono">r</span> simply because an annulus of radius <span class="mono">r</span> has more <em>room</em> — its area grows like <span class="mono">2πr·dr</span>. So divide each bin by the count a uniform-random field of the same density <span class="mono">ρ</span> would put in that annulus, <span class="mono">ρ·2πr·dr</span> per point. The quotient is <span class="mono">g(r)</span>: a pure number, <b>1</b> for no correlation.</li>
+        <li>The field has edges, and a point near one has fewer neighbours than it should merely because the field stops. So only points at least <span class="mono">R<sub>max</sub></span> from every edge are used as <b>reference centres</b> — their annuli lie wholly inside the field — while their neighbours may be counted anywhere. The <span class="mono">interior centres</span> reading is how many that leaves.</li>
+        <li>Read three things off the curve. Where it <b>rises through ½</b> is the effective gap — near <span class="mono">1·r</span> for blue noise, near zero for white. The <b>peak</b> is the preferred neighbour distance and how strongly it is preferred. The <b>far field</b> should sit at one: structure is local, and at long range every cloud forgets itself.</li>
+        <li>This is the <b>real-space</b> measure. Its Fourier partner, the power spectrum, carries the same news — a dark hole at low frequency for blue noise, a flat field for white, bright spots for a lattice — but <span class="mono">g(r)</span> can be had exactly from a few hundred points with no transform, which is why it is the one drawn.</li>
+      </ul>
+      <p class="pull">Clumping is not too many points. It is too many points <em>at short range</em> — and g(r) is exactly the instrument that reads short range apart from the rest.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One cloud, met three ways</h2>
+      <div class="siblings">
+        <a href="../cast/"><span class="w">Cast</span><span class="d">the cloud itself — points thrown down by Bridson's dart-throw so no two fall too close, set against white noise and a jittered grid</span></a>
+        <a href="../ring/" aria-current="page"><span class="w">Ring</span><span class="d">the forbidden distance made visible — the pair-correlation g(r), blue noise's hard zero and bump against white noise's flat line and the lattice's spikes</span></a>
+        <a href="../tone/"><span class="w">Tone</span><span class="d">the evenness spent — a tone matched by the density of dots, smooth under blue noise where white noise clumps and voids</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Stipple · blue-noise sampling · 2026-12-15 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
