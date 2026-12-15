@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cast — blue-noise sampling, points laid down so that no two fall too close and none leaves too wide a gap. Three ways to scatter n points over a square, set side by side: white noise, where each point is an independent uniform draw and the draws clump, some pairs almost touching and bald patches between; a jittered grid, one point per lattice cell nudged at random, which keeps a gap but lets the rows and columns show through; and blue noise by Bridson's dart-throw, which keeps an active list of recent points, throws candidate darts into the annulus from r to 2r, accepts the first that lands at least r from every existing point checked against a background grid, and retires a point that yields none — a cloud with a true minimum gap and no visible structure, the even scatter an engraver, a renderer and a sampler all want. Set the spacing r, show each point's forbidden disk, and read the measured minimum gap as a fraction of r.</title>
+  <meta name="description" content="Blue-noise point sampling by Bridson's Poisson-disk dart-throw, set against white noise and a jittered grid. Every point placed by the honest algorithm; the minimum gap is measured over the cloud and read as a fraction of the exclusion radius r. Set r, show the forbidden disks, reseed the cloud." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Ccircle cx='9' cy='8' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='22' cy='7' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='15' cy='15' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='25' cy='17' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='7' cy='20' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='18' cy='24' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='27' cy='26' r='2' fill='%23e6e3d6'/%3E%3Ccircle cx='15' cy='15' r='6.5' fill='none' stroke='%232f7d6b' stroke-width='1.3'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Cast — points laid down so no two fall too close" />
+  <meta property="og:description" content="Blue noise by Bridson's dart-throw, set against white noise and a jittered grid. A true minimum gap and no visible structure — measured, not asserted." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Stipple</a> · cast · <a href="../ring/">ring</a> · <a href="../tone/">tone</a> · 2026-12-15</p>
+      <p class="pron"><b>stipple</b> · <i>verb</i> · to build a tone out of single dots, close for dark and open for light, with no line and no grain to catch the eye — the engraver's and the etcher's way of laying ink; and, now, the renderer's way of laying samples</p>
+      <h1>Cast</h1>
+      <p class="lede">Scatter the points so that no two fall too close, and none leaves too wide a gap.</p>
+      <p class="sub">A cloud of points is easy to ask for and hard to get right. Draw them <b>independently and uniformly</b> — <b>white noise</b> — and the draws <em>clump</em>: some pairs land almost touching, and between the clumps sit bald patches. Put one in each cell of a <b>lattice</b> and the gap is safe but the rows and columns show through. <b>Blue noise</b> is the third way: an even, structureless scatter that keeps a true <b>minimum gap</b>. It is got by <b>Bridson's dart-throw</b> — throw candidates near the points you have, keep only those that land clear of every neighbour. The <a href="../ring/">ring</a> page shows what that evenness <em>is</em>; the <a href="../tone/">tone</a> page spends it.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The cloud</p>
+      <h2 id="bench-h">Three scatters, one spacing</h2>
+      <p>Pick the <b>method</b> and watch the same target spacing <span class="mono">r</span> met three different ways. The <b>ink dots</b> are the points; the faint <b>teal disks</b> are the forbidden circle of radius <span class="mono">r/2</span> each one claims — where two disks never overlap, no two points sit closer than <span class="mono">r</span>. Raise <span class="mono">r</span> and the cloud thins; drop it and it packs. The <b>min gap</b> reading is the real nearest-pair distance, measured and read as a fraction of <span class="mono">r</span>: close to 1 for blue noise, near zero for white.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-even" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Even — nearest pair 0.98×r, none too close</span>
+              <small id="verdict-sub">— pts</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A square field scattered with ink dots, each ringed by a faint teal forbidden disk, laid down so that no two dots fall closer than the spacing r."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>cloud cast — points down</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><b>1</b>/<b>2</b>/<b>3</b> switch method; <kbd>+</kbd> <kbd>−</kbd> change the spacing <kbd>r</kbd>; <kbd>D</kbd> disks; <kbd>R</kbd> reseed; <kbd>Space</kbd> casts it again from empty.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-dot"></i> a point</span>
+              <span><i class="l-disk"></i> forbidden disk (r/2)</span>
+              <span><i class="l-cand"></i> the dart landing</span>
+              <span><i class="l-grid"></i> the lattice</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="radius">Spacing <span class="mono">r</span> <span class="val"><span id="radius-v">0.072</span></span></label>
+                <div class="seg" id="method-seg" role="group" aria-label="Scatter method">
+                  <button type="button" data-m="blue" aria-pressed="true">Blue noise</button>
+                  <button type="button" data-m="grid" aria-pressed="false">Jittered grid</button>
+                  <button type="button" data-m="white" aria-pressed="false">White noise</button>
+                </div>
+                <input type="range" id="radius" min="0.045" max="0.13" step="0.001" value="0.072" />
+                <p class="ctl-note">The target minimum distance between points, as a fraction of the field. Blue noise's count falls out of <b>r</b> (smaller <b>r</b>, more points); the grid and white-noise clouds are matched to that same count so the comparison is fair.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">method</span><span class="v" id="r-method">Blue noise</span></div>
+              <div class="row"><span class="k">points</span><span class="v" id="r-count">—</span></div>
+              <div class="row"><span class="k">min gap</span><span class="v ok" id="r-gap">—</span></div>
+              <div class="row"><span class="k">cover within r</span><span class="v" id="r-fill">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Cast again</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+              <button class="btn" id="disks-btn" type="button" aria-pressed="true">Hide disks</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">How the dart-throw keeps its word</p>
+      <h2 id="law-h">An active list, a background grid, thirty darts</h2>
+      <ul class="law-list">
+        <li>Start with one point anywhere, and put it on an <b>active list</b>. The active list is the frontier — the points that might still have room beside them.</li>
+        <li>Take a random point off the active list and throw <b>k = 30</b> candidate darts into the <b>annulus</b> between <span class="mono">r</span> and <span class="mono">2r</span> around it — near enough to pack, far enough to clear. Accept the <em>first</em> dart that lands at least <span class="mono">r</span> from <em>every</em> point already down; add it to the cloud and the active list. If all thirty fail, this point has no more room: <b>retire</b> it from the active list.</li>
+        <li>The test "at least <span class="mono">r</span> from every point" would be <span class="mono">O(n)</span> each time — fatal. So keep a <b>background grid</b> of cells of side <span class="mono">r/√2</span>. A cell that small holds <em>at most one</em> point, and anything closer than <span class="mono">r</span> to a dart must lie in the <b>5×5</b> block of cells around it. The check becomes a constant twenty-five lookups, and the whole cloud comes out in <b>O(n)</b>.</li>
+        <li>Stop when the active list empties — every point has been tried and retired. What remains is <b>maximal</b>: no further point could be added without breaking the gap, yet every point honours it. That is the guarantee the <span class="mono">min gap</span> reading checks, by brute measurement, after the fact.</li>
+        <li>The dial is the one radius <span class="mono">r</span>. It fixes the gap, and the gap fixes roughly how many points fit — about <span class="mono">0.75 / r²</span> of them. There is no separate count to set and no lattice to inherit: the evenness is a <em>consequence</em> of the rule, not a pattern pressed onto the field.</li>
+      </ul>
+      <p class="pull">White noise has no memory — each point forgets the last. Blue noise is nothing but memory: every point is placed against all the others, and that is the whole difference between a blotch and a tone.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One cloud, met three ways</h2>
+      <div class="siblings">
+        <a href="../cast/" aria-current="page"><span class="w">Cast</span><span class="d">the cloud itself — points thrown down by Bridson's dart-throw so no two fall too close, set against white noise and a jittered grid</span></a>
+        <a href="../ring/"><span class="w">Ring</span><span class="d">the forbidden distance made visible — the pair-correlation g(r), blue noise's hard zero and bump against white noise's flat line and the lattice's spikes</span></a>
+        <a href="../tone/"><span class="w">Tone</span><span class="d">the evenness spent — a tone matched by the density of dots, smooth under blue noise where white noise clumps and voids</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Stipple · blue-noise sampling · 2026-12-15 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
