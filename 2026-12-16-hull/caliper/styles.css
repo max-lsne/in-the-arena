@@ -69,7 +69,9 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* tell the UA both schemes are supported, so the scrollbar, native focus ring and the range track outside our
+   custom paint follow the page into dark mode instead of staying stubbornly light */
+html { -webkit-text-size-adjust: 100%; color-scheme: light dark; }
 
 body {
   margin: 0;
