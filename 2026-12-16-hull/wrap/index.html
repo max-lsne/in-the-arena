@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wrap — the convex hull built, the smallest convex shell around a scatter of points, found by the one turn it never takes. Two honest ways to find it, set side by side: gift-wrapping, which pins the lowest point and swings a ray round to the next, each edge the one that leaves every other point to its right, O(n·h) in the n points and the h on the hull; and the sorted scan (Andrew's monotone chain, a Graham scan by x), which sorts the points once and walks the lower then the upper chain, popping any vertex that would make a right turn, O(n log n). Both rest on a single primitive — the sign of the cross product, the orientation test that says whether three points turn left, turn right, or lie straight. Set the point count, step or run the wrap, and read the hull size, the turn tests spent, and which method spends fewer.</title>
+  <meta name="description" content="Building the convex hull of a point set two ways — gift-wrapping (Jarvis march, O(n·h)) and the sorted monotone-chain scan (O(n log n)) — both resting on the orientation test, the sign of the cross product. The hull is built by the honest algorithm; the turn tests are counted, not asserted. Set n, step the wrap, watch the turn at each vertex." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M8 22 L6 12 L15 5 L26 9 L27 20 L17 27 Z' fill='none' stroke='%232f7d6b' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='22' r='1.7' fill='%23e6e3d6'/%3E%3Ccircle cx='6' cy='12' r='1.7' fill='%23e6e3d6'/%3E%3Ccircle cx='15' cy='5' r='1.7' fill='%23e6e3d6'/%3E%3Ccircle cx='26' cy='9' r='1.7' fill='%23e6e3d6'/%3E%3Ccircle cx='27' cy='20' r='1.7' fill='%23e6e3d6'/%3E%3Ccircle cx='17' cy='27' r='1.7' fill='%23e6e3d6'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Wrap — the smallest convex shell, found by the turn it never takes" />
+  <meta property="og:description" content="Gift-wrapping against the sorted scan, both resting on one primitive: the sign of a turn. The hull built by the honest algorithm, its turn tests counted." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Hull</a> · wrap · <a href="../peel/">peel</a> · <a href="../caliper/">caliper</a> · 2026-12-16</p>
+      <p class="pron"><b>hull</b> · <i>noun &amp; verb</i> · the outer casing — the shell of a vessel, the husk a grain is threshed from; <i>to hull</i>, to strip that covering and leave the kernel. Here: the outer covering of a point set, the smallest convex shape that holds every point</p>
+      <h1>Wrap</h1>
+      <p class="lede">The smallest convex shell around a scatter — found by the one turn it never takes.</p>
+      <p class="sub">Drop a handful of pins and snap a rubber band around them: it clings to the outermost few and leaves the rest inside. That band is the <b>convex hull</b> — the smallest <b>convex</b> boundary (one that never bends back on itself) containing every point. Finding it comes down to a single question asked over and over: given three points in order, do they turn <b>left</b>, turn <b>right</b>, or go <b>straight</b>? That is the <b>orientation test</b>, the <em>sign of a cross product</em> — a handful of multiplies, no square roots, no trigonometry. A convex boundary, walked counter-clockwise, turns left at every vertex and never right; a right turn is the tell that a vertex does not belong. Two classic methods ask that question in two different orders — and spend it very differently.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The shell</p>
+      <h2 id="bench-h">Two ways round, one question</h2>
+      <p>Pick the <b>method</b> and watch the hull close. <b>Gift-wrapping</b> pins the lowest point and swings a ray until it hits the next hull vertex — the one that leaves <em>every</em> other point to its right — then repeats from there, one edge per turn around the ring. <b>The sorted scan</b> sorts the points by x once, then walks them building a lower chain and an upper chain, <b>popping</b> any vertex the moment the last three make a <em>right</em> turn. The faint <b>terracotta</b> mark is the point under the hand; the two faint arms show the <b>turn being tested</b>, green for a left that keeps the vertex, oxblood for a right that rejects it. The teal ring is the hull so far.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-hull" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Hull closed — 7 vertices</span>
+              <small id="verdict-sub">— pts</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A square field scattered with ink points; a teal ring is drawn through the outermost ones — the convex hull — with the turn at the working vertex marked left or right."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>wrap in progress — turn tests spent</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><b>1</b>/<b>2</b> switch method; <kbd>→</kbd> step one turn; <kbd>Space</kbd> run the wrap; <kbd>+</kbd> <kbd>−</kbd> change <kbd>n</kbd>; <kbd>R</kbd> reseed the scatter.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-pt"></i> a point</span>
+              <span><i class="l-vert"></i> hull vertex</span>
+              <span><i class="l-hull"></i> hull edge</span>
+              <span><i class="l-cand"></i> point under test</span>
+              <span><i class="l-left"></i> left turn (keep)</span>
+              <span><i class="l-right"></i> right turn (reject)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="count">Points <span class="mono">n</span> <span class="val"><span id="count-v">60</span></span></label>
+                <div class="seg" id="method-seg" role="group" aria-label="Hull method">
+                  <button type="button" data-m="jarvis" aria-pressed="true">Gift-wrapping</button>
+                  <button type="button" data-m="scan" aria-pressed="false">Sorted scan</button>
+                </div>
+                <input type="range" id="count" min="8" max="240" step="1" value="60" />
+                <p class="ctl-note">How many points to scatter. <b>Gift-wrapping</b> costs <span class="mono">O(n·h)</span> — one pass of the whole set per hull vertex, cheap when the hull is small, dear when most points sit on it; <b>the sorted scan</b> costs <span class="mono">O(n log n)</span> whatever the hull — the sort dominates. Watch which spends fewer <b>turn tests</b> as <span class="mono">n</span> climbs.</p>
+              </div>
+              <div class="ctl">
+                <label for="shape">Scatter <span class="val"><span id="shape-v">disk</span></span></label>
+                <div class="seg" id="shape-seg" role="group" aria-label="Scatter shape">
+                  <button type="button" data-s="disk" aria-pressed="true">Disk</button>
+                  <button type="button" data-s="ring" aria-pressed="false">Ring</button>
+                  <button type="button" data-s="square" aria-pressed="false">Square</button>
+                </div>
+                <p class="ctl-note">The shape the points are drawn from. A <b>disk</b> leaves a handful on the hull; a <b>ring</b> puts nearly all of them on it — the worst case for gift-wrapping, where <span class="mono">h ≈ n</span> and its cost climbs to <span class="mono">O(n²)</span>.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">method</span><span class="v" id="r-method">Gift-wrapping</span></div>
+              <div class="row"><span class="k">points <span class="mono">n</span></span><span class="v" id="r-n">—</span></div>
+              <div class="row"><span class="k">hull vertices <span class="mono">h</span></span><span class="v ok" id="r-h">—</span></div>
+              <div class="row"><span class="k">turn tests</span><span class="v" id="r-tests">—</span></div>
+              <div class="row"><span class="k">vs. the other</span><span class="v" id="r-vs">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Run the wrap</button>
+              <button class="btn" id="step-btn" type="button">Step</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">The one primitive, and the two orders it is asked in</p>
+      <h2 id="law-h">The sign of a turn</h2>
+      <ul class="law-list">
+        <li>Take three points <span class="mono">a → b → c</span>. The <b>cross product</b> <span class="mono">(b−a) × (c−a)</span> is one number: positive if the path turns <b>left</b> (counter-clockwise), negative if it turns <b>right</b> (clockwise), zero if the three are <b>collinear</b>. That sign is the whole engine — <em>no distances, no angles, no square roots</em>, so it is exact in integer or careful float arithmetic. Every hull algorithm here is just this test, asked in a particular order.</li>
+        <li><b>Gift-wrapping</b> (the Jarvis march, 1973). Start at the lowest point — certainly on the hull. For the next vertex, scan <em>all</em> the points and keep the one that is most clockwise: the <span class="mono">c</span> for which <em>every</em> other point lies to the right of the ray <span class="mono">b→c</span>. Step to it and repeat until you return to the start. One full pass of the set per hull vertex: <span class="mono">O(n·h)</span>. It is output-sensitive — if only a few points are on the hull it is wonderfully cheap, and it needs no sort.</li>
+        <li><b>The sorted scan</b> (Andrew's monotone chain, a Graham scan keyed on x, 1979). Sort the points by x (then y). Walk left to right building the <b>lower hull</b>: push each point, and while the last three make a <em>non-left</em> turn, <b>pop</b> the middle one. Walk right to left for the <b>upper hull</b> the same way. Join them. The sort is <span class="mono">O(n log n)</span> and the two walks are linear, so the sort dominates — the cost is <span class="mono">O(n log n)</span> no matter how many points land on the hull.</li>
+        <li>The crossover is the hull size <span class="mono">h</span>. When <span class="mono">h</span> is small — points from a filled disk, where only <span class="mono">~n^{1/3}</span> reach the boundary — gift-wrapping's <span class="mono">n·h</span> beats the scan's <span class="mono">n log n</span>. When <span class="mono">h ≈ n</span> — points on a ring — gift-wrapping degrades to <span class="mono">O(n²)</span> and the scan wins outright. The <b>turn tests</b> reading counts the orientation calls each method actually makes, so the trade is measured here, not recited.</li>
+        <li>Both are honest about <b>degeneracy</b>. Collinear points — three in a straight line on the boundary — give a zero from the test; whether the middle one is kept is a choice (here the scan drops them, so the hull carries only true corners). Ties in x, duplicate points, a single point, two points: each is a case the code names rather than crashes on.</li>
+      </ul>
+      <p class="pull">A convex boundary is the shape that, walked all the way round, only ever turns one way. Finding it is nothing but refusing every turn that goes the other.</p>
+    </section>
+
+    <section aria-labelledby="use-h">
+      <p class="section-tag">Why the shell is worth the trouble</p>
+      <h2 id="use-h">What the hull is good for</h2>
+      <p>The convex hull is the first thing a great many spatial questions reduce to. The two points <em>farthest apart</em> in a set — the <b>diameter</b> — are both hull vertices, so you need only the hull, not all <span class="mono">n²</span> pairs. The <em>smallest enclosing box</em>, the <em>width</em>, whether two shapes <em>collide</em>, the <em>outline</em> of a cluster for a map or a selection lasso: all read off the hull. It is the convex <em>skin</em> of the data — strip it and what is left is the structure the <a href="../peel/">peel</a> page digs into; measure it and you get the span the <a href="../caliper/">caliper</a> page reads. Build it well once and three harder problems turn cheap.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One shell, three readings</h2>
+      <div class="siblings">
+        <a href="../wrap/" aria-current="page"><span class="w">Wrap</span><span class="d">the shell built — gift-wrapping against the sorted scan, both resting on the sign of a turn, their cost in turn tests counted as n climbs</span></a>
+        <a href="../peel/"><span class="w">Peel</span><span class="d">the shell stripped again and again — convex layers, the onion peeled to a robust centre no outlier can shift</span></a>
+        <a href="../caliper/"><span class="w">Caliper</span><span class="d">the shell measured — rotating calipers reading the diameter, the width and the smallest box in one walk round the ring</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Hull · the convex hull, built · 2026-12-16 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
