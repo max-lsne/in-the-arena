@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peel — convex layers, the onion peeling of a point set: take the convex hull, lift those points off, take the hull of what is left, and repeat until nothing is inside. The layers that fall out are the point set's rings, outer to inner, and the number of them a point sits under is its convex-layer depth — a measure of how deep in the cloud it lies that needs no mean, no distance and no axes, only the orientation test run again and again. The peeled core is a robust centre: a contaminating clump of strays lands on the outer layers and is peeled away before the core is reached, while the ordinary mean is dragged straight toward the clump — and pushed farther out, the mean follows without bound while the core stays put. Set the point count and the scatter, peel one ring at a time or all at once, add a clump of strays and watch the mean lurch and the deep centre hold.</title>
+  <meta name="description" content="Convex layers (onion peeling): repeatedly strip the convex hull and recurse on the interior, giving each point a depth — how many rings enclose it. The trimmed peeled core is an affine-invariant, outlier-resistant centre with a positive breakdown point. Add a contaminating clump of strays and watch the mean lurch toward it while the deep centre barely moves — and stays bounded as the clump recedes. Every layer is a real hull; the depths and the two shifts are measured." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M6 20 L4 11 L14 4 L27 8 L28 21 L16 28 Z' fill='none' stroke='%232f7d6b' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M11 18 L10 13 L16 9 L23 12 L23 19 L16 23 Z' fill='none' stroke='%23bd8a1c' stroke-width='1.3' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23b0623a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Peel — the onion of convex layers, and the robust centre at its core" />
+  <meta property="og:description" content="Strip the hull, recurse on the inside, count the rings. The deepest layer is a centre no single stray can shift — while the mean lurches straight toward it." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Hull</a> · <a href="../wrap/">wrap</a> · peel · <a href="../caliper/">caliper</a> · 2026-12-16</p>
+      <p class="pron"><b>hull</b> · <i>verb</i> · to strip the outer covering — to hull a grain is to thresh off its husk and leave the kernel. Peel the hull off a scatter, again and again, and the kernel left at the centre is its most sheltered point</p>
+      <h1>Peel</h1>
+      <p class="lede">Strip the shell, and the shell beneath it, down to the kernel the strays can't shift.</p>
+      <p class="sub">Take the convex hull and lift those points clean off the table. What remains is a smaller scatter with its own hull — lift that off too, and the next, until fewer than three points are left. The rings that fall away are the set's <b>convex layers</b>, outer to inner, and the count of rings enclosing a point is its <b>depth</b>: a measure of how far inside the cloud it lies, built from nothing but the <a href="../wrap/">orientation test</a> run over and over — no mean, no chosen distance, no axes to pick. Strip enough outer layers and the <b>peeled core</b> left behind is a <b>centre</b> of a rare kind: drop a contaminating <em>clump</em> of strays into the set and they simply join the outer rings and are peeled away before the core — leaving the deep centre where it was, while the ordinary <b>mean</b> is dragged straight toward them. A location you can trust even when the data can't be.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The rings</p>
+      <h2 id="bench-h">Peel to the core</h2>
+      <p>Each closed ring is one <b>convex layer</b>, tinted by <b>depth</b> — warm amber on the outside, cooling to teal as you go in, the <b>terracotta</b> core at the centre the deepest layers of all. <b>Peel</b> reveals them one at a time from the outside; the <b>mean</b> (a hollow cross) and the <b>deep centre</b> (a filled ring, the centroid of the <em>peeled core</em> — the innermost third left once the outer layers are stripped) are both marked. <b>Add strays</b>: a clump lands in the corner, joins the outer rings, and tugs the <em>mean</em> toward it, while the <em>deep centre</em> scarcely stirs — the reading tells you how far each one moved, and because the clump is a minority it is peeled off, so pushing it farther would drag the mean more and the core not at all.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-hull" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Peeled to the core — 6 layers</span>
+              <small id="verdict-sub">— pts</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A scatter of points wrapped in nested convex rings, tinted from warm amber on the outside to teal within, with the mean and the deep centre both marked near the middle."></canvas>
+            </div>
+            <div class="swatch-row" aria-hidden="true">
+              <span class="swatch-lab">outer</span>
+              <span class="swatch" id="depth-swatch"></span>
+              <span class="swatch-lab">core</span>
+            </div>
+            <p class="hint"><b>→</b> peel one ring; <kbd>Space</kbd> peel to the core; <kbd>S</kbd> strays on/off; <kbd>+</kbd> <kbd>−</kbd> change <kbd>n</kbd>; <kbd>R</kbd> reseed.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-layer"></i> a convex layer</span>
+              <span><i class="l-core"></i> the deep centre</span>
+              <span><i class="l-cand"></i> the stray clump</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="count">Points <span class="mono">n</span> <span class="val"><span id="count-v">80</span></span></label>
+                <input type="range" id="count" min="10" max="300" step="1" value="80" />
+                <p class="ctl-note">How many points to scatter. The number of layers grows slowly — roughly as <span class="mono">n^{2/3}</span> for points from a disk — so a few hundred points peel to only a dozen or so rings. Each ring is a full convex hull of what is left.</p>
+              </div>
+              <div class="ctl">
+                <label for="shape">Scatter <span class="val"><span id="shape-v">blob</span></span></label>
+                <div class="seg" id="shape-seg" role="group" aria-label="Scatter shape">
+                  <button type="button" data-s="blob" aria-pressed="true">Blob</button>
+                  <button type="button" data-s="disk" aria-pressed="false">Disk</button>
+                  <button type="button" data-s="two" aria-pressed="false">Two clumps</button>
+                </div>
+                <p class="ctl-note">A <b>blob</b> is a round gaussian cluster; <b>disk</b> fills evenly; <b>two clumps</b> splits the cloud — where the mean falls in the empty gap between them, but the deep layer sits inside one clump, on real data.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">points <span class="mono">n</span></span><span class="v" id="r-n">—</span></div>
+              <div class="row"><span class="k">layers (max depth)</span><span class="v ok" id="r-layers">—</span></div>
+              <div class="row"><span class="k">on the outer ring</span><span class="v" id="r-outer">—</span></div>
+              <div class="row"><span class="k">in the core layer</span><span class="v" id="r-core">—</span></div>
+              <div class="row"><span class="k">strays moved the mean</span><span class="v" id="r-mean">—</span></div>
+              <div class="row"><span class="k">… the deep centre</span><span class="v ok" id="r-deep">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Peel to the core</button>
+              <button class="btn" id="step-btn" type="button">Peel one</button>
+              <button class="btn" id="stray-btn" type="button" aria-pressed="false">Stray point</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">How the onion is built, and why its core is worth trusting</p>
+      <h2 id="law-h">Depth without a distance</h2>
+      <ul class="law-list">
+        <li>The construction is a loop around one call. Compute the <b>convex hull</b> of the points; label every point on it with the current <b>depth</b>, starting at zero; remove them; repeat on what is left, raising the depth each round, until fewer than three points remain — the last handful is the innermost layer. A set of <span class="mono">n</span> points peels in <span class="mono">O(n log n)</span> all told with care, and plainly in <span class="mono">O(n²)</span> the naïve way shown here, which is ample for a few hundred points.</li>
+        <li><b>Depth</b> is ordinal, not metric. It says a point is more interior than another without ever measuring a length or fixing an origin — it is built only from left-and-right turns, so it survives any <em>affine</em> warp of the plane (stretch, shear, rotate) unchanged. Stretch the cloud into a cigar and the layers stretch with it; the depth ordering of the points does not move.</li>
+        <li>The peeled core is a <b>robust location</b>. A clump of outliers that stays a <em>minority</em> can only ever land on the <em>outer</em> layers — it is peeled away before the trimmed core is reached, so the deep centroid is <b>bounded</b>: drag the clump off to infinity and the core cannot follow it. The sample <b>mean</b>, by contrast, is a weighted vote in which a far point shouts: its <em>breakdown point is zero</em> — any fraction of far-enough values drags it arbitrarily far, as the <b>strays moved</b> readings show, and farther still the gap only widens. (A lone point is the exception that proves the rule: one stray in a hundred barely moves the mean <em>or</em> the core — the asymmetry is a story about a contaminating fraction, which is why the strays come as a clump.)</li>
+        <li>It is a cousin of the <b>median</b>. On a line, peeling the extremes off a sorted list, two at a time, leaves the median in the middle — convex-layer peeling is that idea lifted into the plane, one of a family of <em>data-depth</em> notions (half-space depth, simplicial depth) that each try to say what "the middle" means for a cloud with no natural order. The deepest layer is a multivariate median by one honest reckoning.</li>
+        <li>It has a grain of salt. Peeling is <b>not</b> perfectly stable under small jitter — nudging a point can change whether it sits on a ring and so renumber the depths near a layer boundary — and the <b>two-clumps</b> scatter shows its sharpest edge: the mean can fall in the empty gap between two groups, a place with no data at all, while the deep layer at least lands inside real points. No single number is the centre of a two-humped cloud; peeling is honest that the answer is a <em>region</em>, the innermost layer, not a point.</li>
+      </ul>
+      <p class="pull">The mean asks every point, and lets the loudest win. Peeling throws the loud ones away first, on purpose, and listens to what is left in the quiet at the centre.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One shell, three readings</h2>
+      <div class="siblings">
+        <a href="../wrap/"><span class="w">Wrap</span><span class="d">the shell built — gift-wrapping against the sorted scan, both resting on the sign of a turn, their cost in turn tests counted as n climbs</span></a>
+        <a href="../peel/" aria-current="page"><span class="w">Peel</span><span class="d">the shell stripped again and again — convex layers, the onion peeled to a robust centre no outlier can shift</span></a>
+        <a href="../caliper/"><span class="w">Caliper</span><span class="d">the shell measured — rotating calipers reading the diameter, the width and the smallest box in one walk round the ring</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Hull · the convex layers, peeled · 2026-12-16 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
