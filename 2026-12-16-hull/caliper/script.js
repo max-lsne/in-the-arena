@@ -40,7 +40,7 @@
   }
   readColors();
   const mqD = matchMedia('(prefers-color-scheme: dark)');
-  mqD.addEventListener && mqD.addEventListener('change', readColors);
+  mqD.addEventListener && mqD.addEventListener('change', () => { readColors(); needDraw = true; });
 
   function mulberry32(a) {
     return function () {

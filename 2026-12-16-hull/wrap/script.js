@@ -54,7 +54,7 @@
   }
   readColors();
   const mqD = matchMedia('(prefers-color-scheme: dark)');
-  mqD.addEventListener && mqD.addEventListener('change', readColors);
+  mqD.addEventListener && mqD.addEventListener('change', () => { readColors(); needDraw = true; });
 
   // ---- seeded PRNG, so a scatter is reproducible and "reseed" is a real, named act ----
   function mulberry32(a) {
