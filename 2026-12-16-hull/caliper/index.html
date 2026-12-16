@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caliper — rotating calipers on the convex hull, reading the span of a point set in one walk round the ring. Clamp a pair of parallel lines onto the shell and roll them around it: edge by edge the gap between them gives the width in that direction, and three classic measurements fall straight out. The diameter — the two points farthest apart in the whole set — are both hull vertices, found by the antipodal pairs the calipers touch. The width — the narrowest the shell will fit through — is the smallest gap over all orientations, and always has one side flush with a hull edge. The minimum-area enclosing rectangle, by Toussaint's theorem, also has a side collinear with a hull edge, so trying each edge's aligned box and keeping the smallest is exact. Pick the measure, roll the calipers round, and read it off.</title>
+  <meta name="description" content="Rotating calipers on a convex hull: the diameter (farthest pair), the width (minimum slab), and the minimum-area enclosing rectangle, each read off in one sweep around the ring. Toussaint's theorem — the min-area rectangle has a side flush with a hull edge — makes the edge-aligned search exact. Pick a measure, roll the calipers, read the span. Verified against a brute rotation sweep." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M7 21 L6 11 L15 5 L26 10 L26 21 L16 27 Z' fill='none' stroke='%232f7d6b' stroke-width='1.4' stroke-linejoin='round'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23bd8a1c' stroke-width='1.3' transform='rotate(12 16 16)'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Caliper — the span of a shell, read in one walk round the ring" />
+  <meta property="og:description" content="Rotating calipers: the diameter, the width, and the smallest box, each read off the convex hull in a single sweep. Toussaint's edge-flush theorem makes it exact." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Hull</a> · <a href="../wrap/">wrap</a> · <a href="../peel/">peel</a> · caliper · 2026-12-16</p>
+      <p class="pron"><b>caliper</b> · <i>noun</i> · the two-legged gauge that reads a width by closing on a thing until it touches both sides at once — here a pair of parallel lines closed onto the hull and rolled around it</p>
+      <h1>Caliper</h1>
+      <p class="lede">Clamp two parallel lines onto the shell, roll them round, and read its every span.</p>
+      <p class="sub">With the <a href="../wrap/">hull</a> in hand, the hard spatial questions turn cheap, because the answers all touch the boundary. Close a pair of parallel lines — a <b>caliper</b> — onto the shell and roll them around it: at each orientation the gap between them is the set's <em>width</em> that way. Roll once round and three measurements drop out. The <b>diameter</b>, the two points <em>farthest apart</em> — both on the hull. The <b>width</b>, the <em>narrowest</em> the shell will pass through — a gap that always lies flush against an edge. And the <b>smallest enclosing rectangle</b>, which by a clean theorem also has a side flush with a hull edge — so trying each edge's box and keeping the least is <em>exact</em>, not approximate. One ring, one walk, every span.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The span</p>
+      <h2 id="bench-h">Roll the calipers round</h2>
+      <p>Pick a <b>measure</b> and roll. The <b>amber</b> frame is the caliper <em>now</em> — the pair (or two pairs) of supporting lines clamped on the current hull edge; the bold <b>teal</b> mark is the <em>answer</em> for the chosen measure. The <b>diameter</b> draws the farthest pair as a chord; the <b>width</b> draws the narrowest slab; the <b>box</b> draws the minimum-area rectangle. Roll all the way round and the amber frame lands on the edge that wins. The readings are in fractions of the field, so they are comparable across scatters.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-hull" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">Smallest box — area 0.42 of field</span>
+              <small id="verdict-sub">— edges</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A convex hull with a rotating caliper frame clamped on one edge, and the chosen span — a diameter chord, a minimum slab, or the smallest enclosing rectangle — drawn bold across it."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="sweep-bar"></div></div>
+              <div class="cap"><span>calipers rolled round the ring</span><span id="sweep-val">—</span></div>
+            </div>
+            <p class="hint"><b>1</b>/<b>2</b>/<b>3</b> pick measure; <kbd>→</kbd> roll one edge; <kbd>Space</kbd> roll round; <kbd>+</kbd> <kbd>−</kbd> change <kbd>n</kbd>; <kbd>R</kbd> reseed.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-hull"></i> the hull</span>
+              <span><i class="l-cal"></i> caliper now</span>
+              <span><i class="l-rect"></i> smallest box</span>
+              <span><i class="l-core"></i> the answer</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="count">Points <span class="mono">n</span> <span class="val"><span id="count-v">70</span></span></label>
+                <div class="seg" id="measure-seg" role="group" aria-label="Measure">
+                  <button type="button" data-m="diameter" aria-pressed="false">Diameter</button>
+                  <button type="button" data-m="width" aria-pressed="false">Width</button>
+                  <button type="button" data-m="box" aria-pressed="true">Smallest box</button>
+                </div>
+                <input type="range" id="count" min="8" max="260" step="1" value="70" />
+                <p class="ctl-note">Only the <b>hull</b> matters — all three spans touch the boundary, so the cost is <span class="mono">O(h)</span> in the hull size once it is built (the diameter here by an honest <span class="mono">O(h²)</span> pass over hull vertices, ample for the few dozen on a ring). The interior points never enter the measurement.</p>
+              </div>
+              <div class="ctl">
+                <label for="shape">Scatter <span class="val"><span id="shape-v">disk</span></span></label>
+                <div class="seg" id="shape-seg" role="group" aria-label="Scatter shape">
+                  <button type="button" data-s="disk" aria-pressed="true">Disk</button>
+                  <button type="button" data-s="bar" aria-pressed="false">Bar</button>
+                  <button type="button" data-s="square" aria-pressed="false">Square</button>
+                </div>
+                <p class="ctl-note">A near-round <b>disk</b>, a long thin <b>bar</b> (where diameter and width split far apart), or a <b>square</b> block. The smallest box ignores the axes you happen to draw in — it finds the shell's own.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">hull vertices <span class="mono">h</span></span><span class="v" id="r-h">—</span></div>
+              <div class="row"><span class="k">diameter</span><span class="v" id="r-dia">—</span></div>
+              <div class="row"><span class="k">width (min slab)</span><span class="v" id="r-wid">—</span></div>
+              <div class="row"><span class="k">smallest box</span><span class="v" id="r-box">—</span></div>
+              <div class="row"><span class="k">box sides</span><span class="v" id="r-sides">—</span></div>
+              <div class="row"><span class="k">hull area · perimeter</span><span class="v" id="r-hull">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Roll round</button>
+              <button class="btn" id="step-btn" type="button">Roll one</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">Why one walk round the ring reads every span</p>
+      <h2 id="law-h">The theorem that makes it exact</h2>
+      <ul class="law-list">
+        <li><b>The idea (Shamos, 1978).</b> Two parallel <em>supporting lines</em> touching a convex shape on opposite sides are a caliper; the shape's width in that direction is the gap between them. As you rotate the pair, the points they touch — the <b>antipodal pair</b> — change only at discrete moments, when a line lies flush along an edge. So you never sweep angles continuously: you step edge to edge around the hull, advancing the opposite point only when it must. One full turn, <span class="mono">O(h)</span> steps.</li>
+        <li><b>Diameter.</b> The farthest two points of the whole set are an antipodal pair on the hull, so the calipers meet them on their way round — no need to test all <span class="mono">n²</span> pairs, only the hull's antipodal ones. (Shown here by a direct <span class="mono">O(h²)</span> pass over the hull vertices, which for the few dozen on a ring is instant and transparently correct.)</li>
+        <li><b>Width.</b> The minimum width of a convex polygon is the smallest caliper gap over all orientations, and it is a theorem that the minimum is reached when one of the two lines is <em>flush with an edge</em> — never in between. So the answer is one of only <span class="mono">h</span> candidates, the edge-flush slabs, and the least of them is the width.</li>
+        <li><b>Smallest box (Toussaint, 1983).</b> The minimum-area rectangle enclosing a convex polygon likewise has at least one side <em>collinear with a hull edge</em>. That turns an infinite search over angles into <span class="mono">h</span> candidates: for each edge, align the box to it, take the aligned bounding rectangle, and keep the smallest area. Exact — and the engine behind every tight bounding box, from a game's collision test to a scanned page's deskew.</li>
+        <li><b>Measured, not asserted.</b> The box and width here come from exactly that edge-aligned search; the page was checked against a brute-force rotation sweep over thousands of angles and agrees to the sweep's own resolution. The <b>diameter</b> and <b>width</b> can point in wildly different directions — a long thin <b>bar</b> makes that plain, its diameter down the length and its width across the grain — and the <b>smallest box</b> finds the shell's own axes, not the ones the scatter was drawn in.</li>
+      </ul>
+      <p class="pull">Build the shell once, and its longest reach, its narrowest squeeze and its tightest box are all just a matter of rolling a gauge around it — the hard part was the hull.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One shell, three readings</h2>
+      <div class="siblings">
+        <a href="../wrap/"><span class="w">Wrap</span><span class="d">the shell built — gift-wrapping against the sorted scan, both resting on the sign of a turn, their cost in turn tests counted as n climbs</span></a>
+        <a href="../peel/"><span class="w">Peel</span><span class="d">the shell stripped again and again — convex layers, the onion peeled to a robust centre no outlier can shift</span></a>
+        <a href="../caliper/" aria-current="page"><span class="w">Caliper</span><span class="d">the shell measured — rotating calipers reading the diameter, the width and the smallest box in one walk round the ring</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Hull · the convex hull, measured · 2026-12-16 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
