@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relax — Lloyd's algorithm on a scatter of sites: walk every site to the centroid of its own Voronoi ward, rebuild the wards, and repeat. A ragged random cloud, clumped and uneven, settles step by step into a centroidal Voronoi tessellation — cells of near-equal area and near-hexagonal shape, the even blue-noise spacing reached by relaxation instead of rejection. Each iteration is a gradient-descent step on the quantisation energy, so the mean move per step falls monotonically toward a fixed point where every site already sits at its own ward's centre. Set the count and the starting scatter, step or run the relaxation, and watch the drift fall on the plot and the area spread collapse as the cloud evens out.</title>
+  <meta name="description" content="Lloyd's algorithm: move each site to its Voronoi ward's centroid, rebuild, repeat — a random scatter relaxing into an even, centroidal, near-hexagonal tiling. The mean drift per step is plotted as it falls monotonically to a fixed point; the area spread collapses. Every centroid is the real centre of a real clipped ward." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M6 10 L13 8 L11 15 Z M20 6 L27 11 L19 13 Z M7 21 L14 19 L12 27 Z M22 19 L28 23 L21 26 Z' fill='none' stroke='%23637883' stroke-width='1'/%3E%3Ccircle cx='10' cy='11' r='1.5' fill='%23e6e3d6'/%3E%3Ccircle cx='22' cy='10' r='1.5' fill='%23e6e3d6'/%3E%3Ccircle cx='11' cy='22' r='1.5' fill='%23e6e3d6'/%3E%3Ccircle cx='23' cy='22' r='1.5' fill='%23e6e3d6'/%3E%3Cpath d='M16 16 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0' fill='none' stroke='%23bd8a1c' stroke-width='1.2'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Relax — a random cloud walked to even spacing, one centroid at a time" />
+  <meta property="og:description" content="Lloyd's algorithm: move each site to its ward's centroid and repeat, until the scatter settles into a centroidal, near-hexagonal tiling. The drift is plotted as it falls." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Ward</a> · <a href="../cells/">cells</a> · relax · <a href="../circles/">circles</a> · 2026-12-18</p>
+      <p class="pron"><b>relax</b> · <i>verb</i> · to loosen and let settle — to let a system slide, step by step, from a strained arrangement toward its resting one. Here: to walk each site to the centre of its ward, over and over, until the whole cloud spaces itself evenly</p>
+      <h1>Relax</h1>
+      <p class="lede">Send every site to the middle of its own ward. Rebuild. Again. The clumps melt into an even cloud.</p>
+      <p class="sub">A random scatter is lumpy: some sites crowd, some stand alone, and their <b>wards</b> are wildly uneven — tiny where it is dense, huge where it is sparse. <b>Lloyd's algorithm</b> is the gentlest possible cure. Compute each site's ward, find the ward's <b>centroid</b> — its centre of area — and move the site there. Then rebuild the wards, because they have all shifted, and do it again. Each pass is a step of <em>gradient descent</em> on a single energy — the average squared distance from a point to its nearest site — so the cloud slides downhill into a <b>centroidal Voronoi tessellation</b>: every site at its own ward's centre, the cells near-equal and near-hexagonal. It is the even <a href="../../2026-12-15-stipple/">blue noise</a> a dart-throw works for, reached instead by letting the scatter <em>settle</em>.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The settling</p>
+      <h2 id="bench-h">Each site to its centre, until no site moves</h2>
+      <p>Pick a lumpy <b>start</b> and run it. The amber <b>arrows</b> point from each site to its ward's centroid — where the next step will send it; the small amber dots are those targets. As the sites arrive, the arrows shorten, the wards even out, and the <b>drift</b> — the mean move per step — falls toward zero on the plot below. Stop it when the drift crosses the green line: the cloud is <b>centroidal</b>, every site already at its own centre, and it will not move again.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-rest" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">The raw scatter</span>
+              <small id="verdict-sub">— sites</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A square field tiled into Voronoi wards; amber arrows run from each site to its ward's centroid, and as the relaxation proceeds the arrows shorten and the wards even out into near-hexagonal cells."></canvas>
+            </div>
+            <div class="stage" style="margin-top:-4px;">
+              <canvas id="plot" width="520" height="163" style="aspect-ratio:16/5;" aria-label="A plot of the mean move per iteration on a logarithmic scale, falling step by step toward a tolerance line as the scatter settles."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>evenness gained — area spread collapsing</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><kbd>Space</kbd> run / pause the relaxation; <kbd>→</kbd> one step; <kbd>+</kbd> <kbd>−</kbd> change <kbd>n</kbd>; <kbd>R</kbd> reseed; <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> pick the starting scatter.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-pt"></i> a site</span>
+              <span><i class="l-vor"></i> ward wall</span>
+              <span><i class="l-move"></i> move to centroid</span>
+              <span><i class="l-cc"></i> centroid target</span>
+              <span><i class="l-cell"></i> even ward</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="count">Sites <span class="mono">n</span> <span class="val"><span id="count-v">80</span></span></label>
+                <input type="range" id="count" min="10" max="180" step="1" value="80" />
+                <p class="ctl-note">How many sites to relax. The fixed point is a <b>centroidal</b> tiling — every site at its ward's centre — which for points in the plane is a near-regular <b>hexagonal</b> packing, the densest even arrangement. More sites, finer the honeycomb; the number of <em>steps</em> to settle barely changes.</p>
+              </div>
+              <div class="ctl">
+                <label for="shape">Start <span class="val"><span id="shape-v">uniform</span></span></label>
+                <div class="seg" id="shape-seg" role="group" aria-label="Starting scatter">
+                  <button type="button" data-s="uniform" aria-pressed="true">Uniform</button>
+                  <button type="button" data-s="clustered" aria-pressed="false">Clustered</button>
+                  <button type="button" data-s="corner" aria-pressed="false">Corner</button>
+                </div>
+                <p class="ctl-note">How lumpy to begin. <b>Uniform</b> is already fairly even and settles fast; <b>clustered</b> blobs have to spread; a cloud piled into <b>one corner</b> is the hardest start, and the most satisfying to watch pour out and fill the field.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">start</span><span class="v" id="r-shape">uniform</span></div>
+              <div class="row"><span class="k">iterations</span><span class="v" id="r-iter">—</span></div>
+              <div class="row"><span class="k">drift this step</span><span class="v" id="r-drift">—</span></div>
+              <div class="row"><span class="k">area spread — start</span><span class="v" id="r-cv0">—</span></div>
+              <div class="row"><span class="k">area spread — now</span><span class="v" id="r-cv">—</span></div>
+              <div class="row"><span class="k">state</span><span class="v" id="r-state">the raw scatter</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Relax</button>
+              <button class="btn" id="step-btn" type="button">Step</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">One energy, rolled downhill</p>
+      <h2 id="law-h">Why moving to the centre is descent</h2>
+      <ul class="law-list">
+        <li>The thing being minimised is the <b>quantisation energy</b> <span class="mono">F = Σᵢ ∫_{ward i} |p − sᵢ|² dp</span> — add up, over the whole plane, the squared distance from each point to the site whose ward it lands in. Low energy means every point is close to its site: an even, fine-grained cloud. High energy means big gaps and crowded clumps.</li>
+        <li><b>Lloyd's step</b> splits the problem in two and alternates. <em>Hold the sites, fix the wards</em>: the best assignment is always nearest-site, which is the Voronoi diagram — so the wards are already optimal for the sites. <em>Hold the wards, move the sites</em>: for a fixed region, the point minimising mean squared distance to it is its <b>centroid</b> (that is what a centroid <em>is</em>). So moving each site to its ward's centroid is the exact best move — and the energy cannot rise.</li>
+        <li>Because each half is an exact minimisation, <span class="mono">F</span> falls (or holds) every step, and it is bounded below, so it <b>converges</b>. The <b>mean drift</b> plotted here — the average distance a site moves — is a proxy for the energy's gradient; it decays, here roughly geometrically, to the tolerance line, and at the fixed point every site <em>is</em> its ward's centroid. That is the definition of a <b>centroidal Voronoi tessellation</b>.</li>
+        <li>The resting shape is a <b>honeycomb</b>. Among all ways to tile the plane into equal cells, the regular hexagon has the least energy (Gersho's conjecture, proven in 2-D), so an interior patch relaxes toward near-regular hexagons — which is why a centroidal tiling reads as <em>even</em> to the eye and why its dual Delaunay mesh is near-equilateral. The six-neighbour average the <a href="../cells/">cells</a> page measures becomes, here, six near-equal edges.</li>
+        <li>It is honest about its <b>limits</b>. Lloyd finds a <em>local</em> minimum, not the global one — a symmetric clump can settle into a tidy but suboptimal arrangement, and the energy curve can flatten early on a shoulder. Sites on the box edge have their wards <b>clipped</b> by the frame, so the border relaxes toward a straightened rank, not a free honeycomb. And it is <b>gradient-slow</b> near the end — the last few per cent of evenness cost many steps, which is exactly the long tail you see on the plot.</li>
+      </ul>
+      <p class="pull">Nearest-site fixes the wards; centre-of-ward fixes the sites. Alternate the two exact half-steps and a lumpy cloud has nowhere to go but even.</p>
+    </section>
+
+    <section aria-labelledby="use-h">
+      <p class="section-tag">Where even spacing is worth the walk</p>
+      <h2 id="use-h">What a centroidal tiling is good for</h2>
+      <p>Relaxation is the workhorse behind <b>even sampling</b>: stipple shading and dithering that must not clump, sensor and antenna placements that cover ground without gaps, the rest positions of points in a <b>mesh smoother</b> that wants fat triangles, and the seed points of <b>low-distortion maps</b> and clustering (Lloyd's algorithm <em>is</em> k-means, the same two half-steps on data instead of the plane). It is the honest route to the <a href="../../2026-12-15-stipple/">blue noise</a> a dart-throw samples by rejection — slower per cloud but driven, converging, and it improves a scatter you already have rather than drawing a fresh one. Where <a href="../cells/">cells</a> shows the partition and <a href="../circles/">circles</a> defends the mesh, relax <em>uses</em> the partition to make a better scatter than it started with.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One partition, three readings</h2>
+      <div class="siblings">
+        <a href="../cells/"><span class="w">Cells</span><span class="d">the wards drawn and the mesh laid over them — the Voronoi diagram and its Delaunay dual, built from one computation, a ward's neighbours lit on hover</span></a>
+        <a href="../relax/" aria-current="page"><span class="w">Relax</span><span class="d">the wards relaxed — each site walked to its own centre, over and over, until a random cloud spaces itself evenly: Lloyd's algorithm toward a centroidal tiling</span></a>
+        <a href="../circles/"><span class="w">Circles</span><span class="d">the empty circle that defines the mesh — the in-circle test, the illegal edge, and the flip that repairs it into the fattest triangles the points allow</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ward · the wards relaxed to their centres · 2026-12-18 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
