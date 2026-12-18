@@ -201,6 +201,9 @@ section > p b { color: var(--ink); }
   margin-bottom: 12px;
 }
 .stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: none; }
+/* a short, wide stage for a plot panel (relax: the convergence curve) rather than the square figure */
+.stage.plot { margin-top: 6px; }
+.stage.plot canvas { aspect-ratio: 16 / 5; }
 
 .hint { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); line-height: 1.6; margin: 2px 2px 0; }
 .hint b { color: var(--pin-2); font-weight: 500; }

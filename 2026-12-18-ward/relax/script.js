@@ -189,8 +189,11 @@
     for (let i = 0; i < H.length; i++) { ctx.fillStyle = (i === H.length - 1) ? C.drift : withA(C.curve, 0.8); ctx.beginPath(); ctx.arc(X(i), Y(H[i]), i === H.length - 1 ? 3 : 2, 0, Math.PI * 2); ctx.fill(); }
     // tolerance line
     ctx.strokeStyle = withA(C.keep, 0.7); ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, Y(TOL)); ctx.lineTo(w - padR, Y(TOL)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = C.inkFaint; ctx.font = '10px ui-monospace, monospace';
-    ctx.fillText('drift (log) ↓ · settle below the green line', padL + 2, padT + 2);
+    // labels kept clear of the curve: title top-right (the curve is low there, having descended), step count bottom-right
+    ctx.fillStyle = C.inkFaint; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'right';
+    ctx.fillText('mean drift / step (log) — settle below the green line', w - padR - 2, padT + 8);
+    ctx.textAlign = 'left';
+    ctx.fillText(S.iter + (S.iter === 1 ? ' step' : ' steps'), padL + 2, h - padB - 5);
   }
 
   function lastMove() { return S.hist.length ? S.hist[S.hist.length - 1] : Infinity; }
