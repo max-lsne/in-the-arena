@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cells — the Voronoi diagram of a scatter of sites, and its dual the Delaunay triangulation, drawn together. Each site owns a ward: every point of the plane closer to it than to any other, a convex cell walled by the perpendicular bisectors it shares with its neighbours, and the wards tile the plane with no gap and no overlap. Join two sites whenever their wards share a wall and the Delaunay mesh falls out — the triangulation whose every circumcircle is empty, equal (the tie to the convex hull) to the lower faces of the points lifted to a paraboloid. The mesh is built by Bowyer–Watson insertion and drawn from the one computation; set the site count and the scatter, replay the build, hover a ward to see the sites it borders, and read the triangles, the edges, and the six neighbours an interior site averages.</title>
+  <meta name="description" content="The Voronoi diagram and its dual, the Delaunay triangulation, of a scatter of sites — wards built by half-plane clipping, the mesh by Bowyer–Watson insertion, both drawn from one computation. Hover a ward for its Delaunay star; read the triangle and edge counts and the mean neighbour count an interior site holds." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Cpath d='M16 4 L27 11 L23 24 L9 24 L5 11 Z M16 4 L16 16 M27 11 L16 16 M23 24 L16 16 M9 24 L16 16 M5 11 L16 16' fill='none' stroke='%23637883' stroke-width='1.1'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%232f7d6b'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Cells — the wards a scatter of sites divides the plane into, and the mesh that joins them" />
+  <meta property="og:description" content="The Voronoi diagram and the Delaunay triangulation, dual to each other, drawn from one honest computation. Hover a ward for the sites it borders." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Ward</a> · cells · <a href="../relax/">relax</a> · <a href="../circles/">circles</a> · 2026-12-18</p>
+      <p class="pron"><b>ward</b> · <i>noun</i> · a territory in someone's keeping — the district a watchman walks, the patch a thing is set to guard; <i>to ward</i>, to keep and defend it. Here: the region of the plane a site owns, every place nearer to it than to any other</p>
+      <h1>Cells</h1>
+      <p class="lede">Give every site the ground that is nearer to it than to anyone else — and the plane divides itself.</p>
+      <p class="sub">Scatter a handful of <b>sites</b> on a field and ask, of every point of the plane, <em>which site is nearest?</em> The answer paints the field into regions — one <b>ward</b> per site, the ground it is closest to. The wards meet along the <b>perpendicular bisectors</b> between neighbouring sites — the lines of points equally near two — so each ward is a convex polygon, and together they tile the plane with no gap and no overlap. That tiling is the <b>Voronoi diagram</b>. Draw a bar between two sites exactly when their wards share a wall and you get the Voronoi diagram's twin, the <b>Delaunay triangulation</b> — the mesh of the same scatter, whose triangles are as fat and as even as the points allow. One partition, read two ways: the <b>walls</b> that divide, and the <b>bars</b> that join.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The partition</p>
+      <h2 id="bench-h">Wards, and the mesh dual to them</h2>
+      <p>Pick the <b>scatter</b> and the <b>view</b>. The slate <b>walls</b> are the Voronoi edges — each a stretch of the bisector between two sites, every point on it tied for nearest. The teal <b>bars</b> are the Delaunay edges — a bar for each shared wall, so the two pictures are the same information turned inside out. <b>Run</b> the build to watch the mesh grow as sites drop in one at a time; <b>hover</b> a ward to light its <b>Delaunay star</b> — the sites it shares a wall with, the ones it calls neighbours.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-hull" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">90 wards tile the box</span>
+              <small id="verdict-sub">— sites</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A square field scattered with ink sites; slate walls divide it into one convex ward per site — the Voronoi diagram — with teal bars joining neighbouring sites across each shared wall, the Delaunay mesh."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>sites inserted — the mesh re-triangulated at each</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><b>hover</b> a ward to light its neighbours; <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> both · wards · mesh; <kbd>→</kbd> step one site; <kbd>Space</kbd> run the build; <kbd>+</kbd> <kbd>−</kbd> change <kbd>n</kbd>; <kbd>R</kbd> reseed.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-pt"></i> a site</span>
+              <span><i class="l-cell"></i> a ward</span>
+              <span><i class="l-vor"></i> ward wall (Voronoi)</span>
+              <span><i class="l-del"></i> neighbour bar (Delaunay)</span>
+              <span><i class="l-nn"></i> the hovered star</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="count">Sites <span class="mono">n</span> <span class="val"><span id="count-v">90</span></span></label>
+                <div class="seg" id="view-seg" role="group" aria-label="What to draw">
+                  <button type="button" data-v="both" aria-pressed="true">Both</button>
+                  <button type="button" data-v="voronoi" aria-pressed="false">Wards</button>
+                  <button type="button" data-v="delaunay" aria-pressed="false">Mesh</button>
+                </div>
+                <input type="range" id="count" min="10" max="260" step="1" value="90" />
+                <p class="ctl-note">How many sites to scatter. Each new site claims the ground nearest it, carving a ward out of its neighbours'. By Euler's formula a triangulation of <span class="mono">n</span> sites has about <span class="mono">2n</span> triangles and <span class="mono">3n</span> edges, so an interior site averages <b>six</b> neighbours no matter how many you add — a fact you can watch hold in the reading.</p>
+              </div>
+              <div class="ctl">
+                <label for="shape">Scatter <span class="val"><span id="shape-v">uniform</span></span></label>
+                <div class="seg" id="shape-seg" role="group" aria-label="Scatter shape">
+                  <button type="button" data-s="uniform" aria-pressed="true">Uniform</button>
+                  <button type="button" data-s="clustered" aria-pressed="false">Clustered</button>
+                  <button type="button" data-s="grid" aria-pressed="false">Grid</button>
+                </div>
+                <p class="ctl-note">Where the sites come from. <b>Uniform</b> random gives ragged, lively wards; <b>clustered</b> sites make small tight wards inside a blob and vast ones around it; a lightly jittered <b>grid</b> relaxes toward even, near-hexagonal cells — the shape the <a href="../relax/">relax</a> page drives a random cloud toward on purpose.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">showing</span><span class="v" id="r-view">wards + mesh</span></div>
+              <div class="row"><span class="k">sites <span class="mono">n</span></span><span class="v" id="r-n">—</span></div>
+              <div class="row"><span class="k">triangles <span class="mono">T</span></span><span class="v ok" id="r-tris">—</span></div>
+              <div class="row"><span class="k">edges <span class="mono">E</span></span><span class="v" id="r-edges">—</span></div>
+              <div class="row"><span class="k">interior degree</span><span class="v" id="r-deg">—</span></div>
+              <div class="row"><span class="k">largest ÷ smallest ward</span><span class="v" id="r-area">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Run the build</button>
+              <button class="btn" id="step-btn" type="button">Step</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">The two pictures, and the one fact that binds them</p>
+      <h2 id="law-h">Nearest, bisector, empty circle</h2>
+      <ul class="law-list">
+        <li>A site's <b>ward</b> is <span class="mono">{ p : |p − sᵢ| ≤ |p − sⱼ| for all j }</span> — everywhere at least as near <span class="mono">sᵢ</span> as any rival. Each single rival <span class="mono">sⱼ</span> rules out a <em>half-plane</em> (the far side of the bisector between the two), so the ward is an <b>intersection of half-planes</b>: convex, and here built exactly that way — take the box and clip it by one bisector per other site. The walls are shared, so the whole plane is tiled once.</li>
+        <li>The <b>Delaunay triangulation</b> is the straight-line dual: a bar joins <span class="mono">sᵢ</span> and <span class="mono">sⱼ</span> precisely when their wards share a wall of positive length. Where three wards meet at a point — a Voronoi vertex — the three sites form a Delaunay triangle, and that meeting point is the triangle's <b>circumcentre</b>, equidistant from all three.</li>
+        <li>Which is the <b>empty-circumcircle</b> property, the thing that makes Delaunay <em>the</em> triangulation and not just one of many. The circle through a Delaunay triangle's three corners contains <b>no other site</b> — because its centre is a Voronoi vertex, nearer those three than anyone else. Flip any Delaunay edge to the other diagonal of its quadrilateral and some site falls inside a circle; Delaunay is the mesh that refuses that, and so it <b>maximises the smallest angle</b> — the fattest triangles the points allow. The <a href="../circles/">circles</a> page is entirely this one fact.</li>
+        <li>The tie to the <a href="../../2026-12-16-hull/">hull</a>: lift each site <span class="mono">(x, y)</span> to the paraboloid <span class="mono">(x, y, x²+y²)</span>. The <b>lower convex hull</b> of the lifted points, dropped back to the plane, <em>is</em> the Delaunay triangulation — a point lies inside a planar circumcircle exactly when its lift lies below the plane of the lifted triangle. So Delaunay in 2-D is a convex hull in 3-D, built on the very orientation test <a href="../../2026-12-16-hull/wrap/">wrap</a> was made of.</li>
+        <li>Both are honest about <b>degeneracy</b>. Four sites on a common circle leave a square ward-vertex where the dual could be split either way; a site exactly on the box edge gives an open ward the view clips; collinear sites give slivers the construction still names. The mesh is built by <b>Bowyer–Watson</b> insertion — start with a triangle enclosing everything, drop sites in one at a time, delete every triangle whose circumcircle the new site violates, and re-triangulate the hole — and verified against the empty-circle law and Euler's count, not asserted.</li>
+      </ul>
+      <p class="pull">The wards divide the plane by who is nearest; the mesh joins the sites who share a border. Two drawings of one answer — and the circle that holds no one is the hinge between them.</p>
+    </section>
+
+    <section aria-labelledby="use-h">
+      <p class="section-tag">Why the partition is worth building</p>
+      <h2 id="use-h">What falls out of nearest</h2>
+      <p>The ward answers <em>nearest neighbour</em> for free: the site whose ward a query point lands in is the closest one, so a Voronoi diagram is a lookup table for proximity. The Delaunay mesh carries the <b>nearest-neighbour graph</b>, the <b>Euclidean minimum spanning tree</b> and the <b>Gabriel graph</b> all as sub-graphs of its edges — so the cheapest network wiring the sites together never needs an edge the triangulation lacks. It is the natural mesh for interpolating a scattered field, for terrain from spot heights, for the <a href="../relax/">even spacing</a> a blue-noise cloud wants, and for the <b>largest empty circle</b> — the best place to drop a new site, far from every old one, found at a Voronoi vertex. Build the partition once and a dozen proximity questions turn cheap.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One partition, three readings</h2>
+      <div class="siblings">
+        <a href="../cells/" aria-current="page"><span class="w">Cells</span><span class="d">the wards drawn and the mesh laid over them — the Voronoi diagram and its Delaunay dual, built from one computation, a ward's neighbours lit on hover</span></a>
+        <a href="../relax/"><span class="w">Relax</span><span class="d">the wards relaxed — each site walked to its own centre, over and over, until a random cloud spaces itself evenly: Lloyd's algorithm toward a centroidal tiling</span></a>
+        <a href="../circles/"><span class="w">Circles</span><span class="d">the empty circle that defines the mesh — the in-circle test, the illegal edge, and the flip that repairs it into the fattest triangles the points allow</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ward · the Voronoi diagram and its Delaunay dual · 2026-12-18 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
