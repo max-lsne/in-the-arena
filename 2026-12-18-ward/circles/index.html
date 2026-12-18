@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circles — the empty circumcircle that defines the Delaunay mesh, the in-circle test that checks it, and the edge flip that earns it. A triangulation is Delaunay exactly when every triangle's circumcircle holds no other site; on an interior edge the local test is whether the opposite site of one triangle falls inside the circumcircle of the other, an exact determinant. Where it does, the edge is illegal — flip it to the other diagonal of its quadrilateral and both circles empty while the smaller angle grows. Lawson's algorithm flips illegal edges until none remain, and because the minimum angle never falls it terminates at the Delaunay mesh, the one that maximises the smallest angle — the fattest triangles the sites allow. Scramble a mesh off Delaunay, then step or run the flips, every circumcircle drawn and the minimum angle climbing to its largest possible value.</title>
+  <meta name="description" content="The empty-circumcircle property that makes a triangulation Delaunay — the in-circle determinant test, the illegal edge, and the Lawson flip that repairs it. A scrambled mesh flips its way to Delaunay, every circumcircle drawn, the minimum angle climbing monotonically to the maximum the sites allow." />
+  <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111311'/%3E%3Ccircle cx='16' cy='15' r='10' fill='none' stroke='%23bd8a1c' stroke-width='1.3'/%3E%3Cpath d='M8 20 L24 20 L16 6 Z' fill='none' stroke='%232f7d6b' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='20' r='1.6' fill='%23e6e3d6'/%3E%3Ccircle cx='24' cy='20' r='1.6' fill='%23e6e3d6'/%3E%3Ccircle cx='16' cy='6' r='1.6' fill='%23e6e3d6'/%3E%3Ccircle cx='16' cy='24' r='1.7' fill='%23a3402b'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="Circles — the empty circle that defines the mesh, and the flip that earns it" />
+  <meta property="og:description" content="The in-circle test, the illegal edge, and the Lawson flip to Delaunay — a scrambled mesh repaired, every circumcircle drawn, the minimum angle climbing to the largest it can be." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow"><a href="../">Ward</a> · <a href="../cells/">cells</a> · <a href="../relax/">relax</a> · circles · 2026-12-18</p>
+      <p class="pron"><b>circumcircle</b> · <i>noun</i> · the circle through all three corners of a triangle — its one circle, centred where the three perpendicular bisectors meet, equidistant from each vertex. Here: the circle a Delaunay triangle keeps <i>empty</i></p>
+      <h1>Circles</h1>
+      <p class="lede">One triangle, one circle through its corners. Keep every such circle empty and the mesh is the best there is.</p>
+      <p class="sub">Of all the ways to cut a scatter into triangles, one is singled out — the <b>Delaunay</b> mesh — and a single circle decides it. Every triangle has a <b>circumcircle</b>, the one circle through its three corners. The mesh is Delaunay exactly when <em>no site falls inside any triangle's circumcircle</em>: every circle empty. That one rule has a startling payoff — the Delaunay mesh <b>maximises the smallest angle</b> of all its triangles, the fattest, least sliver-like triangulation the points permit. And it is reached by the humblest of moves. Find an edge whose circle is <em>not</em> empty — an <b>illegal</b> edge — and <b>flip</b> it to the other diagonal of its little quadrilateral. The circle empties, the thin angle fattens, and a few flips carry any mesh home.</p>
+    </header>
+
+    <section aria-labelledby="bench-h">
+      <p class="section-tag">The law, and the repair</p>
+      <h2 id="bench-h">Illegal edge, flip, empty circle</h2>
+      <p>The mesh below starts <b>scrambled</b> — flipped off Delaunay into needless slivers. The oxblood edge is the worst <b>illegal</b> one: its circle (also oxblood) swallows a neighbouring <b>site</b>, which should lie outside. The amber dashes are the <b>flip</b> waiting to happen — the other diagonal of the quad. <b>Step</b> it and the edge swaps, the circle empties, and the smallest angle grows a little; the green flash is the new edge. <b>Run</b> it to Delaunay and watch the <b>minimum angle</b> climb to the most the sites allow.</p>
+
+      <div class="bench">
+        <div class="bench-grid">
+          <div>
+            <div class="verdict v-bad" id="verdict" role="status">
+              <span class="dot"></span><span id="verdict-text">illegal edges — a site sits inside a circle that should hold none</span>
+              <small id="verdict-sub">— sites</small>
+            </div>
+            <div class="stage">
+              <canvas id="fig" tabindex="0" width="520" height="520" aria-label="A triangulated scatter of sites with circumcircles drawn; the worst illegal edge is marked in oxblood with the site caught inside its circle, and the proposed flip shown as an amber diagonal."></canvas>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="track"><div class="fillbar" id="build-bar"></div></div>
+              <div class="cap"><span>minimum angle — climbing to the Delaunay maximum</span><span id="build-val">—</span></div>
+            </div>
+            <p class="hint"><kbd>→</kbd> flip the worst illegal edge; <kbd>Space</kbd> run to Delaunay; <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> circles: pair · all · off; <kbd>+</kbd> <kbd>−</kbd> change <kbd>n</kbd>; <kbd>R</kbd> reseed.</p>
+            <div class="legend" aria-hidden="true">
+              <span><i class="l-pt"></i> a site</span>
+              <span><i class="l-del"></i> mesh edge</span>
+              <span><i class="l-circ"></i> a circumcircle</span>
+              <span><i class="l-bad"></i> site inside a circle</span>
+              <span><i class="l-good"></i> the edge just flipped</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div class="ctl">
+                <label for="count">Sites <span class="mono">n</span> <span class="val"><span id="count-v">18</span></span></label>
+                <div class="seg" id="circ-seg" role="group" aria-label="Which circumcircles to draw">
+                  <button type="button" data-c="active" aria-pressed="true">Active pair</button>
+                  <button type="button" data-c="all" aria-pressed="false">All</button>
+                  <button type="button" data-c="none" aria-pressed="false">Off</button>
+                </div>
+                <input type="range" id="count" min="6" max="44" step="1" value="18" />
+                <p class="ctl-note">How many sites. A few is best for <em>seeing</em> the circles — show <b>all</b> of them and the empty-circle law is a field of discs that touch but never cover a site. The flip count grows gently with <span class="mono">n</span>; the final mesh is always the same unique Delaunay one.</p>
+              </div>
+              <div class="ctl">
+                <p class="ctl-note" style="margin-top:0;">Each <b>flip</b> is a local repair: swap the shared edge of two triangles for the other diagonal. It is legal only when the four points form a <em>convex</em> quad, and it strictly <b>raises the smaller of the two angles</b> at the edge — so the minimum angle over the whole mesh never falls. That monotonicity is why Lawson's flipping <b>terminates</b>, and where it stops, every circle is empty: the Delaunay mesh.</p>
+              </div>
+            </div>
+
+            <div class="reading" aria-live="off">
+              <div class="row"><span class="k">sites <span class="mono">n</span></span><span class="v" id="r-n">—</span></div>
+              <div class="row"><span class="k">triangles</span><span class="v" id="r-t">—</span></div>
+              <div class="row"><span class="k">illegal edges</span><span class="v bad" id="r-ill">—</span></div>
+              <div class="row"><span class="k">flips done</span><span class="v" id="r-flips">—</span></div>
+              <div class="row"><span class="k">minimum angle</span><span class="v" id="r-ang">—</span></div>
+              <div class="row"><span class="k">Delaunay maximum</span><span class="v" id="r-opt">—</span></div>
+            </div>
+
+            <div class="bench-actions">
+              <button class="btn" id="play-btn" type="button">Run to Delaunay</button>
+              <button class="btn" id="step-btn" type="button">Flip one</button>
+              <button class="btn" id="reseed-btn" type="button">Reseed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="law-h">
+      <p class="section-tag">One predicate, and what rides on it</p>
+      <h2 id="law-h">The in-circle test</h2>
+      <ul class="law-list">
+        <li>The whole page is one question: is point <span class="mono">d</span> <b>inside</b> the circle through <span class="mono">a, b, c</span>? Lift the four points to the paraboloid <span class="mono">z = x²+y²</span> and it becomes a <em>turn</em> — <span class="mono">d</span> is inside exactly when its lift lies <b>below</b> the plane of the other three lifts, the sign of a <span class="mono">4×4</span> determinant (the <abbr title="an exact arithmetic sign, no angles or roots">InCircle predicate</abbr>). No angles, no square roots; the same lift that turns Delaunay into a <a href="../../2026-12-16-hull/">convex hull</a> turns the circle test into an <a href="../../2026-12-16-hull/wrap/">orientation test</a> one dimension up.</li>
+        <li>An interior edge is shared by two triangles, <span class="mono">(u,v,p)</span> and <span class="mono">(u,v,q)</span>. The edge is <b>legal</b> when <span class="mono">q</span> is <em>outside</em> the circumcircle of <span class="mono">(u,v,p)</span> — and, provably, that is symmetric: then <span class="mono">p</span> is outside the circle of <span class="mono">(u,v,q)</span> too. When it is <b>illegal</b>, the circle swallows the opposite point, and the two triangles are needlessly thin.</li>
+        <li>The <b>flip</b> is the fix: replace edge <span class="mono">u–v</span> with the other diagonal <span class="mono">p–q</span>. It applies only when <span class="mono">u,v,p,q</span> make a <em>convex</em> quadrilateral (else the new edge would fall outside), and it <b>strictly increases the smaller of the six angles</b> of the two triangles. So each flip raises, or holds, the mesh's minimum angle.</li>
+        <li>Because the minimum angle never decreases and there are only finitely many triangulations, <b>Lawson's flip algorithm</b> — flip any illegal edge, repeat — cannot cycle and must stop. Where it stops no edge is illegal: every circumcircle is empty, which is the definition of <b>Delaunay</b>. And the resting mesh is the global one — the lexicographically largest angle vector — not merely a local tidy-up; Delaunay is unique when no four sites are concyclic.</li>
+        <li>That is the famous guarantee: among <em>all</em> triangulations of the sites, Delaunay <b>maximises the minimum angle</b>, so it has the fewest slivers — which is why it is the mesh of choice for interpolation and finite elements, and why the page measures the minimum angle climbing, flip by flip, to the maximum printed beside it.</li>
+      </ul>
+      <p class="pull">A thin triangle is a circle that caught a stranger. Flip the edge, let the stranger out, and the triangle fattens — do it everywhere and no circle holds anyone it should not.</p>
+    </section>
+
+    <section aria-labelledby="use-h">
+      <p class="section-tag">Why the empty circle is worth defending</p>
+      <h2 id="use-h">What the fattest mesh buys</h2>
+      <p>Thin slivers are the enemy of nearly everything a mesh is used for. Interpolating a height field across a sliver gives wild gradients; a finite-element solver's error blows up as a triangle's smallest angle shrinks; a contour or a shaded surface shows the slivers as creases. By maximising the smallest angle, Delaunay buys the <b>best-conditioned</b> mesh the points allow for free — and the flip is how a mesher <em>maintains</em> it as points are added or moved, repairing locally instead of rebuilding. It is the same empty-circle law that makes the Delaunay edges carry the <a href="../cells/">nearest-neighbour graph</a> and the minimum spanning tree, and that the <a href="../relax/">relaxation</a> drives toward when it evens a cloud into near-equilateral cells. One predicate — is this circle empty? — underwrites the whole partition.</p>
+    </section>
+
+    <section aria-labelledby="sib-h">
+      <p class="section-tag">The three</p>
+      <h2 id="sib-h">One partition, three readings</h2>
+      <div class="siblings">
+        <a href="../cells/"><span class="w">Cells</span><span class="d">the wards drawn and the mesh laid over them — the Voronoi diagram and its Delaunay dual, built from one computation, a ward's neighbours lit on hover</span></a>
+        <a href="../relax/"><span class="w">Relax</span><span class="d">the wards relaxed — each site walked to its own centre, over and over, until a random cloud spaces itself evenly: Lloyd's algorithm toward a centroidal tiling</span></a>
+        <a href="../circles/" aria-current="page"><span class="w">Circles</span><span class="d">the empty circle that defines the mesh — the in-circle test, the illegal edge, and the flip that repairs it into the fattest triangles the points allow</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ward · the empty circumcircle, and the flip that earns it · 2026-12-18 · <a href="../">index</a></p>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
